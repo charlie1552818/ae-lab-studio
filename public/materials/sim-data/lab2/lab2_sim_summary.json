@@ -1,0 +1,488 @@
+{
+  "Lab2_01_NoLoad_Uo": {
+    "name": "Lab2_01_NoLoad_Uo",
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_01_NoLoad_Uo.ms14",
+    "components": [
+      "C1",
+      "C2",
+      "C3",
+      "Ce1",
+      "Ce2",
+      "Q1",
+      "Q2",
+      "Rb1",
+      "Rb2",
+      "Rb3",
+      "Rb4",
+      "Rc1",
+      "Rc2",
+      "Re1",
+      "Re2",
+      "VCC",
+      "VIN"
+    ],
+    "available_v_outputs": [
+      "V(OutProbe)",
+      "V(OutProbe1)",
+      "V(OutProbe2)",
+      "V(OutProbe3)",
+      "V(OutProbe4)",
+      "V(OutProbe5)",
+      "V(OutProbe6)",
+      "V(OutProbe7)",
+      "V(OutProbe8)"
+    ],
+    "dc_ready": true,
+    "dc": {
+      "VCC": 12.02,
+      "IN": 0.0,
+      "B1": 2.265037685287253,
+      "C1N": 10.052583079339769,
+      "E1": 1.6154162211588057,
+      "B2": 2.8289335179423465,
+      "C2N": 8.212679592892849,
+      "E2": 2.15899972628463,
+      "OUT": 0.0
+    },
+    "tran_ready": true,
+    "tran_error": null,
+    "tran": {
+      "IN": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -0.012784827494680557,
+        "max": 0.012784827494680562,
+        "mean": -3.9459477195692415e-05,
+        "vpp": 0.025569654989361118,
+        "tmax": 0.011257750000000009,
+        "tmin": 0.010757750000000009
+      },
+      "B2": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": 2.73130541171576,
+        "max": 2.926492827866844,
+        "mean": 2.829460896200313,
+        "vpp": 0.19518741615108404,
+        "tmax": 0.010757750000000009,
+        "tmin": 0.019257750000000014
+      },
+      "OUT": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -1.36259970070504,
+        "max": 1.3267278676183416,
+        "mean": -0.013287341270189074,
+        "vpp": 2.6893275683233817,
+        "tmax": 0.019257750000000014,
+        "tmin": 0.010757750000000009
+      }
+    },
+    "sch_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_01_NoLoad_Uo_sch.png",
+    "sch_size": [
+      1201,
+      568
+    ],
+    "osc_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_01_NoLoad_Uo_osc.png",
+    "osc_readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  253.243 ms\t   12.728 mV\t     1.329 V\r\n  252.745 ms\t  -12.735 mV\t    -1.346 V\r\n -498.339 us\t  -25.462 mV\t    -2.675 V",
+      "t1": 0.253243,
+      "a1": 0.012728,
+      "b1": 1.329,
+      "t2": 0.252745,
+      "a2": -0.012735,
+      "b2": -1.346,
+      "dt": -0.000498339,
+      "da": -0.025462000000000002,
+      "db": -2.675
+    }
+  },
+  "Lab2_02_NoLoad_Uo1": {
+    "name": "Lab2_02_NoLoad_Uo1",
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_02_NoLoad_Uo1.ms14",
+    "components": [
+      "C1",
+      "C2",
+      "C3",
+      "Ce1",
+      "Ce2",
+      "Q1",
+      "Q2",
+      "Rb1",
+      "Rb2",
+      "Rb3",
+      "Rb4",
+      "Rc1",
+      "Rc2",
+      "Re1",
+      "Re2",
+      "Ropen",
+      "VCC",
+      "VIN"
+    ],
+    "available_v_outputs": [
+      "V(OutProbe)",
+      "V(OutProbe1)",
+      "V(OutProbe2)",
+      "V(OutProbe3)",
+      "V(OutProbe4)",
+      "V(OutProbe5)",
+      "V(OutProbe6)",
+      "V(OutProbe7)",
+      "V(OutProbe8)"
+    ],
+    "dc_ready": true,
+    "dc": {
+      "VCC": 12.02,
+      "IN": 0.0,
+      "B1": 2.265037685287253,
+      "C1N": 10.052583079339769,
+      "E1": 1.6154162211588057,
+      "B2": 2.8289335179423465,
+      "C2N": 8.212679592892849,
+      "E2": 2.15899972628463,
+      "OUT": 0.0
+    },
+    "tran_ready": true,
+    "tran_error": null,
+    "tran": {
+      "IN": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -0.012784827494680557,
+        "max": 0.012784827494680562,
+        "mean": -3.9459477195692415e-05,
+        "vpp": 0.025569654989361118,
+        "tmax": 0.011257750000000009,
+        "tmin": 0.010757750000000009
+      },
+      "B2": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": 2.7313053959526616,
+        "max": 2.926492884558445,
+        "mean": 2.829460908689943,
+        "vpp": 0.19518748860578317,
+        "tmax": 0.010757750000000009,
+        "tmin": 0.019257750000000014
+      },
+      "OUT": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -1.3623288662931072,
+        "max": 1.3264649815786775,
+        "mean": -0.013284070711965936,
+        "vpp": 2.6887938478717848,
+        "tmax": 0.019257750000000014,
+        "tmin": 0.010757750000000009
+      }
+    },
+    "sch_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_02_NoLoad_Uo1_sch.png",
+    "sch_size": [
+      1087,
+      672
+    ],
+    "osc_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_02_NoLoad_Uo1_osc.png",
+    "osc_readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  298.745 ms\t  -12.734 mV\t   96.933 mV\r\n  298.247 ms\t   12.741 mV\t  -97.511 mV\r\n -498.339 us\t   25.475 mV\t -194.444 mV",
+      "t1": 0.29874500000000004,
+      "a1": -0.012734,
+      "b1": 0.096933,
+      "t2": 0.29824700000000004,
+      "a2": 0.012741,
+      "b2": -0.097511,
+      "dt": -0.000498339,
+      "da": 0.025475,
+      "db": -0.194444
+    }
+  },
+  "Lab2_03_Loaded_1p8k": {
+    "name": "Lab2_03_Loaded_1p8k",
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_03_Loaded_1p8k.ms14",
+    "components": [
+      "C1",
+      "C2",
+      "C3",
+      "Ce1",
+      "Ce2",
+      "Q1",
+      "Q2",
+      "RL",
+      "Rb1",
+      "Rb2",
+      "Rb3",
+      "Rb4",
+      "Rc1",
+      "Rc2",
+      "Re1",
+      "Re2",
+      "VCC",
+      "VIN"
+    ],
+    "available_v_outputs": [
+      "V(OutProbe)",
+      "V(OutProbe1)",
+      "V(OutProbe2)",
+      "V(OutProbe3)",
+      "V(OutProbe4)",
+      "V(OutProbe5)",
+      "V(OutProbe6)",
+      "V(OutProbe7)",
+      "V(OutProbe8)"
+    ],
+    "dc_ready": true,
+    "dc": {
+      "VCC": 12.02,
+      "IN": 0.0,
+      "B1": 2.265037685287253,
+      "C1N": 10.052583079339769,
+      "E1": 1.6154162211588057,
+      "B2": 2.8289335179423465,
+      "C2N": 8.212679592892849,
+      "E2": 2.15899972628463,
+      "OUT": 0.0
+    },
+    "tran_ready": true,
+    "tran_error": null,
+    "tran": {
+      "IN": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -0.012784827494680557,
+        "max": 0.012784827494680562,
+        "mean": -3.9459477195692415e-05,
+        "vpp": 0.025569654989361118,
+        "tmax": 0.011257750000000009,
+        "tmin": 0.010757750000000009
+      },
+      "B2": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": 2.731263109955564,
+        "max": 2.926641164827675,
+        "mean": 2.8294931385410695,
+        "vpp": 0.19537805487211113,
+        "tmax": 0.010757750000000009,
+        "tmin": 0.019257750000000014
+      },
+      "OUT": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -0.6472007531584367,
+        "max": 0.6314990261503262,
+        "mean": -0.005358098200303437,
+        "vpp": 1.2786997793087629,
+        "tmax": 0.019257750000000014,
+        "tmin": 0.010757750000000009
+      }
+    },
+    "sch_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_03_Loaded_1p8k_sch.png",
+    "sch_size": [
+      1201,
+      568
+    ],
+    "osc_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_03_Loaded_1p8k_osc.png",
+    "osc_readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  335.246 ms\t   12.739 mV\t  631.957 mV\r\n  334.748 ms\t  -12.745 mV\t -640.097 mV\r\n -498.339 us\t  -25.484 mV\t    -1.272 V",
+      "t1": 0.335246,
+      "a1": 0.012739,
+      "b1": 0.631957,
+      "t2": 0.334748,
+      "a2": -0.012745,
+      "b2": -0.640097,
+      "dt": -0.000498339,
+      "da": -0.025484000000000003,
+      "db": -1.272
+    }
+  },
+  "Lab2_03b_Loaded_2p0k_Ref": {
+    "name": "Lab2_03b_Loaded_2p0k_Ref",
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_03b_Loaded_2p0k_Ref.ms14",
+    "components": [
+      "C1",
+      "C2",
+      "C3",
+      "Ce1",
+      "Ce2",
+      "Q1",
+      "Q2",
+      "RL",
+      "Rb1",
+      "Rb2",
+      "Rb3",
+      "Rb4",
+      "Rc1",
+      "Rc2",
+      "Re1",
+      "Re2",
+      "VCC",
+      "VIN"
+    ],
+    "available_v_outputs": [
+      "V(OutProbe)",
+      "V(OutProbe1)",
+      "V(OutProbe2)",
+      "V(OutProbe3)",
+      "V(OutProbe4)",
+      "V(OutProbe5)",
+      "V(OutProbe6)",
+      "V(OutProbe7)",
+      "V(OutProbe8)"
+    ],
+    "dc_ready": true,
+    "dc": {
+      "VCC": 12.02,
+      "IN": 0.0,
+      "B1": 2.265037685287253,
+      "C1N": 10.052583079339769,
+      "E1": 1.6154162211588057,
+      "B2": 2.8289335179423465,
+      "C2N": 8.212679592892849,
+      "E2": 2.15899972628463,
+      "OUT": 0.0
+    },
+    "tran_ready": true,
+    "tran_error": null,
+    "tran": {
+      "IN": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -0.012784827494680557,
+        "max": 0.012784827494680562,
+        "mean": -3.9459477195692415e-05,
+        "vpp": 0.025569654989361118,
+        "tmax": 0.011257750000000009,
+        "tmin": 0.010757750000000009
+      },
+      "B2": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": 2.731265263919468,
+        "max": 2.926633792850904,
+        "mean": 2.8294915581072604,
+        "vpp": 0.19536852893143575,
+        "tmax": 0.010757750000000009,
+        "tmin": 0.019257750000000014
+      },
+      "OUT": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -0.6830748842169436,
+        "max": 0.6664226210483228,
+        "mean": -0.005710522752170152,
+        "vpp": 1.3494975052652665,
+        "tmax": 0.019257750000000014,
+        "tmin": 0.010757750000000009
+      }
+    },
+    "sch_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_03b_Loaded_2p0k_Ref_sch.png",
+    "sch_size": [
+      1060,
+      480
+    ]
+  },
+  "Lab2_04_Gain1p5x_BoardLegal_E1_GND": {
+    "name": "Lab2_04_Gain1p5x_BoardLegal_E1_GND",
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_04_Gain1p5x_BoardLegal_E1_GND.ms14",
+    "components": [
+      "C1",
+      "C2",
+      "C3",
+      "Ce1",
+      "Ce2",
+      "Cg",
+      "Q1",
+      "Q2",
+      "Rb1",
+      "Rb2",
+      "Rb3",
+      "Rb4",
+      "Rc1",
+      "Rc2",
+      "Re1",
+      "Re2",
+      "Rg",
+      "VCC",
+      "VIN"
+    ],
+    "available_v_outputs": [
+      "V(OutProbe)",
+      "V(OutProbe1)",
+      "V(OutProbe2)",
+      "V(OutProbe3)",
+      "V(OutProbe4)",
+      "V(OutProbe5)",
+      "V(OutProbe6)",
+      "V(OutProbe7)",
+      "V(OutProbe8)"
+    ],
+    "dc_ready": true,
+    "dc": {
+      "VCC": 12.02,
+      "IN": 0.0,
+      "B1": 2.265037685180108,
+      "C1N": 10.052583075984131,
+      "E1": 1.6154162210065195,
+      "B2": 2.8289335179423465,
+      "C2N": 8.212679592892849,
+      "E2": 2.15899972628463,
+      "OUT": 0.0
+    },
+    "tran_ready": true,
+    "tran_error": null,
+    "tran": {
+      "IN": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -0.012784827494680557,
+        "max": 0.012784827494680562,
+        "mean": -3.9459477195692415e-05,
+        "vpp": 0.025569654989361118,
+        "tmax": 0.011257750000000009,
+        "tmin": 0.010757750000000009
+      },
+      "B2": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": 2.6807909948272126,
+        "max": 2.975493499741601,
+        "mean": 2.8294373687228838,
+        "vpp": 0.29470250491438854,
+        "tmax": 0.010757750000000009,
+        "tmin": 0.019257750000000014
+      },
+      "OUT": {
+        "n_total": 648,
+        "n_steady": 324,
+        "min": -2.055687617395612,
+        "max": 1.98366494715272,
+        "mean": -0.023403772440125238,
+        "vpp": 4.039352564548332,
+        "tmax": 0.019257750000000014,
+        "tmin": 0.010757750000000009
+      }
+    },
+    "sch_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_04_Gain1p5x_BoardLegal_E1_GND_sch.png",
+    "sch_size": [
+      1356,
+      760
+    ],
+    "osc_png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab2_Two_Stage_RC_Coupled_Amp\\Sim_Clean_20261213\\Lab2_04_Gain1p5x_BoardLegal_E1_GND_osc.png",
+    "osc_readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  249.169 us\t   12.751 mV\t     1.992 V\r\n  747.508 us\t  -12.744 mV\t    -2.027 V\r\n  498.339 us\t  -25.495 mV\t    -4.020 V",
+      "t1": 0.000249169,
+      "a1": 0.012751,
+      "b1": 1.992,
+      "t2": 0.000747508,
+      "a2": -0.012744,
+      "b2": -2.027,
+      "dt": 0.000498339,
+      "da": -0.025495,
+      "db": -4.02
+    }
+  }
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "chapterId": "lab1",
+    "layerTag": "单级分立 · BJT 偏置与动态指标",
+    "sections": [
+      "分压偏置电路结构与 `9013` / `2N2222A(Zetex)` 模型对照",
+      "静态工作点 $Q$ 测量与二极管挡在路检查异常解读",
+      "$C_E$ 接断 × 空载带载 $2\\times 2$ 动态增益、$R_i$ 串联电阻法与 $R_o$ 归一化法",
+      "示波器四板斧、$C_E<1.5\\,\\mathrm{V_{pp}}$ 现场排错与饱和/截止失真仿真"
+    ],
+    "formulas": [
+      "$A_u \\approx -\\dfrac{\\beta R'_L}{r_{be}+(1+\\beta)R_{E,\\mathrm{ac}}} \\approx -\\dfrac{R'_L}{r_e+R_{E,\\mathrm{ac}}}$",
+      "$R_i = R_s\\dfrac{U_{i,\\mathrm{pp}}}{U_{s,\\mathrm{pp}}-U_{i,\\mathrm{pp}}},\\quad R_{o,\\text{归一化}}=R_L\\left(\\dfrac{|A_{u,\\mathrm{NL}}|}{|A_{u,\\mathrm{L}}|}-1\\right)$",
+      "$\\widehat{U}_{o,\\max}\\le\\min\\{I_{CQ}R'_L,\\; U_{CEQ}-U_{CE,\\mathrm{sat}}\\}$"
+    ],
+    "examTraps": "断开 $C_E$ 时必须用小信号公式定量证明 $A_u$ 骤降、$R_i$ 升至趋近 $R_b$ 且 $R_o$ 仅微增 $+0.4\\%$；测 $R_i$ 时 $R_s$ 必须与 $R_i$ 同量级，测 $R_o$ 时须改回 A 端并接 $C_E$。",
+    "pptFile": "lab1-slides.pdf",
+    "textbookDoc": "Lab1_Report.tex"
+  },
+  {
+    "chapterId": "lab2",
+    "layerTag": "多级级联 · 阻容耦合与板端拓展",
+    "sections": [
+      "双级 `2N2222A` 8 次 PN 结检验与 $V_{CC}=12.02\\,\\mathrm{V}$ 电源校准",
+      "两级静态工作点差异化设计：前级低电流高阻、末级中点大摆幅",
+      "级间加载 $R'_{L1}=R_{c1}\\parallel R_{i2}$、两级反相得同相与示波器 AC 耦合",
+      "板端插孔约束下 $Q$ 点不变的 $1.5$ 倍增益改进（$E_1$-GND 接 $316\\,\\Omega+100\\,\\mu\\mathrm{F}$）"
+    ],
+    "formulas": [
+      "$A_{u1}=-\\dfrac{U_{o1,\\mathrm{pp}}}{U_{i,\\mathrm{pp}}},\\quad A_u=+\\dfrac{U_{o,\\mathrm{pp}}}{U_{i,\\mathrm{pp}}}=A_{u1}A_{u2}$",
+      "$R_{i2}=R_{b3}\\parallel R_{b4}\\parallel[r_{be2}+(1+\\beta_2)R_{e2}]\\approx 8.66\\,\\mathrm{k}\\Omega$",
+      "$R_{e1}\\parallel R_g = \\dfrac{r'_{e1}+R_{e1}}{1.5}-r'_{e1}\\Rightarrow R_g\\approx 322\\,\\Omega\\text{（微调 }316\\,\\Omega\\text{）}$"
+    ],
+    "examTraps": "实验二必须保持跨级负反馈 $C_f/R_f$ 断开；测 $U_{o1}$ 叠加 $2.84\\,\\mathrm{V}$ 直流必须用 AC 耦合；1.5 倍改进须出示最大值与最小值验证对称无失真。",
+    "pptFile": "lab2-slides.pdf",
+    "textbookDoc": "Lab2_Report.tex"
+  },
+  {
+    "chapterId": "lab3",
+    "layerTag": "直流对称 · 差动结构与高 CMRR",
+    "sections": [
+      "两路隔离串联 $\\pm 12\\,\\mathrm{V}$ 电源、18 组二极管挡检查与 $|U_{od}(0)|\\le 5\\,\\mathrm{mV}$ 调零",
+      "互斥尾部 $R_{e1}=10\\,\\mathrm{k}\\Omega$ 与 $V_3$ 恒流源动态等效内阻及 350 倍共模抑制提升",
+      "单双端输出严格 2 倍关系、单源一拖二纯共模与 $1\\%$ 失配零偏甄别",
+      "1 kHz 交流单端 $50\\,\\Omega/510\\,\\Omega$ 分压衰减（$150\\,\\mathrm{mV_{pp}}$ 实得 $136.2\\,\\mathrm{mV_{pp}}$）"
+    ],
+    "formulas": [
+      "$A_{ud}=-\\dfrac{\\beta R_c}{r_{be}+(1+\\beta)R_p/2},\\quad |A_{d,\\text{双}}|=2|A_{d1}|=2|A_{d2}|$",
+      "$A_c^{\\pm}=\\dfrac{U_{\\text{out}}(+0.1)-U_{\\text{out}}(-0.1)}{0.2},\\quad \\mathrm{CMRR}_{\\mathrm{dB}}=20\\log_{10}\\left|\\dfrac{A_d}{A_c}\\right|$",
+      "$U_{i1,\\mathrm{pp}}=U_{s,\\mathrm{pp}}\\cdot\\dfrac{R_{b1}}{R_s+R_{b1}}=150\\times\\dfrac{510}{560}=136.6\\,\\mathrm{mV_{pp}}$"
+    ],
+    "examTraps": "纯共模禁止双源独立驱动以免混入寄生差模；调零后 $U_{od}\\approx 0$ 但两管集电极对地仍约 $6.2\\sim 6.4\\,\\mathrm{V}$；交流计算必须用板端实测输入。",
+    "pptFile": "lab3-slides.pdf",
+    "textbookDoc": "Lab3_Report.tex"
+  },
+  {
+    "chapterId": "lab4",
+    "layerTag": "负反馈工程 · 组态分析与假设失效",
+    "sections": [
+      "四种负反馈组态选型、$20\\,\\mathrm{mV_{pp}}$ 四板斧与 Function 精调纵向展开",
+      "电压串联负反馈开闭环四工况对比：$R_o$ 降幅 $92.25\\%$、带载保持率 $93.17\\%$",
+      "$F_{uu}=R_{e1}/(R_f+R_{e1})$ 与 $2.2\\,\\mathrm{k}\\Omega$ 反馈网络负载效应修正（误差降至 $-0.87\\%$）",
+      "拓展题纯分立电流串联负反馈 $|A_{uf}|\\approx 2$：双前提失效诊断、$C_{e2}$ 上移与浮地差测"
+    ],
+    "formulas": [
+      "$F_{uu}\\approx\\dfrac{R_{e1}}{R_f+R_{e1}}=0.09091,\\quad A'_u=A_u\\dfrac{2.2\\,\\mathrm{k}\\Omega}{2.2\\,\\mathrm{k}\\Omega+R_o}$",
+      "$A_{uf}=\\dfrac{A'_u}{1+A'_u F_{uu}},\\quad R_{of}=\\dfrac{R'_o}{1+A'_u F_{uu}}$",
+      "$u_f=(i_L+i_{e1})R_{e1},\\quad u_L=u_D-u_{\\mathrm{FB}},\\quad R_{of,\\mathrm{CSFB}}=171.1\\,\\mathrm{k}\\Omega$"
+    ],
+    "examTraps": "拓展题直接按 $|A_{uf}|\\approx R_L/R_{e1}$ 取 $R_{e1}=1\\,\\mathrm{k}\\Omega$ 会同时违反深度负反馈与忽略 $i_{e1}$ 两条前提；浮地负载单端测 D 点会误得 $3u_i$。",
+    "pptFile": "lab4-slides.pdf",
+    "textbookDoc": "Lab4_Report.tex"
+  },
+  {
+    "chapterId": "lab5",
+    "layerTag": "集成运放综合 · 四运放波形变换系统",
+    "sections": [
+      "三套候选方案对比与四运放模块化方案 C 架构选型（`MK-3A` + `ZYMNX-1`）",
+      "第一级 `U1` 同相过零比较与双向 `1N4733A` 稳压限幅（$R_3=510\\,\\Omega$）",
+      "第二级 `U2` 同相求和搬移 $u_{o2}=\\frac{5}{6}u_{o1}+5\\,\\mathrm{V}$ 与第三级 `U3/U4` 实用反相积分",
+      "压摆率与饱和恢复修正、6 工况带载规律及课件第 9 页两道思考题"
+    ],
+    "formulas": [
+      "$u_{o2}=1.25\\left(\\dfrac{2}{3}u_{o1}+4.0\\right)=\\dfrac{5}{6}u_{o1}+5.0\\,\\mathrm{V}$",
+      "$R_8=\\dfrac{U_{o1}R_{10}}{U_{\\mathrm{mid,pk}}}\\tanh\\!\\left(\\dfrac{T}{4R_{10}C_1}\\right)\\approx 5.00\\,\\mathrm{k}\\Omega\\text{（级联调 }4.8\\,\\mathrm{k}\\Omega\\text{）}$",
+      "$u_{o3}=-\\left(\\dfrac{10}{10}u_{\\mathrm{mid}}+\\dfrac{10}{40}\\times(-12)\\right)=-u_{\\mathrm{mid}}+3.0\\,\\mathrm{V}$"
+    ],
+    "examTraps": "禁止调电源凑波形、禁止直接接外部电压源抬电位；$R_3$ 过大（$3.3\\,\\mathrm{k}\\Omega$）会抽干稳压电流导致全链路崩溃；实测务必用 DC 耦合。",
+    "pptFile": "lab5-slides.pdf",
+    "textbookDoc": "Lab5_Report.tex"
+  },
+  {
+    "chapterId": "general",
+    "layerTag": "通用规范 · 仪器实操、仿真与报告写作",
+    "sections": [
+      "Tektronix TBS1102C 四板斧法、AC/DC 耦合选择与精调垂直量程",
+      "AFG1022 高阻挡 $50\\,\\Omega$ 内阻分压、信号源 Output Enable 与共地规范",
+      "万用表断电隔离测阻、在路二极管挡分流异常与实验板实虚线规则",
+      "Multisim 14.3 零交叉正交连线、模型替代与理论/仿真/实测三方误差归因"
+    ],
+    "formulas": [
+      "$\\sigma_{\\text{avg}}=\\dfrac{\\sigma}{\\sqrt{N}}=\\dfrac{\\sigma}{16}\\quad (N=256)$",
+      "$\\delta=\\dfrac{X_{\\text{实测}}-X_{\\text{仿真}}}{X_{\\text{仿真}}}\\times 100\\%$"
+    ],
+    "examTraps": "绝不用信号发生器面板值代替示波器实测输入，绝不靠 AutoSet 或 Stop 抓抖动小信号，测电阻前必须断电隔离。",
+    "pptFile": "lab1-slides.pdf",
+    "textbookDoc": "Lab1_Report.tex"
+  }
+]

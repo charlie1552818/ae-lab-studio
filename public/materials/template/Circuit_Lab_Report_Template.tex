@@ -1,0 +1,91 @@
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+% 电路实验报告模板，使用 XeLaTeX 编译。封面原始图片不修改。
+\usepackage{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{booktabs}
+\geometry{a4paper,left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm}
+\graphicspath{{latex_assets/}}
+% 更换可编辑文字字体，原始图像内的汉字不受影响。
+\setCJKmainfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setCJKsansfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.25}
+\pagestyle{empty}
+
+\newcommand{\reportheading}[1]{%
+  \par\noindent{\bfseries\zihao{4}#1}\par\vspace{0.5em}%
+}
+\newcommand{\reportsubheading}[1]{%
+  \par\noindent{\bfseries\zihao{-4}#1}\par\vspace{0.5em}%
+}
+% 封面冒号后统一下划线。
+\newcommand{\coverfill}[1]{%
+  \underline{\makebox[7.1cm][l]{\hspace{0.35em}#1}}%
+}
+
+\begin{document}
+% -------------------- 封面 --------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.15cm}
+\noindent\includegraphics[width=2.22cm]{image2.jpeg}
+\vspace{0.2cm}
+\begin{center}
+  \includegraphics[width=12cm]{image1.jpeg}
+\end{center}
+\vspace{3.1cm}
+\begin{center}
+  {\bfseries\zihao{2}实验1 XXXXXXXX}
+\end{center}
+\vspace{2.7cm}
+\begin{center}
+{\zihao{-3}\bfseries
+\renewcommand{\arraystretch}{2.15}
+\begin{tabular}{@{}r@{\hspace{0.75em}}l@{}}
+课\hspace{1.1em}程： & \coverfill{电路实验}\\
+学\hspace{1.1em}院： & \coverfill{xxxxxx学院}\\
+专业班级： & \coverfill{}\\
+姓\hspace{1.1em}名： & \coverfill{}\\
+学\hspace{1.1em}号： & \coverfill{}\\
+指导老师： & \coverfill{杨健}
+\end{tabular}
+}
+\end{center}
+\end{titlepage}
+
+% -------------------- 实验正文 --------------------
+\begin{center}
+  {\bfseries\zihao{3}实验一 常用电子仪器仪表}
+\end{center}
+\vspace{1em}
+\reportheading{一、实验目的}
+\vspace{2cm}
+\reportheading{二、实验仪器设备}
+\vspace{2cm}
+\reportheading{三、实验原理及实验内容}
+\vspace{3cm}
+\reportheading{四、实验仿真}
+\reportsubheading{1、仿真电路}
+\vspace{1cm}
+\reportsubheading{2、仿真数据}
+% 此处插入 booktabs 三线表；旧示例图已移除。
+\vspace{1cm}
+\reportheading{五、实验数据}
+\reportsubheading{1、实验电路}
+\par\noindent\textbf{XXX}\par\vspace{0.5em}
+\reportsubheading{2、实验数据}
+% 此处插入 booktabs 三线表；旧示例图已移除。
+\vspace{1cm}
+\reportheading{六、实验结果分析}
+\vspace{1em}
+\reportheading{七、思考题}
+\vspace{1em}
+\reportheading{八、实验总结}
+\vspace{1em}
+\reportheading{九、实验讨论}
+\end{document}

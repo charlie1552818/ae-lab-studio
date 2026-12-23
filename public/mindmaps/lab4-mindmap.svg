@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 576" width="970" height="576">
+  <rect width="970" height="576" fill="#FAF7F0"/>
+  <rect x="8" y="8" width="954" height="560" fill="none" stroke="#D9D2C4" stroke-width="1.5"/>
+  <path d="M246.0 288.0 H278.0 M278.0 125.0 V457.0" fill="none" stroke="#6C655B" stroke-width="2"/>
+  <g id="node-lab4-root"><rect x="36" y="251.0" width="210" height="74" fill="#1C1B18"/><text x="141.0" y="283.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#FFFDF8">实验4 负反馈放大电路</text><text x="141.0" y="305.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#D8D2C6">VSFB 原电路 + CSFB 拓展</text></g>
+  <path d="M278.0 125.0 H310.0" fill="none" stroke="#14829A" stroke-width="2"/>
+  <g id="node-lab4-b0"><rect x="310" y="103.0" width="210" height="44" fill="#EAF3F6" stroke="#14829A" stroke-width="1.8"/><rect x="310" y="103.0" width="6" height="44" fill="#14829A"/><text x="326" y="130.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">跨级电压串联负反馈</text></g>
+  <path d="M520.0 125.0 H548.0 M548.0 59.0 V191.0" fill="none" stroke="#14829A" stroke-width="1.5"/>
+  <path d="M548.0 59.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab4-b0-l0"><rect x="590" y="42.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="63.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">输出 D 经 Rf=2kΩ、Cf=10μF 回接 E1，瞬时极性判为负反馈</text></g>
+  <path d="M548.0 103.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab4-b0-l1"><rect x="590" y="86.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="107.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">20mVpp 极小信号须用四板斧 + Function 精调 8.95mV/div</text></g>
+  <path d="M548.0 147.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab4-b0-l2"><rect x="590" y="130.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="151.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">断电隔离实测 RL=1993Ω，开闭环与 CSFB 静态 Q 点完全不变</text></g>
+  <path d="M548.0 191.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab4-b0-l3"><rect x="590" y="174.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="195.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">空载增益 99.41 降至 9.20；Ro 降 92.25%，保持率升至 93.17%</text></g>
+  <path d="M278.0 291.0 H310.0" fill="none" stroke="#C97A16" stroke-width="2"/>
+  <g id="node-lab4-b1"><rect x="310" y="269.0" width="210" height="44" fill="#FBF1DF" stroke="#C97A16" stroke-width="1.8"/><rect x="310" y="269.0" width="6" height="44" fill="#C97A16"/><text x="326" y="296.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">公式验证与反馈负载效应</text></g>
+  <path d="M520.0 291.0 H548.0 M548.0 247.0 V335.0" fill="none" stroke="#C97A16" stroke-width="1.5"/>
+  <path d="M548.0 247.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab4-b1-l0"><rect x="590" y="230.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="251.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">忽略 2.2kΩ 反馈负载时理论 Auf=9.904 偏高 +7.6%</text></g>
+  <path d="M548.0 291.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab4-b1-l1"><rect x="590" y="274.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="295.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">修正 A&#x27;u=53.51 后理论 9.124，与实测 9.204 仅差 -0.87%</text></g>
+  <path d="M548.0 335.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab4-b1-l2"><rect x="590" y="318.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="339.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">Re1=200Ω 与 Re2=130Ω 为各级局部电流串联负反馈电阻</text></g>
+  <path d="M278.0 457.0 H310.0" fill="none" stroke="#2D7A4D" stroke-width="2"/>
+  <g id="node-lab4-b2"><rect x="310" y="435.0" width="210" height="44" fill="#EEF4EA" stroke="#2D7A4D" stroke-width="1.8"/><rect x="310" y="435.0" width="6" height="44" fill="#2D7A4D"/><text x="326" y="462.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">拓展题：电流串联 |Auf|≈2</text></g>
+  <path d="M520.0 457.0 H548.0 M548.0 391.0 V523.0" fill="none" stroke="#2D7A4D" stroke-width="1.5"/>
+  <path d="M548.0 391.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab4-b2-l0"><rect x="590" y="374.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="395.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">RL=2kΩ 浮地串于 D 与 Cf 之间回接 E1，稳定负载电流</text></g>
+  <path d="M548.0 435.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab4-b2-l1"><rect x="590" y="418.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="439.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">双假设失效：AgFiu 未远大于 1 且 ie1 不可忽略，初版仅 1.637</text></g>
+  <path d="M548.0 479.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab4-b2-l2"><rect x="590" y="462.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="483.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">修正：Ce2 上移全旁路 E2 + Re1=970Ω，实得 |Auf|=2.0024</text></g>
+  <path d="M548.0 523.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab4-b2-l3"><rect x="590" y="506.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="527.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">差分跨测 uL=uD-uFB 防 3ui 陷阱；变负载反推 Rof=171.1kΩ</text></g>
+</svg>

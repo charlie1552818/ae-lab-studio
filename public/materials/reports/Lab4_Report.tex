@@ -1,0 +1,333 @@
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+% 实验 4 正式实验报告（XeLaTeX 编译）
+\usepackage{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{labelsep=space,font=small}
+\captionsetup[subfigure]{labelsep=space,font=footnotesize}
+\geometry{a4paper,left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm}
+\graphicspath{{build/assets/}{../03_Simulation/figures/}{../01_Raw_Data/Photos/}}
+\setCJKmainfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setCJKsansfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.22}
+\pagestyle{plain}
+
+\newcommand{\reportheading}[1]{%
+  \par\vspace{0.45em}\penalty-100\noindent{\bfseries\zihao{4}#1}\par\nobreak\vspace{0.35em}\nobreak%
+}
+\newcommand{\reportsubheading}[1]{%
+  \par\vspace{0.35em}\penalty-100\noindent{\bfseries\zihao{-4}#1}\par\nobreak\vspace{0.25em}\nobreak%
+}
+\newcommand{\coverfill}[1]{%
+  \underline{\makebox[7.1cm][l]{\hspace{0.35em}#1}}%
+}
+
+\begin{document}
+% -------------------- 封面 --------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.15cm}
+\noindent\includegraphics[width=2.22cm]{image2.jpeg}
+\vspace{0.2cm}
+\begin{center}
+  \includegraphics[width=12cm]{image1.jpeg}
+\end{center}
+\vspace{1.7cm}
+\begin{center}
+  {\bfseries\zihao{2}实验4\\[0.5em]负反馈放大电路}
+\end{center}
+\vspace{1.4cm}
+\begin{center}
+{\zihao{-3}\bfseries
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}r@{\hspace{0.75em}}l@{}}
+课\hspace{1.1em}程： & \coverfill{模拟电子技术实验}\\
+学\hspace{1.1em}院： & \coverfill{自动化学院}\\
+专业班级： & \coverfill{25 级自动化创新班}\\
+姓\hspace{1.1em}名： & \coverfill{陈汉理}\\
+学\hspace{1.1em}号： & \coverfill{3125000866}\\
+指导老师： & \coverfill{杨健}
+\end{tabular}
+}
+\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+
+\begin{center}
+{\bfseries\zihao{3}实验四 负反馈放大电路}
+\end{center}
+
+\reportheading{一、实验目的}
+\begin{enumerate}
+\item 加深理解负反馈放大电路的工作原理、四种基本反馈组态的判别及负反馈对放大电路性能的改善作用。
+\item 掌握两级阻容耦合放大电路跨级交流电压串联负反馈的接入调试方法，测定开环与闭环的电压放大倍数及输出电阻。
+\item 定量验证闭环电压放大倍数公式 $A_{uf}=A_u/(1+A_u F_{uu})$ 与输出电阻公式 $R_{of}=R_o/(1+A_u F_{uu})$，理解反馈网络负载效应。
+\item 在现有两级纯分立晶体管放大电路基础上，自主设计并调试闭环电压放大倍数 $|A_{uf}|\approx 2$ 的\textbf{电流串联负反馈}放大电路，完成 Multisim 14.3 仿真验证。
+\end{enumerate}
+
+\reportheading{二、实验仪器设备}
+两级阻容耦合放大与负反馈实验板（沿用实验二两只 2N2222A NPN 三极管）、直流稳压电源（实测板端 $V_{CC}=12.05\,\mathrm{V}$）、函数信号发生器、数字万用表、Tektronix TBS1102C 双踪示波器、连接导线及 NI Multisim 14.3 仿真软件。断电隔离测得外接负载电阻实际阻值 $R_L=1993\,\Omega$（标称 $2\,\mathrm{k}\Omega$）。实物测量完成于 2026 年 10 月 23 日。
+
+\reportheading{三、实验原理及实验内容}
+\reportsubheading{1、跨级交流电压串联负反馈电路}
+本实验沿用实验二两级共射放大电路（$R_{b1}=100\,\mathrm{k}\Omega,R_{b2}=24\,\mathrm{k}\Omega,R_{c1}=2.2\,\mathrm{k}\Omega,R_{e1}=200\,\Omega,R'_{e1}=1.6\,\mathrm{k}\Omega,C_{e1}=100\,\mu\mathrm{F}$；$R_{b3}=47\,\mathrm{k}\Omega,R_{b4}=15\,\mathrm{k}\Omega,R_{c2}=2.0\,\mathrm{k}\Omega,R_{e2}=130\,\Omega,R'_{e2}=1.0\,\mathrm{k}\Omega,C_{e2}=100\,\mu\mathrm{F}$；$C_1=C_2=C_3=10\,\mu\mathrm{F}$）。由输出端 D 经反馈电阻 $R_f=2\,\mathrm{k}\Omega$ 与隔直反馈电容 $C_f=10\,\mu\mathrm{F}$ 引回第一级发射极 $\mathrm{E}_1$ 构成跨级交流负反馈回路（图 1；注：实验报告册与实验板实装 $R_f=2\,\mathrm{k}\Omega$，旧教程曾印作 $10\,\mathrm{k}\Omega$，本实验与仿真严格按实物板 $2\,\mathrm{k}\Omega$ 执行）。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.90\linewidth,height=5.6cm,keepaspectratio]{build/assets/Negative_Feedback_Circuit_Slides_No_Top_Title.png}
+\caption{两级阻容耦合放大器与跨级电压串联负反馈电路示意图}
+\end{figure}
+
+利用瞬时极性法判别：输入 $u_i(+)\to T_1$ 集电极 $(-)\to T_2$ 基极 $(-)\to T_2$ 集电极 $(+)\to u_o(+)$，经 $R_f,C_f$ 反馈至 $T_1$ 发射极使 $u_f(+)$，削弱净输入 $u_{be1}=u_i-u_f$，故为\textbf{交流电压串联负反馈}。断开 $R_f$--$C_f$ 支路称开环，接入称闭环；$C_f$ 隔断直流，保证闭环不改变各级静态工作点。
+
+\reportsubheading{2、负反馈理论关系与输出电阻计算}
+设开环电压放大倍数为 $A_u$，反馈系数为 $F_{uu}$，环路增益 $T=A_u F_{uu}$，\textbf{反馈深度} $D=1+A_u F_{uu}$，则有：
+\begin{equation}
+\begin{aligned}
+A_{uf}&=\frac{A_u}{1+A_u F_{uu}},\qquad
+R_{of}=\frac{R_o}{1+A_u F_{uu}},\\
+F_{uu}&=\left.\frac{u_f}{u_o}\right|_{i_{e1}=0}\approx\frac{R_{e1}}{R_f+R_{e1}}=\frac{200}{2200}=0.09091.
+\end{aligned}
+\end{equation}
+深度负反馈（$A_u F_{uu}\gg 1$）下 $A_{uf}\approx 1/F_{uu}\approx 11.0$。若进一步计入反馈网络对基本放大器输出端的并联负载效应（$R_f+R_{e1}=2.2\,\mathrm{k}\Omega$ 并接于输出端），带负载效应修正的开环基本放大器参数为 $A'_u=A_u\frac{2.2\,\mathrm{k}\Omega}{2.2\,\mathrm{k}\Omega+R_o}$、$R'_o=R_o\parallel 2.2\,\mathrm{k}\Omega$，对应修正反馈深度 $D'=1+A'_u F_{uu}$。实测输出电阻按同反馈状态下的空载、带载归一化增益求取：
+\begin{equation}
+|A_u|=\frac{U_{o,\mathrm{pp}}}{U_{i,\mathrm{pp}}},\qquad
+R_o=R_L\left(\frac{|A_{u,\mathrm{NL}}|}{|A_{u,\mathrm{L}}|}-1\right).
+\end{equation}
+
+\reportheading{四、原电路开闭环四工况 Multisim 14.3 仿真}
+在 NI Multisim 14.3 中按零交叉正交规范搭建 $V_{CC}=12.05\,\mathrm{V}$、$R_L=1993\,\Omega$、$R_f=2\,\mathrm{k}\Omega$、$C_f=10\,\mu\mathrm{F}$ 的开环/闭环与空载/带载四套电路（原理图中 $R'_{e1},R'_{e2}$ 标作 \texttt{Rep1,Rep2}），输入 $10.1\,\mathrm{mV_{pk}}$（$20.2\,\mathrm{mV_{pp}}$）、$1\,\mathrm{kHz}$ 正弦波。静态工作点仿真（开环与闭环完全一致）见表 1，动态四工况结果见表 2，零交叉原理图与白底示波器波形见图 2 和图 3。
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{两级负反馈放大电路静态工作点 Multisim 仿真结果（$V_{CC}=12.05\,\mathrm{V}$）}
+\begin{tabular}{lrrrrrrr}\toprule
+晶体管 & $U_{BQ}/\mathrm{V}$ & $U_{CQ}/\mathrm{V}$ & $U_{EQ}/\mathrm{V}$ & $I_{EQ}/\mathrm{mA}$ & $I_{CQ}/\mathrm{mA}$ & $U_{BEQ}/\mathrm{V}$ & $U_{CEQ}/\mathrm{V}$\\\midrule
+$Q_1$（第 1 级） & 2.271 & 10.076 & 1.621 & 0.901 & 0.897 & 0.650 & 8.455\\
+$Q_2$（第 2 级） & 2.836 & 8.230 & 2.166 & 1.917 & 1.910 & 0.670 & 6.065\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{原电路四工况 Multisim 14.3 瞬态仿真结果（$f=1\,\mathrm{kHz},U_{i,\mathrm{pp}}=20.18\,\mathrm{mV}$）}
+\begin{tabular}{llrrrrr}\toprule
+反馈状态 & 负载 $R_L$ & $U_{i,\mathrm{pp}}/\mathrm{mV}$ & $U_{o,\mathrm{pp}}/\mathrm{mV}$ & $A_u$ & 空载保持率 & $R_o/\mathrm{k}\Omega$\\\midrule
+开环 & $\infty$（空载） & 20.18 & 2126.48 & $+105.396$ & $100\%$ & \raisebox{-1.5ex}[0pt]{1.986}\\
+开环 & $1993\,\Omega$ & 20.18 & 1065.15 & $+52.793$ & $50.09\%$ & \\\midrule
+闭环 & $\infty$（空载） & 20.17 & 187.74 & $+9.308$ & $100\%$ & \raisebox{-1.5ex}[0pt]{0.160}\\
+闭环 & $1993\,\Omega$ & 20.17 & 173.77 & $+8.615$ & $92.56\%$ & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab4_01_OL_NoLoad_sch.png}
+\caption{开环空载电路原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab4_01_OL_NoLoad_osc.png}
+\caption{开环空载波形（$2.116\,\mathrm{V_{pp}}$，同相）}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab4_02_OL_Loaded_1993_sch.png}
+\caption{开环带载 $1993\,\Omega$ 原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab4_02_OL_Loaded_1993_osc.png}
+\caption{开环带载波形（$1.060\,\mathrm{V_{pp}}$，降幅近半）}
+\end{subfigure}
+\caption{开环空载与带载 $1993\,\Omega$ 的 Multisim 原理图与示波器波形}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../03_Simulation/figures/Lab4_03_CL_NoLoad_sch.png}
+\caption{闭环空载原理图（跨级 $C_f,R_f$ 接至 $\mathrm{E}_1$）}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../03_Simulation/figures/Lab4_03_CL_NoLoad_osc.png}
+\caption{闭环空载波形（$187.2\,\mathrm{mV_{pp}}$，同相）}
+\end{subfigure}\\[0.35em]
+\begin{subfigure}[t]{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../03_Simulation/figures/Lab4_04_CL_Loaded_1993_sch.png}
+\caption{闭环带载 $1993\,\Omega$ 原理图}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../03_Simulation/figures/Lab4_04_CL_Loaded_1993_osc.png}
+\caption{闭环带载波形（$173.2\,\mathrm{mV_{pp}}$）}
+\end{subfigure}
+\caption{闭环电压串联负反馈空载与带载的 Multisim 原理图与示波器波形}
+\end{figure}
+
+\reportheading{五、硬件实验数据记录与实测波形}
+通电前万用表二极管挡测得 $T_1$ 正向 B--E $0.723\,\mathrm{V}$、B--C $0.721\,\mathrm{V}$，$T_2$ 正向 B--E $0.721\,\mathrm{V}$、B--C $0.719\,\mathrm{V}$，反向均 OL，两管完好。实测静态工作点及四工况交流动态数据按教材表 5.5.2、表 5.5.3 填入表 3 与表 4，现场示波器截屏与实验板外观见图 4 和图 5。
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{负反馈放大电路静态工作点硬件实测表（对应教材表 5.5.2，$V_{CC}=12.05\,\mathrm{V}$）}
+\begin{tabular}{lrrrrrrr}\toprule
+晶体管 & $U_{BQ}/\mathrm{V}$ & $U_{CQ}/\mathrm{V}$ & $U_{EQ}/\mathrm{V}$ & $I_{EQ}/\mathrm{mA}$ & $I_{CQ}/\mathrm{mA}$ & $U_{BEQ}/\mathrm{V}$ & $U_{CEQ}/\mathrm{V}$\\\midrule
+$T_1$（第 1 级） & 2.22 & 10.10 & 1.59 & 0.883 & 0.886 & 0.63 & 8.51\\
+$T_2$（第 2 级） & 2.78 & 8.25 & 2.14 & 1.894 & 1.900 & 0.64 & 6.11\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{开闭环、空载与带载（$R_L=1993\,\Omega$）动态性能实测表（对应教材表 5.5.3）}
+\begin{tabular}{llrrrrr}\toprule
+反馈状态 & 负载 $R_L$ & $U_{i,\mathrm{pp}}/\mathrm{mV}$ & $U_{o,\mathrm{pp}}/\mathrm{mV}$ & $A_u$ & 空载保持率 & $R_o/\mathrm{k}\Omega$\\\midrule
+开环 & $\infty$（空载） & 20.40 & 2028.0 & $+99.412$ & $100\%$ & \raisebox{-1.5ex}[0pt]{1.887}\\
+开环 & $1993\,\Omega$ & 20.17 & 1030.0 & $+51.066$ & $51.37\%$ & \\\midrule
+闭环 & $\infty$（空载） & 20.22 & 186.1 & $+9.204$ & $100\%$ & \raisebox{-1.5ex}[0pt]{0.146}\\
+闭环 & $1993\,\Omega$ & 20.14 & 172.7 & $+8.575$ & $93.17\%$ & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{../01_Raw_Data/Photos/01_Open_Loop_No_Load.png}
+\caption{开环空载（$20.40\,\mathrm{mV}/2028\,\mathrm{mV}$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{../01_Raw_Data/Photos/02_Open_Loop_Loaded_RL1993Ohm.png}
+\caption{开环带载 $1993\,\Omega$（$20.17\,\mathrm{mV}/1030\,\mathrm{mV}$）}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{../01_Raw_Data/Photos/03_Closed_Loop_No_Load.png}
+\caption{闭环空载（$20.22\,\mathrm{mV}/186.1\,\mathrm{mV}$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{../01_Raw_Data/Photos/04_Closed_Loop_Loaded_RL1993Ohm.png}
+\caption{闭环带载 $1993\,\Omega$（$20.14\,\mathrm{mV}/172.7\,\mathrm{mV}$）}
+\end{subfigure}
+\caption{实验四开闭环四工况现场示波器实测波形}
+\end{figure}
+
+\begin{figure}[H]\centering
+\rotatebox{90}{\includegraphics[height=0.68\linewidth,width=5.2cm,keepaspectratio]{../01_Raw_Data/Photos/06_Lab_Board_Photo.png}}
+\caption{两级放大与负反馈实验板实物外观（未接线状态，展示各测试端口与元件布局）}
+\end{figure}
+
+\reportheading{六、实验结果分析与负反馈公式定量验证}
+\reportsubheading{1、仿真与实测对比及输出电阻降幅}
+将表 2 与表 4 对比，四种工况下实测增益与 Multisim 仿真偏差依次仅为 $-5.68\%$、$-3.27\%$、$-1.12\%$ 和 $-0.47\%$——引入深度负反馈后，闭环增益偏差由 $5.7\%$ 急剧收敛至不足 $0.5\%$，直观体现了负反馈对晶体管离散参数漂移的强抑制作用。同时，接入跨级电压串联负反馈后，实测输出电阻由 $1886.8\,\Omega$ 大幅降至 $146.1\,\Omega$（降低 \textbf{$92.25\%$}，仿真由 $1985.8\,\Omega$ 降至 $160.2\,\Omega$，降低 $91.93\%$），带 $1993\,\Omega$ 负载时的输出电压保持率由 $51.37\%$ 跃升至 $93.17\%$。
+
+\reportsubheading{2、定量验证 $A_{uf}=\dfrac{A_u}{1+A_u F_{uu}}$ 与 $R_{of}=\dfrac{R_o}{1+A_u F_{uu}}$（课堂数据处理 2）}
+以标称 $F_{uu}=\frac{R_{e1}}{R_f+R_{e1}}=0.09091$ 分别按理想开环与计入反馈网络负载效应（$R_f+R_{e1}=2.2\,\mathrm{k}\Omega$ 并接输出端）两种模型进行验证（表 5）：
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\caption{负反馈理论公式 $A_{uf}=A_u/(1+A_u F_{uu})$ 与 $R_{of}=R_o/(1+A_u F_{uu})$ 定量验证表}
+\begin{tabular}{llrrrrrr}\toprule
+数据源 & 计算模型 & $A_u(A'_u)$ & $D$ & 理论 $A_{uf}$ & 实际 $A_{uf}$ & 理论 $R_{of}$/$\Omega$ & 实际 $R_{of}$/$\Omega$\\\midrule
+硬件实测 & 忽略反馈负载 & 99.41 & 10.037 & 9.904（$+7.6\%$） & 9.204 & 188.0 & 146.1\\
+硬件实测 & 计入 $2.2\,\mathrm{k}\Omega$ 负载 & 53.51 & 5.865 & \textbf{9.124（$-0.87\%$）} & 9.204 & 173.2 & 146.1\\\midrule
+Multisim & 忽略反馈负载 & 105.40 & 10.581 & 9.960（$+7.0\%$） & 9.308 & 187.7 & 160.2\\
+Multisim & 计入 $2.2\,\mathrm{k}\Omega$ 负载 & 55.39 & 6.036 & \textbf{9.178（$-1.40\%$）} & 9.308 & 172.9 & 160.2\\\bottomrule
+\end{tabular}
+\end{table}
+由表 5 可见，若忽略反馈网络 $R_f+R_{e1}=2.2\,\mathrm{k}\Omega$ 对末级输出端（$R_o\approx 1.9\,\mathrm{k}\Omega$）的显著分流，直接套用空载 $A_u$ 会高估闭环增益约 $7\%$；而按方框图法计入反馈网络单向负载效应后，理论计算值 $9.124$ 与实测闭环空载 $9.204$ 误差骤降至 \textbf{$-0.87\%$}，输出电阻预测值 $173\,\Omega$ 亦与实测 $146\,\Omega$、仿真 $160\,\Omega$ 高度一致，严密验证了负反馈基本关系式。
+
+\reportheading{七、教材与课堂基础思考题}
+\reportsubheading{1、（教材 P91 第 1 题）负反馈对放大电路的性能提升带来哪些好处？缺点是什么？}
+\begin{itemize}
+\item \textbf{主要好处}：（1）显著提高闭环放大倍数稳定性，使其几乎不再依赖晶体管 $\beta$ 离散与温度变化（本实验闭环实测与仿真偏差降至 $0.47\%$）；（2）按组态定向改善输入、输出电阻（本实验电压串联负反馈使 $R_o$ 降低 $92.3\%$、带载能力大增，同时提高输入电阻）；（3）展宽通频带（$f_{Hf}\approx Df_H,f_{Lf}\approx f_L/D$）；（4）抑制放大电路内部产生的非线性失真与内部噪声。
+\item \textbf{主要缺点}：（1）以牺牲电压放大倍数为代价（本实验空载增益由 $99.4$ 降至 $9.2$）；（2）多级放大电路引入过深负反馈时，高频附加相移可能使环路满足自激条件，产生高频峰化甚至自激振荡，必须注意相位裕度与消振补偿。
+\end{itemize}
+
+\reportsubheading{2、（教材 P91 第 2 题 / 课件题 1）在实验电路中，$R_{e1}$、$R_{e2}$ 是负反馈电阻吗？为什么？}
+\textbf{是负反馈电阻}。第一级未旁路电阻 $R_{e1}=200\,\Omega$ 与第二级未旁路电阻 $R_{e2}=130\,\Omega$ 分别串联在各自晶体管的发射极交直流回路中，产生\textbf{本级局部电流串联负反馈}：当射极电流 $i_e$ 增大时，其上的压降 $u_e=i_e R_e$ 随之升高，在基极电位一定时使净输入电压 $u_{be}=u_b-u_e$ 减小，从而抑制 $i_c\approx i_e$ 的增长。与此同时，被 $100\,\mu\mathrm{F}$ 电容（$1\,\mathrm{kHz}$ 容抗仅 $1.59\,\Omega$）旁路的 $R'_{e1}=1.6\,\mathrm{k}\Omega$、$R'_{e2}=1.0\,\mathrm{k}\Omega$ 主要起直流负反馈稳 $Q$ 点作用，对中频交流几乎无反馈。须注意将两级固有的局部发射极负反馈与跨级 $R_f$--$C_f$ 电压串联负反馈加以区分，本实验所谓“开环/闭环”仅指跨级反馈回路的断开与接入。
+
+\reportheading{八、拓展设计题：纯分立晶体管电流串联负反馈放大电路（$|A_{uf}|\approx 2$）}
+按照课堂拓展任务要求的五个部分，完全基于现有两级纯分立 2N2222A 晶体管放大电路（\textbf{不使用任何理想受控电压源 VCVS 或外加运放}），设计并调试闭环负载电压放大倍数 $|A_{uf}|=|u_L/u_i|\approx 2$ 的电流串联负反馈放大电路。
+
+\reportsubheading{1、电路方案}
+为了在输出端实现真正的\textbf{负载电流采样}，并保持原电路静态工作点不变，对原两级电路作如下物理改造：
+\begin{enumerate}
+\item \textbf{浮地负载电流采样与回送}：移除原跨级电压反馈电阻 $R_f$，将负载电阻 $R_L=2\,\mathrm{k}\Omega$ 脱离参考地改为浮地串接在输出端 D（$C_3$ 右端）与隔直电容 $C_f=10\,\mu\mathrm{F}$ 之间，$C_f$ 另一端直接接入第一级发射极 $\mathrm{E}_1$（构成 $\mathrm{D}\to R_L\to C_f\to \mathrm{E}_1$ 通路）。输出电流 $i_L$ 完整流经 $R_L$ 与 $C_f$ 注入 $\mathrm{E}_1$，在第一级未旁路发射极电阻 $R_{e1}$ 上建立与负载电流严格成正比的反馈电压 $u_f$。
+\item \textbf{瞬时极性验证}：输入 $u_i(+)\to T_1$ 集电极 $(-)\to T_2$ 集电极 $(+)\to u_D(+)$，推动负载电流 $i_L$ 自 D 流向 $\mathrm{E}_1$，抬高 $T_1$ 发射极电位 $u_f(+)$，使净输入 $u_{be1}=u_i-u_f$ 减小，确认为\textbf{跨级交流电流串联负反馈}；因 $C_3$、$C_f$ 均隔直，各级直流偏置零变化。
+\item \textbf{两阶段迭代设计}：初版保留原二级局部退化 $R_{e2}=130\,\Omega$、按简化公式取 $R_{e1}=1\,\mathrm{k}\Omega,R'_{e1}=800\,\Omega$（保持直流总阻值 $1.8\,\mathrm{k}\Omega$ 不变）；修正版将第二级旁路电容 $C_{e2}=100\,\mu\mathrm{F}$ 上移至 $\mathrm{E}_2$ 旁路全部 $1.13\,\mathrm{k}\Omega$（直流工作点仍 100\% 不变！），使开环跨导增益提高约 6 倍进入深度负反馈，并将第一级发射极阻值精细分配为 \textbf{$R_{e1}=970\,\Omega$、$R'_{e1}=830\,\Omega$}。两版零交叉原理图见图 6。
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab4_05_CSFB_Naive_Initial_sch.png}
+\caption{初版方案（$R_{e1}=1\,\mathrm{k}\Omega,R'_{e1}=800\,\Omega$，$C_{e2}$ 保留原位）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab4_06_CSFB_Corrected_Gain2_sch.png}
+\caption{修正方案（$C_{e2}$ 全旁路 $\mathrm{E}_2$，$R_{e1}=970\,\Omega,R'_{e1}=830\,\Omega$）}
+\end{subfigure}
+\caption{纯分立晶体管电流串联负反馈放大电路两阶段 Multisim 零交叉原理图（XSC1 B 通道差分跨接 $R_L$ 两端）}
+\end{figure}
+
+\reportsubheading{2、设计原理与小信号建模}
+流过 $R_{e1}$ 的交流电流为第一级发射极电流与反馈负载电流之和 $i_{Re1}=i_{e1}+i_L$，因此反馈电压为
+\begin{equation}
+u_f = (i_L + i_{e1})R_{e1}.
+\end{equation}
+在电流串联负反馈组态下，基本放大器互导增益为 $A_g=i_L/u_{id}$，反馈互阻系数为 $F_{iu}=\left.u_f/i_L\right|_{i_{e1}=0}=R_{e1}$。闭环互导增益及负载 $R_L$ 两端差压电压放大倍数为：
+\begin{equation}
+A_{gf}=\frac{i_L}{u_i}=\frac{A_g}{1+A_g F_{iu}},\qquad
+A_{uf}=\frac{u_L}{u_i}=\frac{i_L R_L}{u_i}=\frac{A_g R_L}{1+A_g R_{e1}}.
+\end{equation}
+\textbf{注意测量定义}：由于负载 $R_L$ 浮接于节点 D 与反馈端 FB 之间，实际负载电压是差压 $u_L=u_D-u_{\mathrm{FB}}$，而非对地电压 $u_D=u_L+u_f\approx u_L+u_i$（若误测对地电压 $u_D$，当 $|u_L/u_i|=2$ 时 $|u_D/u_i|$ 会多出 1 倍而错得 3）。深度负反馈（$A_g R_{e1}\gg 1$）且忽略 $i_{e1}$ 分流时，简化估算式为 $|A_{uf}|\approx R_L/R_{e1}$。针对 $R_L=2\,\mathrm{k}\Omega$、目标 $|A_{uf}|=2$，按简化式初选 $R_{e1}=1\,\mathrm{k}\Omega$。
+
+\reportsubheading{3、仿真结果分析}
+在 Multisim 14.3 中对初版、修正版及变负载（$R_L=1\,\mathrm{k}\Omega,2\,\mathrm{k}\Omega,3\,\mathrm{k}\Omega$）、负载短路（$1\,\Omega$）、负载开路（$10\,\mathrm{M}\Omega$）共 6 组电路进行完整仿真（静态工作点全部与表 1 完全一致，零漂移），结果汇总于表 6，示波器实测波形（XSC1 通道 B 差分跨接 $R_L$ 两端直接测 $u_L$）见图 7。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\caption{纯分立电流串联负反馈初版、修正版及组态拓扑验证 Multisim 仿真结果（$U_{i,\mathrm{pp}}=20.17\,\mathrm{mV}$）}
+\begin{tabular}{lrrrrrr}\toprule
+仿真工况 & $R_L$ & $U_{L,\mathrm{pp}}$/mV & $U_{D,\mathrm{pp}}$/mV & $U_{f,\mathrm{pp}}$/mV & $|u_L/u_i|$ & $G_m$(mA/V)\\\midrule
+初版（$R_{e1}=1\,\mathrm{k}\Omega,R_{e2}=130\,\Omega$） & $2\,\mathrm{k}\Omega$ & 33.019 & 53.104 & 20.059 & 1.6371 & 0.8186\\
+\textbf{修正版（$R_{e1}=970\,\Omega,C_{e2}\to\mathrm{E}_2$）} & \textbf{$2\,\mathrm{k}\Omega$} & \textbf{40.387} & \textbf{60.577} & \textbf{20.146} & \textbf{2.0024} & \textbf{1.0012}\\\midrule
+变负载验证（小负载） & $1\,\mathrm{k}\Omega$ & 20.311 & 40.514 & 20.149 & 1.0070 & 1.0070\\
+变负载验证（大负载） & $3\,\mathrm{k}\Omega$ & 60.233 & 80.403 & 20.142 & 2.9864 & 0.9955\\
+输出短路测试（反馈判别） & $1\,\Omega$ & 0.020 & 20.231 & \textbf{20.152} & 0.0010 & 1.010\\
+输出开路测试（反馈判别） & $10\,\mathrm{M}\Omega$ & 3318.96 & 3338.38 & 19.584 & 164.55 & $\approx 0$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab4_05_CSFB_Naive_Initial_osc.png}
+\caption{初版波形：$32.93\,\mathrm{mV_{pp}}$，$|A_{uf}|=1.637$}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab4_06_CSFB_Corrected_Gain2_osc.png}
+\caption{修正版波形：$40.26\,\mathrm{mV_{pp}}$，$|A_{uf}|=2.003$}
+\end{subfigure}
+\caption{纯分立电流串联负反馈两阶段 Multisim 示波器波形（红：$u_i$，蓝：负载两端差压 $u_L$）}
+\end{figure}
+
+由表 6 与图 7 得出三项核心结论：
+\begin{enumerate}
+\item \textbf{精确达成目标增益}：修正版在 $R_L=2\,\mathrm{k}\Omega$ 下实得 $|A_{uf}|=|u_L/u_i|=\mathbf{2.0024}$（相对目标 2 误差仅 \textbf{$+0.12\%$}），波形对称无失真且与输入同相；同时对地电压 $|u_D/u_i|=3.0034$，印证了必须测取浮地负载差压 $u_L=u_D-u_{\mathrm{FB}}$。
+\item \textbf{恒流输出与高输出电阻铁证}：当负载 $R_L$ 在 $1\,\mathrm{k}\Omega\to 2\,\mathrm{k}\Omega\to 3\,\mathrm{k}\Omega$ 变化 3 倍时，负载电压几乎严格按比例线性增长（$20.31\to 40.39\to 60.23\,\mathrm{mV_{pp}}$），而输出跨导 $i_L/u_i$ 仅从 $1.0070$ 微微降至 $0.9955\,\mathrm{mA/V}$（\textbf{降幅仅 $1.15\%$}）。按诺顿等效反推闭环输出电阻高达 \textbf{$R_{of}=171.1\,\mathrm{k}\Omega$}，较开环 $1.99\,\mathrm{k}\Omega$ 提升 \textbf{86 倍}，完美展现电流负反馈“稳定输出电流、大幅提高输出电阻”的物理本质。
+\item \textbf{短/开路拓扑判别铁证}：令 $R_L=1\,\Omega$ 短路负载时，$u_L\to 0$ 而反馈电压仍维持 $u_f=20.152\,\mathrm{mV_{pp}}\ne 0$（反馈并未消失）；令 $R_L=10\,\mathrm{M}\Omega$ 开路切断负载电流时，负反馈立即消失、$|u_D/u_i|$ 骤升至 $165.5$，以最严密的电路判据证实本电路为纯正电流采样负反馈。
+\end{enumerate}
+
+\clearpage
+\reportsubheading{4、遇到的问题及解决方法}
+\begin{enumerate}
+\item \textbf{问题一：初版按 $R_{e1}=R_L/2=1\,\mathrm{k}\Omega$ 设计后，增益仅得 $1.637$（偏低 $18.1\%$）}。
+\emph{原因剖析}：放大级 $R_{e1}$ 从 $200\,\Omega$ 增大到 $1\,\mathrm{k}\Omega$ 后，第一级本身增益被严重压缩至约 $1.7$ 倍；叠加第二级未旁路 $R_{e2}=130\,\Omega$ 后，两级开环跨导增益 $A_g$ 很小，环路增益 $A_g R_{e1}$ 远不满足深度负反馈条件，且 $i_{e1}$ 在 $R_{e1}$ 上与 $i_L$ 同向叠加产生额外局部压降，导致两条教科书简化前提（$A_g F_{iu}\gg 1$ 与忽略 $i_{e1}$）同时失效。
+\emph{解决方法}：保持第二级直流电阻总和 $1.13\,\mathrm{k}\Omega$ 不变，将旁路电容 $C_{e2}=100\,\mu\mathrm{F}$ 直接上移至 $T_2$ 发射极 $\mathrm{E}_2$ 消除二级交流退化，使环路开环增益暴增约 6 倍重新进入深度负反馈，同时结合 $i_{e1}$ 分流补偿将 $R_{e1}$ 由 $1\,\mathrm{k}\Omega$ 微调为 $970\,\Omega$（$R'_{e1}=830\,\Omega$，直流总阻值仍为 $1.8\,\mathrm{k}\Omega$），在不改变任何静态工作点的前提下使 $|A_{uf}|$ 精准收敛至 $2.0024$。
+\item \textbf{问题二：单端接地测量节点 D 误得 3 倍增益}。
+\emph{原因与解决}：串联反馈网络使负载下端 FB 存在与输入近似相等的交流电压 $u_{\mathrm{FB}}\approx u_i$，对地电压 $u_D=u_L+u_{\mathrm{FB}}\approx 3u_i$；改用双端差分方式测量 $R_L$ 两端压差 $u_L=u_D-u_{\mathrm{FB}}$（Multisim 示波器 B+ 接 D、B$-$ 接 FB）即可准确读出真实负载电压。
+\end{enumerate}
+
+\reportsubheading{5、拓展设计总结}
+无需引入任何理想受控源，仅通过浮地负载电流采样（$\mathrm{D}\to R_L\to C_f\to \mathrm{E}_1$）、第二级射极全旁路提环路增益及 $R_{e1}/R'_{e1}$ 阻值精准重配（$970\,\Omega/830\,\Omega$），即可在保持原电路全部静态工作点零变化的前提下，在纯分立两级 BJT 平台上实现 $|A_{uf}|=2.0024$（误差 $+0.12\%$）、输出电阻高达 $171.1\,\mathrm{k}\Omega$ 的纯正电流串联负反馈放大器，并完整揭示了深度负反馈前提条件失效时的工程修正思路。
+
+\reportheading{九、实验总结}
+本实验系统完成了两级放大电路开闭环、空载与 $1993\,\Omega$ 带载的硬件实测和 Multisim 14.3 零交叉仿真对照：接入跨级电压串联负反馈后，实测空载增益由 $99.41$ 降至 $9.20$，输出电阻由 $1886.8\,\Omega$ 降至 $146.1\,\Omega$（降低 $92.25\%$），带载保持率由 $51.37\%$ 提高到 $93.17\%$，计入反馈网络负载效应后定量公式验证误差小于 $0.9\%$；拓展部分独立完成了纯分立晶体管电流串联负反馈方案的理论建模、问题定位与 Multisim 仿真验证，精准实现 $|A_{uf}|=2.0024$ 与 $R_{of}=171.1\,\mathrm{k}\Omega$，深化了对不同负反馈组态物理本质的工程理解。
+\end{document}

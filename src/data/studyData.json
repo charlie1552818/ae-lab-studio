@@ -1,0 +1,1906 @@
+{
+  "meta": {
+    "courseTitle": "广东工业大学 · 模拟电子技术实验（实验 1–5）",
+    "textbookVersion": "《电工与电子技术实验教程（修订版）》& 实验 1–5 正式报告全集",
+    "examFormat": [
+      {
+        "name": "实验 1–5 报告拆题",
+        "detail": "每节原理、计算、波形与误差分析逐一拆为可刷练习题"
+      },
+      {
+        "name": "老师课堂与课件提问",
+        "detail": "完整覆盖五次实验口述原问、课件思考题与拓展设计"
+      },
+      {
+        "name": "无解析一键截图",
+        "detail": "每题一键复制含题干/选项/我的作答 2x 清晰 PNG 至剪贴板"
+      }
+    ],
+    "verifiedQuotesCount": 24,
+    "wordParagraphsIndexed": 8122,
+    "pptSlidesIndexed": 406
+  },
+  "chapters": [
+    {
+      "id": "lab1",
+      "num": 1,
+      "title": "共射单管放大电路",
+      "syllabusScope": "分压偏置 Q 点、2×2 动态增益、Ri 串联法、Ro 归一化、CE 断开公式证明与饱和/截止失真",
+      "pptSource": "lab1-slides.pdf",
+      "recommendedExercises": "P78 思考题 1–2 · P83 思考题 1–2 · 老师新增 CE 三大指标证明",
+      "summary": "板载 9013（仿真 Zetex 2N2222A），空载实测 Au=-18.785，断 CE 降至 -2.115，Ri=5.90kΩ，Ro=2.153kΩ。"
+    },
+    {
+      "id": "lab2",
+      "num": 2,
+      "title": "两级阻容耦合放大电路",
+      "syllabusScope": "双级 Q 点差异化设计、级间加载 Rc1∥Ri2、AC 耦合、1.8kΩ 负载效应与 1.5 倍板端合法改进",
+      "pptSource": "lab2-slides.pdf",
+      "recommendedExercises": "P87 思考题 1–2 · 课件数据处理 ①–③ · 1.5 倍增益板端拓展题",
+      "summary": "双 2N2222A、校准电源 12.02V，空载同相总增益 +101.52，E1-GND 接 316Ω+100μF 精确实现 1.502× 无失真提升。"
+    },
+    {
+      "id": "lab3",
+      "num": 3,
+      "title": "差动直流放大电路",
+      "syllabusScope": "隔离串联 ±12V、≤5mV 直流调零、Re1 vs V3 恒流源 CMRR 对比、1% 失配与 50Ω/510Ω 交流分压",
+      "pptSource": "lab3-slides.pdf",
+      "recommendedExercises": "P97 思考题 1–3 · 课件数据处理 ①–④ · 单源一拖二纯共模与交流隐藏空",
+      "summary": "三只 9013 镜像对称，双端差模 -32.78，V3 恒流源单端 CMRR 仿真达 81.36dB（胜 Re1 350 倍），交流实测 -16.63。"
+    },
+    {
+      "id": "lab4",
+      "num": 4,
+      "title": "负反馈放大电路",
+      "syllabusScope": "电压串联负反馈四工况、2.2kΩ 反馈负载修正、局部 vs 跨级辨析、电流串联 |Auf|≈2 双假设失效修复",
+      "pptSource": "lab4-slides.pdf",
+      "recommendedExercises": "P91 思考题 1–2 · 课件数据处理 ①–③ · 纯分立电流串联负反馈拓展题",
+      "summary": "电压串联将 Ro 由 1886.8Ω 降至 146.1Ω（降 92.25%）；拓展题上移 Ce2 并取 Re1=970Ω 实得 |Auf|=2.0024、Rof=171.1kΩ。"
+    },
+    {
+      "id": "lab5",
+      "num": 5,
+      "title": "集成运放波形变换电路",
+      "syllabusScope": "三方案对比、四运放方案 C 三级推导、压摆率微调 R8/R12、6 工况带载分析与课件第 9 页思考题两问",
+      "pptSource": "lab5-slides.pdf",
+      "recommendedExercises": "课件第 6 页参考指标 · 第 7 页级间与带载分析 · 第 9 页思考题 1–2",
+      "summary": "4 片 UA741CD + 双向 1N4733A 在 ±12V 下同步输出 ±6V 方波、0–10V 方波与 0–6V 三角波，级联误差均 <1%。"
+    },
+    {
+      "id": "general",
+      "num": 6,
+      "title": "仪器规范与报告撰写",
+      "syllabusScope": "TBS1102C 四板斧与精调量程、AC/DC 耦合、AFG1022 内阻分压、隔离测阻、Multisim 零交叉与四维归因",
+      "pptSource": "lab1-slides.pdf",
+      "recommendedExercises": "跨实验通用排错、实测数据处理、报告八段骨架",
+      "summary": "沉淀五次实验共用的仪器实操红线、Multisim 规范与高质量实验报告写作框架。"
+    }
+  ],
+  "knowledgeCards": [
+    {
+      "id": "kc-lab1-1",
+      "chapterId": "lab1",
+      "syllabusTag": "实验1 · Q 点与偏置",
+      "title": "分压偏置静态工作点、9013 在路检验与失真上限",
+      "pptPriority": {
+        "source": "lab1-slides.pdf S7–S10",
+        "points": [
+          "Rb1=47kΩ, Rb2=12kΩ 戴维南 VTH=2.44V, Rb=9.56kΩ",
+          "在路二极管挡 C-E/E-B 非 OL 为外围偏置电阻分流",
+          "最大不失真摆幅受 min{ICQ·R'L, UCEQ-UCE,sat} 约束"
+        ],
+        "diffNote": "实测 UCEQ=6.42V 贴近电源中点，饱和失真削底、截止失真削顶。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab1-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab1_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验1 共射单管放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 掌握分压偏置式共射单管放大电路的组成、",
+          "fullText": "item 掌握分压偏置式共射单管放大电路的组成、基本原理及晶体管放大条件。 item 掌握三极管好坏判别方法及静态工作点（$Q$ 点）的测量与计算方法。 item 掌握空载与带负载电压放大倍数 $A_u$、输入电阻 $R_i$ 和输出电阻 $R_o$ 的实验测量方法。 item 观察共射放大电路的反相放大关系、发射极旁路电容 $C_E$ 的作用，以及静态工作点设置不当引起的饱和失真与截止失真。",
+          "highlight": "item 掌握分压偏置式共射单管放大电路的组成、基本原理及晶体管放大条件。 item 掌握三极管好坏判别方法及静态工作点（$Q$ 点）的测量与计算方法。 item 掌握空载与带负载电压放大倍数",
+          "marginNote": "Rb1=47kΩ, Rb2=12kΩ 戴维南 VTH=2.44V, Rb=9.56kΩ",
+          "priorityTag": "实验1 · Q 点与偏置"
+        },
+        {
+          "corpusId": "rep-lab1-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab1_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验1 共射单管放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 掌握分压偏置式共射单管放大电路的组成、",
+          "fullText": "item 掌握分压偏置式共射单管放大电路的组成、基本原理及晶体管放大条件。 item 掌握三极管好坏判别方法及静态工作点（$Q$ 点）的测量与计算方法。 item 掌握空载与带负载电压放大倍数 $A_u$、输入电阻 $R_i$ 和输出电阻 $R_o$ 的实验测量方法。 item 观察共射放大电路的反相放大关系、发射极旁路电容 $C_E$ 的作用，以及静态工作点设置不当引起的饱和失真与截止失真。",
+          "highlight": "item 掌握分压偏置式共射单管放大电路的组成、基本原理及晶体管放大条件。 item 掌握三极管好坏判别方法及静态工作点（$Q$ 点）的测量与计算方法。 item 掌握空载与带负载电压放大倍数",
+          "marginNote": "在路二极管挡 C-E/E-B 非 OL 为外围偏置电阻分流",
+          "priorityTag": "实验1 · Q 点与偏置"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab1-qpoint",
+        "prob-lab1-distortion"
+      ]
+    },
+    {
+      "id": "kc-lab1-2",
+      "chapterId": "lab1",
+      "syllabusTag": "实验1 · 老师必证",
+      "title": "旁路电容 CE 效应、串联法测 Ri 与归一化测 Ro",
+      "pptPriority": {
+        "source": "lab1-slides.pdf S3–S4",
+        "points": [
+          "断开 CE 空载 |Au| 降 89.5%，Ri 升至 9.19kΩ，Ro 微增 +0.4%",
+          "CE<1.5Vpp 现场三步排错：断原线 -> 借对称 -> 换 ≥47μF",
+          "测 Ri 选 Rs=5.1kΩ；测 Ro 改 A 端接 CE 并用输入归一化法"
+        ],
+        "diffNote": "老师原话要求用含 r_ce 的数学公式与数据证明 CE 对三大指标的影响。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab1-012",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab1_Report.tex",
+          "paraIndex": 12,
+          "chapter": "实验1 共射单管放大电路",
+          "section": "2、电压放大倍数与相位仿真",
+          "subHeading": "",
+          "page": "§12",
+          "searchPrefix": "[H] footnotesizesetlengt",
+          "fullText": "[H] footnotesizesetlengthtabcolsep4.5pt $） llrrrr 负载电阻 $R_L$ & 射极旁路电容 $C_E$ & $U_i, / $ & $U_o, / $ & $A_u$ & 示波器游标 $Delta U_o/ $ $infty$（空载） & 接入（$100,mu $） & 79.88 & 1.6227 & $-20.314$ & 1.618 $2.4, Omega$ & 接入（$100,mu $） & 79.88 & 0.8134 & $-10.183$ & 0.811 $infty$（空载） & 断开 & 79.88 & 0.1707 & $-2.137$ & 0.170 $2.4, Omega$ & 断开 & 79.88 & 0.0854 & $-1.069$ & 0.085",
+          "highlight": "[H] footnotesizesetlengthtabcolsep4.5pt $） llrrrr 负载电阻 $R_L$ & 射极旁路电容 $C_E$ & $U_i, / $ & $U_o, ",
+          "marginNote": "断开 CE 空载 |Au| 降 89.5%，Ri 升至 9.19kΩ，Ro 微增 +0.4%",
+          "priorityTag": "实验1 · 老师必证"
+        },
+        {
+          "corpusId": "rep-lab1-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab1_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验1 共射单管放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 掌握分压偏置式共射单管放大电路的组成、",
+          "fullText": "item 掌握分压偏置式共射单管放大电路的组成、基本原理及晶体管放大条件。 item 掌握三极管好坏判别方法及静态工作点（$Q$ 点）的测量与计算方法。 item 掌握空载与带负载电压放大倍数 $A_u$、输入电阻 $R_i$ 和输出电阻 $R_o$ 的实验测量方法。 item 观察共射放大电路的反相放大关系、发射极旁路电容 $C_E$ 的作用，以及静态工作点设置不当引起的饱和失真与截止失真。",
+          "highlight": "item 掌握分压偏置式共射单管放大电路的组成、基本原理及晶体管放大条件。 item 掌握三极管好坏判别方法及静态工作点（$Q$ 点）的测量与计算方法。 item 掌握空载与带负载电压放大倍数",
+          "marginNote": "CE<1.5Vpp 现场三步排错：断原线 -> 借对称 -> 换 ≥47μF",
+          "priorityTag": "实验1 · 老师必证"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab1-ce-proof",
+        "prob-lab1-ri-ro"
+      ]
+    },
+    {
+      "id": "kc-lab2-1",
+      "chapterId": "lab2",
+      "syllabusTag": "实验2 · 双级偏置",
+      "title": "两级 Q 点差异化策略、AC 耦合与级间加载",
+      "pptPriority": {
+        "source": "lab2-slides.pdf S1–S3",
+        "points": [
+          "第一级低电流 0.91mA 高阻低噪，第二级中点 1.96mA 强驱动",
+          "R'L1 = Rc1∥Ri2 = 1.754kΩ，两级反相叠加得总输出同相",
+          "测 Uo1（2.84V 直流基底）双通道必须全设为 AC 耦合"
+        ],
+        "diffNote": "开环测试禁接跨级 Cf/Rf，空载输出须 >1.6Vpp，实测负载为 1.8kΩ。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab2-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab2_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验2 两级阻容耦合放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 掌握两级阻容耦合交流放大电路的组成特点",
+          "fullText": "item 掌握两级阻容耦合交流放大电路的组成特点及各级静态工作点的测量与计算方法。 item 掌握两级放大电路各级电压放大倍数与总电压放大倍数的测量与计算，理解级间负载效应与两级反相叠加后的同相输出关系。 item 理解两级电路静态工作点参数差异化的工程设计思路及外接负载对末级增益的影响。 item 针对实物电路板可接端口约束，设计保持静态工作点不变、将总增益提高至原值 $1.5$ 倍的交流旁路支路，并在 Multisim 14.3 中完成不失真波形验证。",
+          "highlight": "item 掌握两级阻容耦合交流放大电路的组成特点及各级静态工作点的测量与计算方法。 item 掌握两级放大电路各级电压放大倍数与总电压放大倍数的测量与计算，理解级间负载效应与两级反相叠加后的同",
+          "marginNote": "第一级低电流 0.91mA 高阻低噪，第二级中点 1.96mA 强驱动",
+          "priorityTag": "实验2 · 双级偏置"
+        },
+        {
+          "corpusId": "rep-lab2-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab2_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验2 两级阻容耦合放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 掌握两级阻容耦合交流放大电路的组成特点",
+          "fullText": "item 掌握两级阻容耦合交流放大电路的组成特点及各级静态工作点的测量与计算方法。 item 掌握两级放大电路各级电压放大倍数与总电压放大倍数的测量与计算，理解级间负载效应与两级反相叠加后的同相输出关系。 item 理解两级电路静态工作点参数差异化的工程设计思路及外接负载对末级增益的影响。 item 针对实物电路板可接端口约束，设计保持静态工作点不变、将总增益提高至原值 $1.5$ 倍的交流旁路支路，并在 Multisim 14.3 中完成不失真波形验证。",
+          "highlight": "item 掌握两级阻容耦合交流放大电路的组成特点及各级静态工作点的测量与计算方法。 item 掌握两级放大电路各级电压放大倍数与总电压放大倍数的测量与计算，理解级间负载效应与两级反相叠加后的同",
+          "marginNote": "R'L1 = Rc1∥Ri2 = 1.754kΩ，两级反相叠加得总输出同相",
+          "priorityTag": "实验2 · 双级偏置"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab2-qpoint",
+        "prob-lab2-coupling"
+      ]
+    },
+    {
+      "id": "kc-lab2-2",
+      "chapterId": "lab2",
+      "syllabusTag": "实验2 · 红字拓展",
+      "title": "不动 Q 点 1.5 倍增益板端合法改进与极值对称验证",
+      "pptPriority": {
+        "source": "lab2-slides.pdf S4",
+        "points": [
+          "遵循插孔限制：在 E1 与 GND 间串接 Rg=316Ω 与 Cg=100μF",
+          "两级 Q 点五位小数不变，总增益 157.972 恰为原值 1.502×",
+          "波形图必须读出最大/最小值（+1.992V / -2.027V）验证无削波"
+        ],
+        "diffNote": "严禁剪断串联或跨接无插孔节点，严禁只给峰峰值不给极值。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab2-029",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab2_Report.tex",
+          "paraIndex": 29,
+          "chapter": "实验2 两级阻容耦合放大电路",
+          "section": "3、（课堂拓展设计题）如何保持静态工作点不变，使两级放大电路总电压放大倍数提高到原来",
+          "subHeading": "",
+          "page": "§29",
+          "searchPrefix": "[H] scriptsizesetlengtht",
+          "fullText": "[H] scriptsizesetlengthtabcolsep3pt _1$--$ $ 增益改进方案（$R_g=316,Omega,C_g=100,mu $）仿真验证 lrrrrrrr 方案 & $U_BQ1/U_CQ1/U_EQ1$(V) & $U_o1, $/mV & $U_o,max$/V & $U_o,min$/V & $U_o, $/V & $|A_u|$ & 倍率 原电路空载 & 2.265/10.053/1.615 & 195.19 & $+1.3267$ & $-1.3626$ & 2.6893 & 105.175 & $1.000times$ 改进电路空载 & 2.265/10.053/1.615 & 294.70 & $+1.9837$ & $-2.0557$ & 4.0394 & 157.972 & $1.502times$",
+          "highlight": "[H] scriptsizesetlengthtabcolsep3pt _1$--$ $ 增益改进方案（$R_g=316,Omega,C_g=100,mu $）仿真验证 lrrrrrrr 方案",
+          "marginNote": "遵循插孔限制：在 E1 与 GND 间串接 Rg=316Ω 与 Cg=100μF",
+          "priorityTag": "实验2 · 红字拓展"
+        },
+        {
+          "corpusId": "rep-lab2-031",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab2_Report.tex",
+          "paraIndex": 31,
+          "chapter": "实验2 两级阻容耦合放大电路",
+          "section": "3、（课堂拓展设计题）如何保持静态工作点不变，使两级放大电路总电压放大倍数提高到原来",
+          "subHeading": "",
+          "page": "§31",
+          "searchPrefix": "由表 6 与图 7 可见：（1）接入 $ _1$",
+          "fullText": "由表 6 与图 7 可见：（1）接入 $ _1$--$ $ 支路后，$Q_1$、$Q_2$ 全部静态电位在小数点后五位内保持完全不变（零漂移）；（2）输出交流波形在 Multisim COM 中测得 =+1.984, $、最小值 $U_o,min=-2.056, $（峰峰值 $4.039, $，总增益 $157.972$ 即 ，误差仅 $+0.13",
+          "highlight": "由表 6 与图 7 可见：（1）接入 $ _1$--$ $ 支路后，$Q_1$、$Q_2$ 全部静态电位在小数点后五位内保持完全不变（零漂移）；（2）输出交流波形在 Multisim COM ",
+          "marginNote": "两级 Q 点五位小数不变，总增益 157.972 恰为原值 1.502×",
+          "priorityTag": "实验2 · 红字拓展"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab2-1p5x"
+      ]
+    },
+    {
+      "id": "kc-lab3-1",
+      "chapterId": "lab3",
+      "syllabusTag": "实验3 · 调零与双尾",
+      "title": "隔离串联 ±12V、≤5mV 调零与 Re1/V3 恒流源 CMRR 对比",
+      "pptPriority": {
+        "source": "lab3-slides.pdf S5–S6",
+        "points": [
+          "隔离双电源左负接右正作 GND，带载校准 ±12.04V，优先银色导线",
+          "两尾差模相近（-32.78 vs -32.60），V3 单端 CMRR 仿真 81.36dB 胜 350 倍",
+          "纯共模必须单源一拖二，中心差分消除 1% 失配带来的 55mV 静态零偏"
+        ],
+        "diffNote": "调零后 UC1、UC2 对地仍约 6.2–6.4V，不是对地归零。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab3-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab3_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验3 差动直流放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 熟悉差动直流放大器的工作原理、电路对称",
+          "fullText": "item 熟悉差动直流放大器的工作原理、电路对称结构以及零点漂移抑制机制。 item 掌握差动直流放大器的双电源接入、直流调零与静态工作点测试方法。 item 掌握直流差模与共模电压放大倍数、共模抑制比（CMRR）及交流单端增益的测试与计算方法。 item 对比公共发射极电阻 $R_e1$ 与晶体管恒流源 $V_3$ 两种尾部电路对共模抑制性能的影响。",
+          "highlight": "item 熟悉差动直流放大器的工作原理、电路对称结构以及零点漂移抑制机制。 item 掌握差动直流放大器的双电源接入、直流调零与静态工作点测试方法。 item 掌握直流差模与共模电压放大倍数、",
+          "marginNote": "隔离双电源左负接右正作 GND，带载校准 ±12.04V，优先银色导线",
+          "priorityTag": "实验3 · 调零与双尾"
+        },
+        {
+          "corpusId": "rep-lab3-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab3_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验3 差动直流放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 熟悉差动直流放大器的工作原理、电路对称",
+          "fullText": "item 熟悉差动直流放大器的工作原理、电路对称结构以及零点漂移抑制机制。 item 掌握差动直流放大器的双电源接入、直流调零与静态工作点测试方法。 item 掌握直流差模与共模电压放大倍数、共模抑制比（CMRR）及交流单端增益的测试与计算方法。 item 对比公共发射极电阻 $R_e1$ 与晶体管恒流源 $V_3$ 两种尾部电路对共模抑制性能的影响。",
+          "highlight": "item 熟悉差动直流放大器的工作原理、电路对称结构以及零点漂移抑制机制。 item 掌握差动直流放大器的双电源接入、直流调零与静态工作点测试方法。 item 掌握直流差模与共模电压放大倍数、",
+          "marginNote": "两尾差模相近（-32.78 vs -32.60），V3 单端 CMRR 仿真 81.36dB 胜 350 倍",
+          "priorityTag": "实验3 · 调零与双尾"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab3-zero",
+        "prob-lab3-cmrr"
+      ]
+    },
+    {
+      "id": "kc-lab3-2",
+      "chapterId": "lab3",
+      "syllabusTag": "实验3 · 交流与前置级",
+      "title": "1kHz 交流 50Ω/510Ω 分压、单双端 2 倍关系与 P97 思考题",
+      "pptPriority": {
+        "source": "lab3-slides.pdf S2",
+        "points": [
+          "AFG 50Ω 与 Rb1=510Ω 分压：150mVpp 板端实得 136.2mVpp",
+          "单端交流增益 -16.63 恰好为双端差模增益的一半（误差 +0.12%）",
+          "集成运放必用差动级作第一级：无大电容、同片匹配、前置抑共模"
+        ],
+        "diffNote": "必须补记板端实测输入，不可拿信号源设定 150mV 直接算增益。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab3-013",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab3_Report.tex",
+          "paraIndex": 13,
+          "chapter": "实验3 差动直流放大电路",
+          "section": "3、$1\\,\\mathrm{kHz",
+          "subHeading": "",
+          "page": "§13",
+          "searchPrefix": "$ 交流单端输入、单端输出仿真（计入 $50,O",
+          "fullText": "$ 交流单端输入、单端输出仿真（计入 $50,Omega$ 信号源内阻） 为严格还原实验台 AFG1022（高阻挡设定 $150, $、内阻 $50,Omega$）接入板端 $R_b1=510,Omega$ 的分压机制，在仿真中显式串入 $R_s=50,Omega$（理论分压 $150timesfrac51050+510=136.6, $），得到图 3 与表 3 结果。仿真板端输入 $U_i1=136.41, $、单端输出 $U_o1=2.2657, $（$A_u1=-16.610$），与硬件示波器实测 $136.2, $、$2.265, $（$-16.63$）吻合度达 ！",
+          "highlight": "$ 交流单端输入、单端输出仿真（计入 $50,Omega$ 信号源内阻） 为严格还原实验台 AFG1022（高阻挡设定 $150, $、内阻 $50,Omega$）接入板端 $R_b1=510",
+          "marginNote": "AFG 50Ω 与 Rb1=510Ω 分压：150mVpp 板端实得 136.2mVpp",
+          "priorityTag": "实验3 · 交流与前置级"
+        },
+        {
+          "corpusId": "rep-lab3-001",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab3_Report.tex",
+          "paraIndex": 1,
+          "chapter": "实验3 差动直流放大电路",
+          "section": "实验3 差动直流放大电路",
+          "subHeading": "",
+          "page": "§1",
+          "searchPrefix": "thispagestyleempty *0.15",
+          "fullText": "thispagestyleempty *0.15cm noindent bfserieszihao2实验3[0.5em]差动直流放大电路 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill模拟电子技术实验 学 院： & coverfill自动化学院 专业班级： & coverfill25 级自动化创新班 姓 名： & coverfill陈汉理 学 号： & coverfill3125000866 指导老师： & coverfill杨健 setcounterpage1",
+          "highlight": "thispagestyleempty *0.15cm noindent bfserieszihao2实验3[0.5em]差动直流放大电路 zihao-3bfseries renewcomman",
+          "marginNote": "单端交流增益 -16.63 恰好为双端差模增益的一半（误差 +0.12%）",
+          "priorityTag": "实验3 · 交流与前置级"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab3-ac"
+      ]
+    },
+    {
+      "id": "kc-lab4-1",
+      "chapterId": "lab4",
+      "syllabusTag": "实验4 · 电压串联",
+      "title": "跨级电压串联负反馈四工况与 2.2kΩ 反馈负载效应修正",
+      "pptPriority": {
+        "source": "lab4-slides.pdf S1–S3",
+        "points": [
+          "Ro 由 1886.8Ω 降至 146.1Ω（降 92.25%），带载保持率升至 93.17%",
+          "计入 Rf+Re1=2.2kΩ 分流负载后，理论 Auf=9.124 误差由 +7.6% 降至 -0.87%",
+          "Re1=200Ω 与 Re2=130Ω 属于各级局部电流串联负反馈电阻"
+        ],
+        "diffNote": "断电隔离实测 RL=1993Ω；20mVpp 信号须四板斧 + Function 精调展波形。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab4-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab4_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验4 负反馈放大电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 加深理解负反馈放大电路的工作原理、四种",
+          "fullText": "item 加深理解负反馈放大电路的工作原理、四种基本反馈组态的判别及负反馈对放大电路性能的改善作用。 item 掌握两级阻容耦合放大电路跨级交流电压串联负反馈的接入调试方法，测定开环与闭环的电压放大倍数及输出电阻。 item 定量验证闭环电压放大倍数公式 $A_uf=A_u/(1+A_u F_uu)$ 与输出电阻公式 $R_of=R_o/(1+A_u F_uu)$，理解反馈网络负载效应。 item 在现有两级纯分立晶体管放大电路基础上，自主设计并调试闭环电压放大倍数 $|A_uf| 2$ 的 放大电路，完成 Multisim 14.3 仿真验证。",
+          "highlight": "item 加深理解负反馈放大电路的工作原理、四种基本反馈组态的判别及负反馈对放大电路性能的改善作用。 item 掌握两级阻容耦合放大电路跨级交流电压串联负反馈的接入调试方法，测定开环与闭环的电",
+          "marginNote": "Ro 由 1886.8Ω 降至 146.1Ω（降 92.25%），带载保持率升至 93.17%",
+          "priorityTag": "实验4 · 电压串联"
+        },
+        {
+          "corpusId": "rep-lab4-032",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab4_Report.tex",
+          "paraIndex": 32,
+          "chapter": "实验4 负反馈放大电路",
+          "section": "九、实验总结",
+          "subHeading": "",
+          "page": "§32",
+          "searchPrefix": "本实验系统完成了两级放大电路开闭环、空载与 $1",
+          "fullText": "本实验系统完成了两级放大电路开闭环、空载与 $1993,Omega$ 带载的硬件实测和 Multisim 14.3 零交叉仿真对照：接入跨级电压串联负反馈后，实测空载增益由 $99.41$ 降至 $9.20$，输出电阻由 $1886.8,Omega$ 降至 $146.1,Omega$（降低 $92.25",
+          "highlight": "本实验系统完成了两级放大电路开闭环、空载与 $1993,Omega$ 带载的硬件实测和 Multisim 14.3 零交叉仿真对照：接入跨级电压串联负反馈后，实测空载增益由 $99.41$ 降",
+          "marginNote": "计入 Rf+Re1=2.2kΩ 分流负载后，理论 Auf=9.124 误差由 +7.6% 降至 -0.87%",
+          "priorityTag": "实验4 · 电压串联"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab4-vsfb",
+        "prob-lab4-loading"
+      ]
+    },
+    {
+      "id": "kc-lab4-2",
+      "chapterId": "lab4",
+      "syllabusTag": "实验4 · 老师预告拓展",
+      "title": "纯分立电流串联 |Auf|≈2：双假设失效诊断、修复与浮地差测",
+      "pptPriority": {
+        "source": "lab4-slides.pdf S3",
+        "points": [
+          "RL 浮地串接 D 与 Cf 间回接 E1，Q 点零变化",
+          "初选 Re1=1kΩ 同时违反深度负反馈与忽略 ie1，实得 1.637（偏低 18.1%）",
+          "Ce2 上移全旁路 E2 + Re1=970Ω 实得 2.0024，Rof=171.1kΩ（提升 86 倍）"
+        ],
+        "diffNote": "必须差分测 uL=uD-uFB，单端测 D 点会误得 3ui。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab4-022",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab4_Report.tex",
+          "paraIndex": 22,
+          "chapter": "实验4 负反馈放大电路",
+          "section": "八、拓展设计题：纯分立晶体管电流串联负反馈放大电路（$|A_{uf",
+          "subHeading": "",
+          "page": "§22",
+          "searchPrefix": "| 2$） 按照课堂拓展任务要求的五个部分，完全",
+          "fullText": "| 2$） 按照课堂拓展任务要求的五个部分，完全基于现有两级纯分立 2N2222A 晶体管放大电路（ ），设计并调试闭环负载电压放大倍数 $|A_uf|=|u_L/u_i| 2$ 的电流串联负反馈放大电路。",
+          "highlight": "| 2$） 按照课堂拓展任务要求的五个部分，完全基于现有两级纯分立 2N2222A 晶体管放大电路（ ），设计并调试闭环负载电压放大倍数 $|A_uf|=|u_L/u_i| 2$ 的电流串联负",
+          "marginNote": "RL 浮地串接 D 与 Cf 间回接 E1，Q 点零变化",
+          "priorityTag": "实验4 · 老师预告拓展"
+        },
+        {
+          "corpusId": "rep-lab4-031",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab4_Report.tex",
+          "paraIndex": 31,
+          "chapter": "实验4 负反馈放大电路",
+          "section": "5、拓展设计总结",
+          "subHeading": "",
+          "page": "§31",
+          "searchPrefix": "无需引入任何理想受控源，仅通过浮地负载电流采样（",
+          "fullText": "无需引入任何理想受控源，仅通过浮地负载电流采样（$ to R_Lto C_fto _1$）、第二级射极全旁路提环路增益及 $R_e1/R'_e1$ 阻值精准重配（$970,Omega/830,Omega$），即可在保持原电路全部静态工作点零变化的前提下，在纯分立两级 BJT 平台上实现 $|A_uf|=2.0024$（误差 $+0.12",
+          "highlight": "无需引入任何理想受控源，仅通过浮地负载电流采样（$ to R_Lto C_fto _1$）、第二级射极全旁路提环路增益及 $R_e1/R'_e1$ 阻值精准重配（$970,Omega/830,",
+          "marginNote": "初选 Re1=1kΩ 同时违反深度负反馈与忽略 ie1，实得 1.637（偏低 18.1%）",
+          "priorityTag": "实验4 · 老师预告拓展"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab4-csfb"
+      ]
+    },
+    {
+      "id": "kc-lab5-1",
+      "chapterId": "lab5",
+      "syllabusTag": "实验5 · 架构与三级设计",
+      "title": "四运放方案 C 选型、双向 1N4733A 限幅与同相/反相搬移",
+      "pptPriority": {
+        "source": "lab5-slides.pdf S3–S6",
+        "points": [
+          "方案 C 解耦三级：U1 比较限幅、U2 同相搬移、U3 实用积分、U4 反相搬移",
+          "5.1V 稳压管反串得 ±6.01V；U2 实现 (5/6)uo1+5V；U4 实现 -umid+3V",
+          "C1=100nF 并 R10=51kΩ 得 τDC=10.2(T/2)，线性度误差仅 0.08%"
+        ],
+        "diffNote": "绝不把含 +5V 直流均值的 UO2 送入积分器；实测全通道用 DC 耦合。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab5-001",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab5_Report.tex",
+          "paraIndex": 1,
+          "chapter": "实验5 集成运放波形变换电路",
+          "section": "实验5 集成运放波形变换电路",
+          "subHeading": "",
+          "page": "§1",
+          "searchPrefix": "thispagestyleempty *0.15",
+          "fullText": "thispagestyleempty *0.15cm noindent bfserieszihao2实验5[0.45em]集成运放的综合运用：[0.35em]波形变换电路的设计 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill模拟电子技术实验 学 院： & coverfill自动化学院 专业班级： & coverfill25 级自动化创新班 姓 名： & coverfill陈汉理 学 号： & coverfill3125000866 指导老师： & coverfill杨健 setcounterpage1",
+          "highlight": "thispagestyleempty *0.15cm noindent bfserieszihao2实验5[0.45em]集成运放的综合运用：[0.35em]波形变换电路的设计 zihao-3",
+          "marginNote": "方案 C 解耦三级：U1 比较限幅、U2 同相搬移、U3 实用积分、U4 反相搬移",
+          "priorityTag": "实验5 · 架构与三级设计"
+        },
+        {
+          "corpusId": "rep-lab5-012",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab5_Report.tex",
+          "paraIndex": 12,
+          "chapter": "实验5 集成运放波形变换电路",
+          "section": "2、候选拓扑方案对比与最优方案选定",
+          "subHeading": "",
+          "page": "§12",
+          "searchPrefix": "[H] scriptsizesetlengtht",
+          "fullText": "[H] scriptsizesetlengthtabcolsep3.2pt linewidth@>raggedrightarraybackslashp2.3cm>raggedrightarraybackslashp3.9cm>raggedrightarraybackslashp3.7cm>raggedrightarraybackslashX@ 方案名称 & 核心电路结构 & 主要优点 & 存在缺陷或取舍结论 方案 A：调电源或外加偏置源法 & 调节运放正负电源电压得到 $pm 6, $ 或 $0 10, $ 饱和方波，直接串联直流源抬高电位 & 看似省去稳压管与加法运放级 & 违反 $pm 12, $ 固定供电规范；不同芯片饱和压降离散大；共地仪器易短路，不可采用 方案 B：单向方波直接积分法 & 由第二级 $0 +10, $ 单向方波经隔直电容耦合后送入积分器，再叠加偏置 & 似乎只需逐级串联连接 & 隔直电容充电时间长且在 $1, $ 下存在明显波形顶降与相位超前；单向输入含 $+5, $ 直流分量，直接直流积分会立即饱和 & 固定 $pm 12, $ 供电； 比较器加双 $5.1, $ 稳压管得 $u_o1$； 同相求和得 $u_o2$； 对 $u_o1$ 有损积分加 反相搬移得 $u_o3$ & 基准稳压精度高；积分输入直流均值为 $0, $ 无漂移饱和；两输出级均深度负反馈低阻带载；与 和 完全匹配 & 需用 4 片单运放或 1 片四运放，实验室板箱插座完全满足，",
+          "highlight": "[H] scriptsizesetlengthtabcolsep3.2pt linewidth@>raggedrightarraybackslashp2.3cm>raggedrightarra",
+          "marginNote": "5.1V 稳压管反串得 ±6.01V；U2 实现 (5/6)uo1+5V；U4 实现 -umid+3V",
+          "priorityTag": "实验5 · 架构与三级设计"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab5-arch"
+      ]
+    },
+    {
+      "id": "kc-lab5-2",
+      "chapterId": "lab5",
+      "syllabusTag": "实验5 · 级联、带载与两问",
+      "title": "压摆率微调 R8/R12、R3 临界稳压与课件第 9 页两道思考题",
+      "pptPriority": {
+        "source": "lab5-slides.pdf S7–S9",
+        "points": [
+          "UA741 SR=0.5V/μs 折减积分面积约 3%，微调 R8=4.8kΩ、R12=41kΩ 误差均 <1%",
+          "R3=3.3kΩ 抽干稳压电流致全链崩溃；UO2/UO3 深度反馈带 1kΩ 载稳定",
+          "禁调电源轨（压降漂移/毁共轨），禁直连电压源（硬短路/浮地冲突）"
+        ],
+        "diffNote": "课堂 6 学时逐级通电检验，先旋 RP2 定峰峰，再旋 RP1 贴 0V 基准线。"
+      },
+      "anchors": [
+        {
+          "corpusId": "rep-lab5-003",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab5_Report.tex",
+          "paraIndex": 3,
+          "chapter": "实验5 集成运放波形变换电路",
+          "section": "一、实验目的",
+          "subHeading": "",
+          "page": "§3",
+          "searchPrefix": "item 了解通用型集成运算放大器的外特性、内部",
+          "fullText": "item 了解通用型集成运算放大器的外特性、内部饱和限幅与压摆率等关键电气参数。 item 掌握集成运算放大器的线性应用电路与非线性应用电路的拓扑组成、数学建模方法及工作原理，包括同相与反相求和放大电路、实用有源积分电路以及过零电压比较器。 item 掌握多级波形变换电路的总体方案设计、分步仿真、整机级联调试、级间负载效应分析与示波器极值测量方法，完成实验室实物搭接前的完整仿真设计准备。",
+          "highlight": "item 了解通用型集成运算放大器的外特性、内部饱和限幅与压摆率等关键电气参数。 item 掌握集成运算放大器的线性应用电路与非线性应用电路的拓扑组成、数学建模方法及工作原理，包括同相与反相求",
+          "marginNote": "UA741 SR=0.5V/μs 折减积分面积约 3%，微调 R8=4.8kΩ、R12=41kΩ 误差均 <1%",
+          "priorityTag": "实验5 · 级联、带载与两问"
+        },
+        {
+          "corpusId": "rep-lab5-022",
+          "sourceKind": "word_textbook",
+          "docFile": "Lab5_Report.tex",
+          "paraIndex": 22,
+          "chapter": "实验5 集成运放波形变换电路",
+          "section": "2、第二级：同相求和与直流电平搬移电路",
+          "subHeading": "",
+          "page": "§22",
+          "searchPrefix": "：使用标准 $pm 6, $、$1, $ 脉冲电",
+          "fullText": "：使用标准 $pm 6, $、$1, $ 脉冲电压源驱动独立第二级，原理图与示波器波形见图 2。游标实测显示：输入通道 为 $+6.000, $ 至 $-6.000, $；输出通道 高电平 为 $+9.972, $，低电平 为 $-0.916, $，峰峰值 $9.972, $，与目标 $0.00 +10.00, $ 偏差不足 $0.28",
+          "highlight": "：使用标准 $pm 6, $、$1, $ 脉冲电压源驱动独立第二级，原理图与示波器波形见图 2。游标实测显示：输入通道 为 $+6.000, $ 至 $-6.000, $；输出通道 高电平 为",
+          "marginNote": "R3=3.3kΩ 抽干稳压电流致全链崩溃；UO2/UO3 深度反馈带 1kΩ 载稳定",
+          "priorityTag": "实验5 · 级联、带载与两问"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab5-load",
+        "prob-lab5-qa"
+      ]
+    },
+    {
+      "id": "kc-gen-1",
+      "chapterId": "general",
+      "syllabusTag": "通用 · 仪器红线",
+      "title": "示波器四板斧、AC/DC 耦合与 AFG1022 内阻分压",
+      "pptPriority": {
+        "source": "lab1-slides.pdf S1",
+        "points": [
+          "四板斧：CH1 触发 -> HF Reject -> 50% -> Average 256（降噪 16 倍）",
+          "20mVpp 极小信号须 Function 精调纵向展开压低 ADC 量化误差",
+          "始终以示波器实测板端输入为准，核查物理口与 Output Enable"
+        ],
+        "diffNote": "实验 1–4 交流小信号用 AC 耦合；实验 5 直流搬移波形必须用 DC 耦合。"
+      },
+      "anchors": [
+        {
+          "corpusId": "tb-00083",
+          "sourceKind": "word_textbook",
+          "docFile": "Book1_Lab_Report_Workbook.docx",
+          "paraIndex": 83,
+          "chapter": "第三章 数字电子技术实验报告",
+          "section": "四、实验结果",
+          "subHeading": "",
+          "page": "P6",
+          "searchPrefix": "图形类型：空白示波器记录网格（空白坐标方格图）",
+          "fullText": "图形类型：空白示波器记录网格（空白坐标方格图）",
+          "highlight": "图形类型：空白示波器记录网格（空白坐标方格图）",
+          "marginNote": "四板斧：CH1 触发 -> HF Reject -> 50% -> Average 256（降噪 16 倍）",
+          "priorityTag": "通用 · 仪器红线"
+        },
+        {
+          "corpusId": "tb-00544",
+          "sourceKind": "word_textbook",
+          "docFile": "Book1_Lab_Report_Workbook.docx",
+          "paraIndex": 544,
+          "chapter": "第三章 数字电子技术实验报告",
+          "section": "三、实验内容",
+          "subHeading": "",
+          "page": "P39",
+          "searchPrefix": "```text * 电源与参考节点 VCC_RA",
+          "fullText": "```text * 电源与参考节点 VCC_RAIL (+Vcc = +12V) : 直流供电正极总线 GND : 公共参考地总线 (连接 R_b2, R_e1', C_e1, R_b4, R_e2', C_e2, R_L 下端) * 信号与测试节点 B : 信号源输入节点 (标注 U_s) A : 放大电路输入端 (R_S 右侧, 引出测试点 U_i) B1 : 第一级晶体管 T1 基极节点 C1_NODE : 第一级晶体管 T1 集电极节点 E1 : 第一级晶体管 T1 发射极节点 NE1 : 第一级发射极电阻 R_e1 与 R_e1' 之间的旁路节点 C : 级间耦合输出/第二级输入测试节点 (引出测试点 U_o1) B2 : 第二级晶体管 T2 基极节点 (与节点 C 直连) C2_NODE : 第二级晶体管 T2 集电极节点 E2 : 第二级晶体管 T2 发射极节点 NE2 : 第二级发射极电阻 R_e2 与 R_e2' 之间的旁路节点 D : 电路输出测试节点 (C_3 右侧, 引出输出端 U_o) * 第一级 (T1) 及输入网络元器件 R_S (10 kΩ 电阻) : B -- A C_1 (未标容值, 电解电容): 左侧(印刷标注+)=A -- 右侧=B1 R_b1 (100 kΩ 电阻) : VCC_RAIL -- B1 R_b2 (24 kΩ 电阻) : B1 -- GND R_c1 (2.2 kΩ 电阻) : VCC_RAIL -- C1_NODE R_e1 (200 Ω 电阻) : E1 -- NE1 R_e1' (1.6 kΩ 电阻) : NE1 -- GND C_e1 (100 μF 电解电容) : 正极(+)=NE1 -- 负极(-)=GND T1 (NPN 型晶体管) : B=B1, C=C1_NODE, E=E1 * 级间耦合与第二级 (T2) 及负载网络元器件 C_2 (10 μF 电解电容) : 正极(+)=C1_NODE -- 负极(-)=C (即 B2) R_b3 (47 kΩ 电阻) : VCC_RAIL -- B2 R_b4 (15 kΩ 电阻) : B2 -- GND R_c2 (2 kΩ 电阻) : VCC_RAIL -- C2_NODE R_e2 (130 Ω 电阻) : E2 -- NE2 R_e2' (1 kΩ 电阻) : NE2 -- GND C_e2 (100 μF 电解电容) : 正极(+)=NE2 -- 负极(-)=GND T2 (NPN 型晶体管) : B=B2, C=C2_NODE, E=E2 C_3 (10 μF 电解电容) : 正极(+)=C2_NODE -- 负极(-)=D R_L (2 kΩ 负载电阻) : D -- GND ```",
+          "highlight": "```text * 电源与参考节点 VCC_RAIL (+Vcc = +12V) : 直流供电正极总线 GND : 公共参考地总线 (连接 R_b2, R_e1', C_e1, R_b4, R",
+          "marginNote": "20mVpp 极小信号须 Function 精调纵向展开压低 ADC 量化误差",
+          "priorityTag": "通用 · 仪器红线"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab1-ri-ro",
+        "prob-lab3-ac"
+      ]
+    },
+    {
+      "id": "kc-gen-2",
+      "chapterId": "general",
+      "syllabusTag": "通用 · 仿真与报告",
+      "title": "Multisim 零交叉规范、断电测阻与四维误差归因",
+      "pptPriority": {
+        "source": "lab4-slides.pdf S3",
+        "points": [
+          "真实模型替代（9013->2N2222A Zetex），导线横平竖直无交叉",
+          "万用表测阻必须断电隔离，在路二极管挡理解外围电阻分流",
+          "四维误差归因：公差与供电、模型差异、仪器量化/分压、理想前提偏离"
+        ],
+        "diffNote": "报告须实现理论公式、Multisim 仿真与硬件实测三方闭环对照。"
+      },
+      "anchors": [
+        {
+          "corpusId": "tb-00001",
+          "sourceKind": "word_textbook",
+          "docFile": "Book1_Lab_Report_Workbook.docx",
+          "paraIndex": 1,
+          "chapter": "Book1_Lab_Report_Workbook.docx",
+          "section": "正文",
+          "subHeading": "",
+          "page": "P1",
+          "searchPrefix": "《电工电子技术实验与实训报告》",
+          "fullText": "《电工电子技术实验与实训报告》",
+          "highlight": "《电工电子技术实验与实训报告》",
+          "marginNote": "真实模型替代（9013->2N2222A Zetex），导线横平竖直无交叉",
+          "priorityTag": "通用 · 仿真与报告"
+        },
+        {
+          "corpusId": "tb-00396",
+          "sourceKind": "word_textbook",
+          "docFile": "Book1_Lab_Report_Workbook.docx",
+          "paraIndex": 396,
+          "chapter": "第三章 数字电子技术实验报告",
+          "section": "二、实验仪器设备",
+          "subHeading": "",
+          "page": "P29",
+          "searchPrefix": "计算机系统 1 套，Multisim 仿真软件平",
+          "fullText": "计算机系统 1 套，Multisim 仿真软件平台 1 套。",
+          "highlight": "计算机系统 1 套，Multisim 仿真软件平台 1 套。",
+          "marginNote": "万用表测阻必须断电隔离，在路二极管挡理解外围电阻分流",
+          "priorityTag": "通用 · 仿真与报告"
+        }
+      ],
+      "linkedProblems": [
+        "prob-lab4-loading"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "prob-lab1-qpoint",
+      "chapterId": "lab1",
+      "sourceBadge": "实验1 · 报告核心",
+      "type": "calculation",
+      "typeLabel": "静态与误差精讲",
+      "pptRef": "lab1-slides.pdf S7–S10",
+      "diagramType": "lab1_ce_qpoint",
+      "title": "共射单管分压偏置 Q 点计算、在路二极管挡与 ICQ/IEQ 微差分析",
+      "stem": "已知实验 1 参数 $V_{CC}=+12\\,\\mathrm{V}, R_{b1}=47\\,\\mathrm{k}\\Omega, R_{b2}=12\\,\\mathrm{k}\\Omega, R_c=2.4\\,\\mathrm{k}\\Omega, R_{e1}=100\\,\\Omega, R_{e2}=1\\,\\mathrm{k}\\Omega$，硬件实测 $U_{BQ}=2.21\\,\\mathrm{V}, U_{CQ}=8.01\\,\\mathrm{V}, U_{EQ}=1.59\\,\\mathrm{V}$。求戴维南等效、各静态参数，并解释表观 $I_{CQ}>I_{EQ}$ 原因。",
+      "triggers": [
+        {
+          "stemClause": "共射单管分压偏置 Q 点计算、在路二极管挡与 ICQ",
+          "knowledgePoint": "静态与误差精讲",
+          "why": "分压偏置稳 Q 点，极间压差判放大，电阻公差释微差。",
+          "locator": {
+            "corpusId": "rep-lab1-001",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab1_Report.tex",
+            "paraIndex": 1,
+            "chapter": "实验1 共射单管放大电路",
+            "section": "实验1 共射单管放大电路",
+            "subHeading": "",
+            "page": "§1",
+            "searchPrefix": "thispagestyleempty *0.15"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab1-001",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab1_Report.tex",
+              "paraIndex": 1,
+              "chapter": "实验1 共射单管放大电路",
+              "section": "实验1 共射单管放大电路",
+              "subHeading": "",
+              "page": "§1",
+              "searchPrefix": "thispagestyleempty *0.15",
+              "fullText": "thispagestyleempty *0.15cm noindent bfserieszihao2实验1[0.5em]晶体管共射单管放大电路 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill模拟电子技术实验 学 院： & coverfill自动化学院 专业班级： & coverfill25 级自动化创新班 姓 名： & coverfill陈汉理 学 号： & coverfill3125000866 指导老师： & coverfill杨健 setcounterpage1",
+              "quote": "thispagestyleempty *0.15cm noindent bfserieszihao2实验1[0.5em]晶体管共射单管放大电路 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill模"
+            }
+          ],
+          "teacherWalkthrough": "分压戴维南 $V_{\\mathrm{TH}}=2.44\\,\\mathrm{V}, R_b=9.56\\,\\mathrm{k}\\Omega$；实测 $U_{BEQ}=0.62\\,\\mathrm{V}, U_{CEQ}=6.42\\,\\mathrm{V}$ 处于线性区中点；$I_{EQ}=1.445\\,\\mathrm{mA}, I_{CQ}=1.663\\,\\mathrm{mA}$，微差 $0.217\\,\\mathrm{mA}$ 源于电阻公差与供电微偏，非负基极电流。",
+          "marginNote": "分压偏置稳 Q 点，极间压差判放大，电阻公差释微差。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab1-qpoint-1",
+          "sourceTag": "实验1 · 报告核心",
+          "locationLabel": "Lab1_Report.tex · 实验1 共射单管放大电路",
+          "corpusId": "rep-lab1-001",
+          "searchPrefix": "thispagestyleempty *0.15",
+          "note": "分压偏置稳 Q 点，极间压差判放大，电阻公差释微差。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab1-001",
+          "priorityTag": "实验1 · 报告核心",
+          "topicTag": "静态与误差精讲",
+          "marginNote": "分压偏置稳 Q 点，极间压差判放大，电阻公差释微差。"
+        }
+      ],
+      "examReadyAnswer": "分压戴维南 $V_{\\mathrm{TH}}=2.44\\,\\mathrm{V}, R_b=9.56\\,\\mathrm{k}\\Omega$；实测 $U_{BEQ}=0.62\\,\\mathrm{V}, U_{CEQ}=6.42\\,\\mathrm{V}$ 处于线性区中点；$I_{EQ}=1.445\\,\\mathrm{mA}, I_{CQ}=1.663\\,\\mathrm{mA}$，微差 $0.217\\,\\mathrm{mA}$ 源于电阻公差与供电微偏，非负基极电流。",
+      "closingRecap": {
+        "oneSentenceCore": "分压偏置稳 Q 点，极间压差判放大，电阻公差释微差。",
+        "keyConditions": "对应资料：Lab1_Report.tex / lab1-slides.pdf S7–S10",
+        "whyTriggered": "抓住「静态与误差精讲」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab1-ce-proof",
+      "chapterId": "lab1",
+      "sourceBadge": "实验1 · 老师必证",
+      "type": "comprehensive",
+      "typeLabel": "老师新增公式证明",
+      "pptRef": "lab1-slides.pdf S4",
+      "diagramType": "lab1_ce_compare",
+      "title": "老师新增思考题：断开旁路电容 CE 对 Au、Ri、Ro 的严格数学证明",
+      "stem": "若将实验 1 旁路电容 $C_E$ 断开，请写出包含 $R_{E,\\mathrm{ac}}$ 与 $r_{ce}$ 的小信号表达式，并结合仿真与硬件实测数据定量证明三大动态指标变化规律。",
+      "triggers": [
+        {
+          "stemClause": "老师新增思考题：断开旁路电容 CE 对 Au、Ri、",
+          "knowledgePoint": "老师新增公式证明",
+          "why": "断 CE 增益降九成、Ri 逼近 Rb、Ro 仅微增千分之四。",
+          "locator": {
+            "corpusId": "rep-lab1-007",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab1_Report.tex",
+            "paraIndex": 7,
+            "chapter": "实验1 共射单管放大电路",
+            "section": "2、静态与动态指标计算公式",
+            "subHeading": "",
+            "page": "§7",
+            "searchPrefix": "断开交流信号源，测量三极管各极对地直流电位 $U"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab1-007",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab1_Report.tex",
+              "paraIndex": 7,
+              "chapter": "实验1 共射单管放大电路",
+              "section": "2、静态与动态指标计算公式",
+              "subHeading": "",
+              "page": "§7",
+              "searchPrefix": "断开交流信号源，测量三极管各极对地直流电位 $U",
+              "fullText": "断开交流信号源，测量三极管各极对地直流电位 $U_BQ$、$U_CQ$、$U_EQ$，则 U_BEQ&=U_BQ-U_EQ,&quad U_CEQ&=U_CQ-U_EQ, I_EQ&=fracU_EQR_e1+R_e2,&quad I_CQ& fracV_CC-U_CQR_c. 动态测试在输入端 A 点施加约 $80, $、$1, $ 正弦信号，在保证输出不失真的前提下用示波器同步读取实际输入峰峰值 $U_i, $ 与输出峰峰值 $U_o, $，按反相关系计入符号： A_u=-fracU_o, U_i, ,qquad R_i=R_sfracU_i, U_s, -U_i, . 测量输出电阻时，在相同输入条件下测得空载输出 $U_o, $ 与带载输出 $U_o, $；若两次实测板端输入存在微小波动，应按增益归一化计算： R_o=R_L (fracU_o, U_o, -1 ),qquad R_o,text归一化=R_L (frac|A_u, ||A_u, |-1 ). 在中频小信号微变等效模型中，取 $r_e=U_T/I_EQ$（室温 $U_T 26, $）、$r_be r_bb'+(1+beta)r_e$，设交流未旁路发射极电阻为 $R_E, $（接入 $C_E$ 时 $R_E, R_e1=100,Omega$，断开 $C_E$ 时 $R_E, =R_e1+R_e2=1.1, Omega$），则有： A_u& -fracbeta R'_Lr_be+(1+beta)R_E, -fracR'_Lr_e+R_E, , R_i& R_b1 R_b2 bigl[r_be+(1+beta)R_E, bigr], 其中空载时 $R'_L=R_c$，带载时 $R'_L=R_c R_L$。",
+              "quote": "断开交流信号源，测量三极管各极对地直流电位 $U_BQ$、$U_CQ$、$U_EQ$，则 U_BEQ&=U_BQ-U_EQ,&quad U_CEQ&=U_CQ-U_EQ, I_EQ&=fracU_EQR_e1+R_e2,&quad I_CQ& fracV_CC-U_CQR_c. "
+            }
+          ],
+          "teacherWalkthrough": "静态 Q 点不变；$|A_u|$ 因 $R_{E,\\mathrm{ac}}$ 从 $100\\,\\Omega$ 增至 $1.1\\,\\mathrm{k}\\Omega$ 暴跌 $89.5\\%$（仿真 $20.314\\to 2.137$，实测 $18.785\\to 2.115$）；$R_i$ 升 $+32.3\\%$（$6.943\\to 9.189\\,\\mathrm{k}\\Omega$）并受 $R_b=9.56\\,\\mathrm{k}\\Omega$ 钳制；计入 $r_{ce}=66.3\\,\\mathrm{k}\\Omega$ 后 $R_o$ 仅微增 $+0.4\\%$（$2.388\\to 2.398\\,\\mathrm{k}\\Omega$）。",
+          "marginNote": "断 CE 增益降九成、Ri 逼近 Rb、Ro 仅微增千分之四。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab1-ce-proof-1",
+          "sourceTag": "实验1 · 老师必证",
+          "locationLabel": "Lab1_Report.tex · 2、静态与动态指标计算公式",
+          "corpusId": "rep-lab1-007",
+          "searchPrefix": "断开交流信号源，测量三极管各极对地直流电位 $U",
+          "note": "断 CE 增益降九成、Ri 逼近 Rb、Ro 仅微增千分之四。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab1-007",
+          "priorityTag": "实验1 · 老师必证",
+          "topicTag": "老师新增公式证明",
+          "marginNote": "断 CE 增益降九成、Ri 逼近 Rb、Ro 仅微增千分之四。"
+        }
+      ],
+      "examReadyAnswer": "静态 Q 点不变；$|A_u|$ 因 $R_{E,\\mathrm{ac}}$ 从 $100\\,\\Omega$ 增至 $1.1\\,\\mathrm{k}\\Omega$ 暴跌 $89.5\\%$（仿真 $20.314\\to 2.137$，实测 $18.785\\to 2.115$）；$R_i$ 升 $+32.3\\%$（$6.943\\to 9.189\\,\\mathrm{k}\\Omega$）并受 $R_b=9.56\\,\\mathrm{k}\\Omega$ 钳制；计入 $r_{ce}=66.3\\,\\mathrm{k}\\Omega$ 后 $R_o$ 仅微增 $+0.4\\%$（$2.388\\to 2.398\\,\\mathrm{k}\\Omega$）。",
+      "closingRecap": {
+        "oneSentenceCore": "断 CE 增益降九成、Ri 逼近 Rb、Ro 仅微增千分之四。",
+        "keyConditions": "对应资料：Lab1_Report.tex / lab1-slides.pdf S4",
+        "whyTriggered": "抓住「老师新增公式证明」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab1-ri-ro",
+      "chapterId": "lab1",
+      "sourceBadge": "实验1 · 阻抗测量",
+      "type": "calculation",
+      "typeLabel": "测量方法与归一化",
+      "pptRef": "lab1-slides.pdf S2–S6",
+      "diagramType": "lab1_ri_ro",
+      "title": "串联电阻法测 Ri 与输入归一化增益法测 Ro 精讲",
+      "stem": "解释为何不能用欧姆挡测 $R_i$、为何 $R_s$ 选 $5.1\\,\\mathrm{k}\\Omega$；代入实测 $U_s=88.0\\,\\mathrm{mV}, U_i=47.2\\,\\mathrm{mV}$ 及空/带载实测增益 $18.785 / 9.903$ 计算 $R_i$ 与 $R_o$。",
+      "triggers": [
+        {
+          "stemClause": "串联电阻法测 Ri 与输入归一化增益法测 Ro 精讲",
+          "knowledgePoint": "测量方法与归一化",
+          "why": "欧姆隔直改交流，同级 Rs 稳分母，归一化法消输入漂移。",
+          "locator": {
+            "corpusId": "rep-lab1-027",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab1_Report.tex",
+            "paraIndex": 27,
+            "chapter": "实验1 共射单管放大电路",
+            "section": "2、动态性能指标实测记录与现场波形",
+            "subHeading": "",
+            "page": "§27",
+            "searchPrefix": "[H] rotatebox[origin=c]1"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab1-027",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab1_Report.tex",
+              "paraIndex": 27,
+              "chapter": "实验1 共射单管放大电路",
+              "section": "2、动态性能指标实测记录与现场波形",
+              "subHeading": "",
+              "page": "§27",
+              "searchPrefix": "[H] rotatebox[origin=c]1",
+              "fullText": "[H] rotatebox[origin=c]180 $）",
+              "quote": "[H] rotatebox[origin=c]180 $）"
+            }
+          ],
+          "teacherWalkthrough": "耦合电容 $C_1$ 隔直使欧姆挡开路，$R_s=5.1\\,\\mathrm{k}\\Omega$ 与 $R_i$ 同量级避免分母误差放大；$R_i=5.1\\times 47.2/(88.0-47.2)=5.900\\,\\mathrm{k}\\Omega$；归一化法 $R_o=2.4\\times(18.785/9.903-1)=2.153\\,\\mathrm{k}\\Omega$，消除了 $3.7\\%$ 输入幅值漂移误差。",
+          "marginNote": "欧姆隔直改交流，同级 Rs 稳分母，归一化法消输入漂移。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab1-ri-ro-1",
+          "sourceTag": "实验1 · 阻抗测量",
+          "locationLabel": "Lab1_Report.tex · 2、动态性能指标实测记录与现场波形",
+          "corpusId": "rep-lab1-027",
+          "searchPrefix": "[H] rotatebox[origin=c]1",
+          "note": "欧姆隔直改交流，同级 Rs 稳分母，归一化法消输入漂移。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab1-027",
+          "priorityTag": "实验1 · 阻抗测量",
+          "topicTag": "测量方法与归一化",
+          "marginNote": "欧姆隔直改交流，同级 Rs 稳分母，归一化法消输入漂移。"
+        }
+      ],
+      "examReadyAnswer": "耦合电容 $C_1$ 隔直使欧姆挡开路，$R_s=5.1\\,\\mathrm{k}\\Omega$ 与 $R_i$ 同量级避免分母误差放大；$R_i=5.1\\times 47.2/(88.0-47.2)=5.900\\,\\mathrm{k}\\Omega$；归一化法 $R_o=2.4\\times(18.785/9.903-1)=2.153\\,\\mathrm{k}\\Omega$，消除了 $3.7\\%$ 输入幅值漂移误差。",
+      "closingRecap": {
+        "oneSentenceCore": "欧姆隔直改交流，同级 Rs 稳分母，归一化法消输入漂移。",
+        "keyConditions": "对应资料：Lab1_Report.tex / lab1-slides.pdf S2–S6",
+        "whyTriggered": "抓住「测量方法与归一化」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab1-distortion",
+      "chapterId": "lab1",
+      "sourceBadge": "实验1 · 失真验证",
+      "type": "short_answer",
+      "typeLabel": "饱和与截止失真",
+      "pptRef": "lab1-slides.pdf S7",
+      "diagramType": "lab1_distortion",
+      "title": "静态工作点偏高/偏低引发的饱和失真与截止失真机理与仿真验证",
+      "stem": "结合最大不失真摆幅公式及 Multisim 调整 $R_{b1}=22\\,\\mathrm{k}\\Omega$ 与 $160\\,\\mathrm{k}\\Omega$ 的仿真波形，辨析饱和失真与截止失真的削波方向与调 Q 消除法。",
+      "triggers": [
+        {
+          "stemClause": "静态工作点偏高/偏低引发的饱和失真与截止失真机理与仿",
+          "knowledgePoint": "饱和与截止失真",
+          "why": "饱和削底、截止削顶，调 Rb1 将 Q 点拉回中点。",
+          "locator": {
+            "corpusId": "rep-lab1-004",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab1_Report.tex",
+            "paraIndex": 4,
+            "chapter": "实验1 共射单管放大电路",
+            "section": "二、实验仪器设备",
+            "subHeading": "",
+            "page": "§4",
+            "searchPrefix": "单管共射放大电路实验板（板载 NPN 硅三极管 "
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab1-004",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab1_Report.tex",
+              "paraIndex": 4,
+              "chapter": "实验1 共射单管放大电路",
+              "section": "二、实验仪器设备",
+              "subHeading": "",
+              "page": "§4",
+              "searchPrefix": "单管共射放大电路实验板（板载 NPN 硅三极管 ",
+              "fullText": "单管共射放大电路实验板（板载 NPN 硅三极管 9013）、直流稳压电源（$+12, $）、函数信号发生器、数字万用表、Tektronix TBS1102C 双踪数字示波器、连接导线及 NI Multisim 14.3 仿真软件（按课堂要求采用元件库 Zetex 版 2N2222A 模型）。实物测量完成于 2026 年 9 月 22 日。",
+              "quote": "单管共射放大电路实验板（板载 NPN 硅三极管 9013）、直流稳压电源（$+12, $）、函数信号发生器、数字万用表、Tektronix TBS1102C 双踪数字示波器、连接导线及 NI Multisim 14.3 仿真软件（按课堂要求采用元件库 Zetex 版 2N2222"
+            }
+          ],
+          "teacherWalkthrough": "共射反相下，$R_{b1}=22\\,\\mathrm{k}\\Omega$ 使 $Q$ 点过高（$U_{CEQ}=1.027\\,\\mathrm{V}$），输出负半周底部削平于 $-1.008\\,\\mathrm{V}$（饱和失真）；$R_{b1}=160\\,\\mathrm{k}\\Omega$ 使 $Q$ 点过低（$I_{CQ}=0.218\\,\\mathrm{mA}$），输出正半周顶部削平于 $+0.302\\,\\mathrm{V}$（截止失真）。",
+          "marginNote": "饱和削底、截止削顶，调 Rb1 将 Q 点拉回中点。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab1-distortion-1",
+          "sourceTag": "实验1 · 失真验证",
+          "locationLabel": "Lab1_Report.tex · 二、实验仪器设备",
+          "corpusId": "rep-lab1-004",
+          "searchPrefix": "单管共射放大电路实验板（板载 NPN 硅三极管 ",
+          "note": "饱和削底、截止削顶，调 Rb1 将 Q 点拉回中点。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab1-004",
+          "priorityTag": "实验1 · 失真验证",
+          "topicTag": "饱和与截止失真",
+          "marginNote": "饱和削底、截止削顶，调 Rb1 将 Q 点拉回中点。"
+        }
+      ],
+      "examReadyAnswer": "共射反相下，$R_{b1}=22\\,\\mathrm{k}\\Omega$ 使 $Q$ 点过高（$U_{CEQ}=1.027\\,\\mathrm{V}$），输出负半周底部削平于 $-1.008\\,\\mathrm{V}$（饱和失真）；$R_{b1}=160\\,\\mathrm{k}\\Omega$ 使 $Q$ 点过低（$I_{CQ}=0.218\\,\\mathrm{mA}$），输出正半周顶部削平于 $+0.302\\,\\mathrm{V}$（截止失真）。",
+      "closingRecap": {
+        "oneSentenceCore": "饱和削底、截止削顶，调 Rb1 将 Q 点拉回中点。",
+        "keyConditions": "对应资料：Lab1_Report.tex / lab1-slides.pdf S7",
+        "whyTriggered": "抓住「饱和与截止失真」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab2-qpoint",
+      "chapterId": "lab2",
+      "sourceBadge": "实验2 · 数据处理①",
+      "type": "short_answer",
+      "typeLabel": "双级 Q 点差异化",
+      "pptRef": "lab2-slides.pdf S1",
+      "diagramType": "lab2_dual_qpoint",
+      "title": "两级阻容耦合放大电路双级 Q 点差异化设计与 12.02 V 电源校准",
+      "stem": "结合实验 2 实测 $I_{CQ1}=0.895\\,\\mathrm{mA}, U_{CEQ1}=8.41\\,\\mathrm{V}$ 与 $I_{CQ2}=1.960\\,\\mathrm{mA}, U_{CEQ2}=5.89\\,\\mathrm{V}$，阐明两级 Q 点差异化原则及弃用实验箱偏低电源的理由。",
+      "triggers": [
+        {
+          "stemClause": "两级阻容耦合放大电路双级 Q 点差异化设计与 12.",
+          "knowledgePoint": "双级 Q 点差异化",
+          "why": "前级低流高阻低噪，末级中点大流强驱动。",
+          "locator": {
+            "corpusId": "rep-lab2-004",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab2_Report.tex",
+            "paraIndex": 4,
+            "chapter": "实验2 两级阻容耦合放大电路",
+            "section": "二、实验仪器设备",
+            "subHeading": "",
+            "page": "§4",
+            "searchPrefix": "两级阻容耦合放大电路实验板（板载两只 2N222"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab2-004",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab2_Report.tex",
+              "paraIndex": 4,
+              "chapter": "实验2 两级阻容耦合放大电路",
+              "section": "二、实验仪器设备",
+              "subHeading": "",
+              "page": "§4",
+              "searchPrefix": "两级阻容耦合放大电路实验板（板载两只 2N222",
+              "fullText": "两级阻容耦合放大电路实验板（板载两只 2N2222A NPN 三极管）、直流稳压电源（实测稳定输出 $V_CC=12.02, $）、函数信号发生器（AFG1022）、数字万用表、Tektronix TBS1102C 双踪数字示波器、连接导线及 NI Multisim 14.3 仿真软件。实物测量完成于 2026 年 10 月 9 日。",
+              "quote": "两级阻容耦合放大电路实验板（板载两只 2N2222A NPN 三极管）、直流稳压电源（实测稳定输出 $V_CC=12.02, $）、函数信号发生器（AFG1022）、数字万用表、Tektronix TBS1102C 双踪数字示波器、连接导线及 NI Multisim 14.3 仿"
+            }
+          ],
+          "teacherWalkthrough": "前级处理微弱输入，低电流配合大偏置电阻提高 $R_{i1}$、降低散粒噪声与功耗；末级需大摆幅并驱动负载，置于中点 $U_{CEQ2}\\approx V_{CC}/2$ 且加大电流提跨导与驱动力；电源偏低会降低 $I_{EQ}$、增大 $r_{be}$ 拉低增益。",
+          "marginNote": "前级低流高阻低噪，末级中点大流强驱动。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab2-qpoint-1",
+          "sourceTag": "实验2 · 数据处理①",
+          "locationLabel": "Lab2_Report.tex · 二、实验仪器设备",
+          "corpusId": "rep-lab2-004",
+          "searchPrefix": "两级阻容耦合放大电路实验板（板载两只 2N222",
+          "note": "前级低流高阻低噪，末级中点大流强驱动。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab2-004",
+          "priorityTag": "实验2 · 数据处理①",
+          "topicTag": "双级 Q 点差异化",
+          "marginNote": "前级低流高阻低噪，末级中点大流强驱动。"
+        }
+      ],
+      "examReadyAnswer": "前级处理微弱输入，低电流配合大偏置电阻提高 $R_{i1}$、降低散粒噪声与功耗；末级需大摆幅并驱动负载，置于中点 $U_{CEQ2}\\approx V_{CC}/2$ 且加大电流提跨导与驱动力；电源偏低会降低 $I_{EQ}$、增大 $r_{be}$ 拉低增益。",
+      "closingRecap": {
+        "oneSentenceCore": "前级低流高阻低噪，末级中点大流强驱动。",
+        "keyConditions": "对应资料：Lab2_Report.tex / lab2-slides.pdf S1",
+        "whyTriggered": "抓住「双级 Q 点差异化」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab2-coupling",
+      "chapterId": "lab2",
+      "sourceBadge": "实验2 · 级联加载",
+      "type": "calculation",
+      "typeLabel": "级间加载与负载效应",
+      "pptRef": "lab2-slides.pdf S3–S4",
+      "diagramType": "lab2_cascade",
+      "title": "两级阻容耦合级间加载、AC 耦合必要性与 1.8 kΩ 负载反推 Ro",
+      "stem": "推导含第二级加载 $R_{i2}=8.66\\,\\mathrm{k}\\Omega$ 的第一级等效负载，分析测 $U_{o1}$ 必用 AC 耦合原因，并用带载 $1.8\\,\\mathrm{k}\\Omega$ 实测数据反推末级 $R_o$。",
+      "triggers": [
+        {
+          "stemClause": "两级阻容耦合级间加载、AC 耦合必要性与 1.8 k",
+          "knowledgePoint": "级间加载与负载效应",
+          "why": "前级负载并 Ri2，双反得同相，带载只压末级反推 Ro。",
+          "locator": {
+            "corpusId": "rep-lab2-001",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab2_Report.tex",
+            "paraIndex": 1,
+            "chapter": "实验2 两级阻容耦合放大电路",
+            "section": "实验2 两级阻容耦合放大电路",
+            "subHeading": "",
+            "page": "§1",
+            "searchPrefix": "thispagestyleempty *0.15"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab2-001",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab2_Report.tex",
+              "paraIndex": 1,
+              "chapter": "实验2 两级阻容耦合放大电路",
+              "section": "实验2 两级阻容耦合放大电路",
+              "subHeading": "",
+              "page": "§1",
+              "searchPrefix": "thispagestyleempty *0.15",
+              "fullText": "thispagestyleempty *0.15cm noindent bfserieszihao2实验2[0.5em]两级阻容耦合交流放大电路 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill模拟电子技术实验 学 院： & coverfill自动化学院 专业班级： & coverfill25 级自动化创新班 姓 名： & coverfill陈汉理 学 号： & coverfill3125000866 指导老师： & coverfill杨健 setcounterpage1",
+              "quote": "thispagestyleempty *0.15cm noindent bfserieszihao2实验2[0.5em]两级阻容耦合交流放大电路 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill"
+            }
+          ],
+          "teacherWalkthrough": "$R'_{L1}=2.2\\parallel 8.66=1.754\\,\\mathrm{k}\\Omega$；$U_{o1}$ 叠加 $2.84\\,\\mathrm{V}$ 直流必须用 AC 耦合；带载后 $A_{u1}$ 不变、$A_u$ 由 $+101.523$ 降至 $+49.276$（降 $51.46\\%$），反推 $R_o=1.8\\times(101.523/49.276-1)=1.908\\,\\mathrm{k}\\Omega\\approx R_{c2}$。",
+          "marginNote": "前级负载并 Ri2，双反得同相，带载只压末级反推 Ro。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab2-coupling-1",
+          "sourceTag": "实验2 · 级联加载",
+          "locationLabel": "Lab2_Report.tex · 实验2 两级阻容耦合放大电路",
+          "corpusId": "rep-lab2-001",
+          "searchPrefix": "thispagestyleempty *0.15",
+          "note": "前级负载并 Ri2，双反得同相，带载只压末级反推 Ro。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab2-001",
+          "priorityTag": "实验2 · 级联加载",
+          "topicTag": "级间加载与负载效应",
+          "marginNote": "前级负载并 Ri2，双反得同相，带载只压末级反推 Ro。"
+        }
+      ],
+      "examReadyAnswer": "$R'_{L1}=2.2\\parallel 8.66=1.754\\,\\mathrm{k}\\Omega$；$U_{o1}$ 叠加 $2.84\\,\\mathrm{V}$ 直流必须用 AC 耦合；带载后 $A_{u1}$ 不变、$A_u$ 由 $+101.523$ 降至 $+49.276$（降 $51.46\\%$），反推 $R_o=1.8\\times(101.523/49.276-1)=1.908\\,\\mathrm{k}\\Omega\\approx R_{c2}$。",
+      "closingRecap": {
+        "oneSentenceCore": "前级负载并 Ri2，双反得同相，带载只压末级反推 Ro。",
+        "keyConditions": "对应资料：Lab2_Report.tex / lab2-slides.pdf S3–S4",
+        "whyTriggered": "抓住「级间加载与负载效应」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab2-1p5x",
+      "chapterId": "lab2",
+      "sourceBadge": "实验2 · 拓展设计",
+      "type": "comprehensive",
+      "typeLabel": "1.5 倍板端合法改进",
+      "pptRef": "lab2-slides.pdf S4",
+      "diagramType": "lab2_gain1p5x",
+      "title": "实验 2 红字拓展题：不改 Q 点 1.5 倍增益板端合法设计与极值验证",
+      "stem": "在无法串入元件且 $R_{e1}$ 与 $R'_{e1}$ 间无插孔的板端约束下，设计 $Q$ 点不变的 $1.5$ 倍增益改进支路，推导阻值并结合输出最大/最小值验证无失真。",
+      "triggers": [
+        {
+          "stemClause": "实验 2 红字拓展题：不改 Q 点 1.5 倍增益板",
+          "knowledgePoint": "1.5 倍板端合法改进",
+          "why": "E1-GND 串 Cg 并 Rg，Q 点零动、1.502 倍且极值对称。",
+          "locator": {
+            "corpusId": "rep-lab2-003",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab2_Report.tex",
+            "paraIndex": 3,
+            "chapter": "实验2 两级阻容耦合放大电路",
+            "section": "一、实验目的",
+            "subHeading": "",
+            "page": "§3",
+            "searchPrefix": "item 掌握两级阻容耦合交流放大电路的组成特点"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab2-003",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab2_Report.tex",
+              "paraIndex": 3,
+              "chapter": "实验2 两级阻容耦合放大电路",
+              "section": "一、实验目的",
+              "subHeading": "",
+              "page": "§3",
+              "searchPrefix": "item 掌握两级阻容耦合交流放大电路的组成特点",
+              "fullText": "item 掌握两级阻容耦合交流放大电路的组成特点及各级静态工作点的测量与计算方法。 item 掌握两级放大电路各级电压放大倍数与总电压放大倍数的测量与计算，理解级间负载效应与两级反相叠加后的同相输出关系。 item 理解两级电路静态工作点参数差异化的工程设计思路及外接负载对末级增益的影响。 item 针对实物电路板可接端口约束，设计保持静态工作点不变、将总增益提高至原值 $1.5$ 倍的交流旁路支路，并在 Multisim 14.3 中完成不失真波形验证。",
+              "quote": "item 掌握两级阻容耦合交流放大电路的组成特点及各级静态工作点的测量与计算方法。 item 掌握两级放大电路各级电压放大倍数与总电压放大倍数的测量与计算，理解级间负载效应与两级反相叠加后的同相输出关系。 item 理解两级电路静态工作点参数差异化的工程设计思路及外接负载对末级增"
+            }
+          ],
+          "teacherWalkthrough": "在 $\\mathrm{E}_1$ 与 $\\mathrm{GND}$ 间串接 $R_g=316\\,\\Omega$（理论初算 $322\\,\\Omega$）与 $C_g=100\\,\\mu\\mathrm{F}$；直流 $C_g$ 开路使两级 $Q$ 点五位小数不变，交流 $R_g\\parallel R_{e1}=123.4\\,\\Omega$ 使 $|A_u|$ 升至 $157.972$（$1.502\\times$）；游标最大/最小值 $+1.992\\,\\mathrm{V}/-2.027\\,\\mathrm{V}$ 高度对称无失真。",
+          "marginNote": "E1-GND 串 Cg 并 Rg，Q 点零动、1.502 倍且极值对称。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab2-1p5x-1",
+          "sourceTag": "实验2 · 拓展设计",
+          "locationLabel": "Lab2_Report.tex · 一、实验目的",
+          "corpusId": "rep-lab2-003",
+          "searchPrefix": "item 掌握两级阻容耦合交流放大电路的组成特点",
+          "note": "E1-GND 串 Cg 并 Rg，Q 点零动、1.502 倍且极值对称。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab2-003",
+          "priorityTag": "实验2 · 拓展设计",
+          "topicTag": "1.5 倍板端合法改进",
+          "marginNote": "E1-GND 串 Cg 并 Rg，Q 点零动、1.502 倍且极值对称。"
+        }
+      ],
+      "examReadyAnswer": "在 $\\mathrm{E}_1$ 与 $\\mathrm{GND}$ 间串接 $R_g=316\\,\\Omega$（理论初算 $322\\,\\Omega$）与 $C_g=100\\,\\mu\\mathrm{F}$；直流 $C_g$ 开路使两级 $Q$ 点五位小数不变，交流 $R_g\\parallel R_{e1}=123.4\\,\\Omega$ 使 $|A_u|$ 升至 $157.972$（$1.502\\times$）；游标最大/最小值 $+1.992\\,\\mathrm{V}/-2.027\\,\\mathrm{V}$ 高度对称无失真。",
+      "closingRecap": {
+        "oneSentenceCore": "E1-GND 串 Cg 并 Rg，Q 点零动、1.502 倍且极值对称。",
+        "keyConditions": "对应资料：Lab2_Report.tex / lab2-slides.pdf S4",
+        "whyTriggered": "抓住「1.5 倍板端合法改进」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab3-zero",
+      "chapterId": "lab3",
+      "sourceBadge": "实验3 · 实操规范",
+      "type": "short_answer",
+      "typeLabel": "双电源与直流调零",
+      "pptRef": "lab3-slides.pdf S6",
+      "diagramType": "lab3_zero",
+      "title": "实验 3 隔离串联 ±12V、银色导线与 |Uod(0)| ≤ 5 mV 直流调零规范",
+      "stem": "说明实验 3 双路电源串联接法、带载校准必要性、调零判据以及调零后 $U_{CQ1},U_{CQ2}$ 对地电位的真实数值。",
+      "triggers": [
+        {
+          "stemClause": "实验 3 隔离串联 ±12V、银色导线与 |Uod(",
+          "knowledgePoint": "双电源与直流调零",
+          "why": "左负右正共地串联，带载校准调零差压非对地零。",
+          "locator": {
+            "corpusId": "rep-lab3-004",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab3_Report.tex",
+            "paraIndex": 4,
+            "chapter": "实验3 差动直流放大电路",
+            "section": "二、实验仪器设备",
+            "subHeading": "",
+            "page": "§4",
+            "searchPrefix": "差动放大电路实验板（$V_1,V_2,V_3$ "
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab3-004",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab3_Report.tex",
+              "paraIndex": 4,
+              "chapter": "实验3 差动直流放大电路",
+              "section": "二、实验仪器设备",
+              "subHeading": "",
+              "page": "§4",
+              "searchPrefix": "差动放大电路实验板（$V_1,V_2,V_3$ ",
+              "fullText": "差动放大电路实验板（$V_1,V_2,V_3$ 均为 9013 型 NPN 硅三极管）、两路独立直流稳压电源（隔离串联构成 $pm 12, $ 双电源，板端实测 $+12.04, $、$-12.03, $）、可调直流差模信号源、函数发生器（AFG1022）、数字万用表、Tektronix TBS1102C 双踪示波器、连接导线及 NI Multisim 14.3 仿真软件。实物测量完成于 2026 年 10 月 16 日。",
+              "quote": "差动放大电路实验板（$V_1,V_2,V_3$ 均为 9013 型 NPN 硅三极管）、两路独立直流稳压电源（隔离串联构成 $pm 12, $ 双电源，板端实测 $+12.04, $、$-12.03, $）、可调直流差模信号源、函数发生器（AFG1022）、数字万用表、Tektr"
+            }
+          ],
+          "teacherWalkthrough": "左负接右正作公共 GND，带载校准至 $+12.04\\,\\mathrm{V}/-12.03\\,\\mathrm{V}$；换银色导线防接触漂移；200 mV 挡慢调 $R_p$ 使 $|U_{od}(0)|\\le 5\\,\\mathrm{mV}$（实测 $R_{e1}:+0.1\\,\\mathrm{mV}, V_3:-4.6\\,\\mathrm{mV}$），两管集电极对地仍约 $6.2\\sim 6.4\\,\\mathrm{V}$。",
+          "marginNote": "左负右正共地串联，带载校准调零差压非对地零。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab3-zero-1",
+          "sourceTag": "实验3 · 实操规范",
+          "locationLabel": "Lab3_Report.tex · 二、实验仪器设备",
+          "corpusId": "rep-lab3-004",
+          "searchPrefix": "差动放大电路实验板（$V_1,V_2,V_3$ ",
+          "note": "左负右正共地串联，带载校准调零差压非对地零。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab3-004",
+          "priorityTag": "实验3 · 实操规范",
+          "topicTag": "双电源与直流调零",
+          "marginNote": "左负右正共地串联，带载校准调零差压非对地零。"
+        }
+      ],
+      "examReadyAnswer": "左负接右正作公共 GND，带载校准至 $+12.04\\,\\mathrm{V}/-12.03\\,\\mathrm{V}$；换银色导线防接触漂移；200 mV 挡慢调 $R_p$ 使 $|U_{od}(0)|\\le 5\\,\\mathrm{mV}$（实测 $R_{e1}:+0.1\\,\\mathrm{mV}, V_3:-4.6\\,\\mathrm{mV}$），两管集电极对地仍约 $6.2\\sim 6.4\\,\\mathrm{V}$。",
+      "closingRecap": {
+        "oneSentenceCore": "左负右正共地串联，带载校准调零差压非对地零。",
+        "keyConditions": "对应资料：Lab3_Report.tex / lab3-slides.pdf S6",
+        "whyTriggered": "抓住「双电源与直流调零」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab3-cmrr",
+      "chapterId": "lab3",
+      "sourceBadge": "实验3 · 核心对比",
+      "type": "comprehensive",
+      "typeLabel": "双尾 CMRR 与 1% 失配",
+      "pptRef": "lab3-slides.pdf S5",
+      "diagramType": "lab3_cmrr",
+      "title": "Re1 尾 vs V3 恒流源尾共模抑制 350 倍对比与 1% 失配零偏剥离",
+      "stem": "对比两种互斥尾部下的差模、单端共模增益与 CMRR，解释纯共模单源一拖二原因以及如何用中心差分剥离 $1\\%$ 电阻失配带来的 $55\\,\\mathrm{mV}$ 静态零偏。",
+      "triggers": [
+        {
+          "stemClause": "Re1 尾 vs V3 恒流源尾共模抑制 350 倍",
+          "knowledgePoint": "双尾 CMRR 与 1% 失配",
+          "why": "差模虚地两尾同，共模恒流胜 350 倍，一拖二加中心差分。",
+          "locator": {
+            "corpusId": "rep-lab3-031",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab3_Report.tex",
+            "paraIndex": 31,
+            "chapter": "实验3 差动直流放大电路",
+            "section": "八、实验总结",
+            "subHeading": "",
+            "page": "§31",
+            "searchPrefix": "本实验完成了差动直流放大器的 $pm 12, $"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab3-031",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab3_Report.tex",
+              "paraIndex": 31,
+              "chapter": "实验3 差动直流放大电路",
+              "section": "八、实验总结",
+              "subHeading": "",
+              "page": "§31",
+              "searchPrefix": "本实验完成了差动直流放大器的 $pm 12, $",
+              "fullText": "本实验完成了差动直流放大器的 $pm 12, $ 串联双电源搭建、三管 9013 检测、双尾部调零与 18 组静态电位测试、直流差模/共模双单端增益实测及 $1, $ 交流单端实测，并配合 22 组零交叉镜像对称 Multisim 14.3 仿真进行了全面对照。结果定量证实了双端输出差模增益为单端输出的 2 倍（$-32.78$ 对 $-16.35/-16.63$）、$V_3$ 恒流源尾部较 $R_e1$ 尾电阻使单端共模抑制能力提升逾一个数量级（仿真达 350 倍），以及信号源 $50,Omega$ 内阻与 $510,Omega$ 基极电阻的分压规律（仿真与实测误差仅 $0.12",
+              "quote": "本实验完成了差动直流放大器的 $pm 12, $ 串联双电源搭建、三管 9013 检测、双尾部调零与 18 组静态电位测试、直流差模/共模双单端增益实测及 $1, $ 交流单端实测，并配合 22 组零交叉镜像对称 Multisim 14.3 仿真进行了全面对照。结果定量证实了双端"
+            }
+          ],
+          "teacherWalkthrough": "两尾差模相近（$-32.78$ vs $-32.60$）；共模下 $V_3$ 动态等效内阻远超 $10\\,\\mathrm{k}\\Omega$，单端 CMRR 仿真达 $11689$（$81.36\\,\\mathrm{dB}$），胜 $R_{e1}$ 尾（$33.2/30.42\\,\\mathrm{dB}$）$350$ 倍；单源一拖二杜绝寄生差模，中心差分 $A_c^{\\pm}$ 剥离静态零偏。",
+          "marginNote": "差模虚地两尾同，共模恒流胜 350 倍，一拖二加中心差分。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab3-cmrr-1",
+          "sourceTag": "实验3 · 核心对比",
+          "locationLabel": "Lab3_Report.tex · 八、实验总结",
+          "corpusId": "rep-lab3-031",
+          "searchPrefix": "本实验完成了差动直流放大器的 $pm 12, $",
+          "note": "差模虚地两尾同，共模恒流胜 350 倍，一拖二加中心差分。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab3-031",
+          "priorityTag": "实验3 · 核心对比",
+          "topicTag": "双尾 CMRR 与 1% 失配",
+          "marginNote": "差模虚地两尾同，共模恒流胜 350 倍，一拖二加中心差分。"
+        }
+      ],
+      "examReadyAnswer": "两尾差模相近（$-32.78$ vs $-32.60$）；共模下 $V_3$ 动态等效内阻远超 $10\\,\\mathrm{k}\\Omega$，单端 CMRR 仿真达 $11689$（$81.36\\,\\mathrm{dB}$），胜 $R_{e1}$ 尾（$33.2/30.42\\,\\mathrm{dB}$）$350$ 倍；单源一拖二杜绝寄生差模，中心差分 $A_c^{\\pm}$ 剥离静态零偏。",
+      "closingRecap": {
+        "oneSentenceCore": "差模虚地两尾同，共模恒流胜 350 倍，一拖二加中心差分。",
+        "keyConditions": "对应资料：Lab3_Report.tex / lab3-slides.pdf S5",
+        "whyTriggered": "抓住「双尾 CMRR 与 1% 失配」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab3-ac",
+      "chapterId": "lab3",
+      "sourceBadge": "实验3 · 交流隐藏空",
+      "type": "calculation",
+      "typeLabel": "50Ω/510Ω 分压与单双端",
+      "pptRef": "lab3-slides.pdf S2",
+      "diagramType": "lab3_ac_div",
+      "title": "实验 3 交流 1kHz 单端输入 50Ω/510Ω 分压与单双端 2 倍关系",
+      "stem": "AFG1022 高阻挡设 $150\\,\\mathrm{mV_{pp}}$ 时，计算 $50\\,\\Omega$ 内阻与 $R_{b1}=510\\,\\Omega$ 分压后的板端实际输入，并对比硬件实测 $U_{i1}=136.2\\,\\mathrm{mV_{pp}}, U_{o1}=2.265\\,\\mathrm{V_{pp}}$ 与仿真数据。",
+      "triggers": [
+        {
+          "stemClause": "实验 3 交流 1kHz 单端输入 50Ω/510Ω",
+          "knowledgePoint": "50Ω/510Ω 分压与单双端",
+          "why": "50Ω 与 510Ω 分压必测板端，单端正好双端一半。",
+          "locator": {
+            "corpusId": "rep-lab3-013",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab3_Report.tex",
+            "paraIndex": 13,
+            "chapter": "实验3 差动直流放大电路",
+            "section": "3、$1\\,\\mathrm{kHz",
+            "subHeading": "",
+            "page": "§13",
+            "searchPrefix": "$ 交流单端输入、单端输出仿真（计入 $50,O"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab3-013",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab3_Report.tex",
+              "paraIndex": 13,
+              "chapter": "实验3 差动直流放大电路",
+              "section": "3、$1\\,\\mathrm{kHz",
+              "subHeading": "",
+              "page": "§13",
+              "searchPrefix": "$ 交流单端输入、单端输出仿真（计入 $50,O",
+              "fullText": "$ 交流单端输入、单端输出仿真（计入 $50,Omega$ 信号源内阻） 为严格还原实验台 AFG1022（高阻挡设定 $150, $、内阻 $50,Omega$）接入板端 $R_b1=510,Omega$ 的分压机制，在仿真中显式串入 $R_s=50,Omega$（理论分压 $150timesfrac51050+510=136.6, $），得到图 3 与表 3 结果。仿真板端输入 $U_i1=136.41, $、单端输出 $U_o1=2.2657, $（$A_u1=-16.610$），与硬件示波器实测 $136.2, $、$2.265, $（$-16.63$）吻合度达 ！",
+              "quote": "$ 交流单端输入、单端输出仿真（计入 $50,Omega$ 信号源内阻） 为严格还原实验台 AFG1022（高阻挡设定 $150, $、内阻 $50,Omega$）接入板端 $R_b1=510,Omega$ 的分压机制，在仿真中显式串入 $R_s=50,Omega$（理论分压 $"
+            }
+          ],
+          "teacherWalkthrough": "理论分压 $150\\times 510/560=136.6\\,\\mathrm{mV_{pp}}$，与实测 $136.2\\,\\mathrm{mV_{pp}}$、仿真 $136.41\\,\\mathrm{mV_{pp}}$ 高度吻合；实测单端增益 $A_{u1}=-16.63$（相对仿真 $-16.61$ 仅差 $+0.12\\%$），恰好是双端差模增益 $-32.78$ 的一半。",
+          "marginNote": "50Ω 与 510Ω 分压必测板端，单端正好双端一半。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab3-ac-1",
+          "sourceTag": "实验3 · 交流隐藏空",
+          "locationLabel": "Lab3_Report.tex · 3、$1\\,\\mathrm{kHz",
+          "corpusId": "rep-lab3-013",
+          "searchPrefix": "$ 交流单端输入、单端输出仿真（计入 $50,O",
+          "note": "50Ω 与 510Ω 分压必测板端，单端正好双端一半。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab3-013",
+          "priorityTag": "实验3 · 交流隐藏空",
+          "topicTag": "50Ω/510Ω 分压与单双端",
+          "marginNote": "50Ω 与 510Ω 分压必测板端，单端正好双端一半。"
+        }
+      ],
+      "examReadyAnswer": "理论分压 $150\\times 510/560=136.6\\,\\mathrm{mV_{pp}}$，与实测 $136.2\\,\\mathrm{mV_{pp}}$、仿真 $136.41\\,\\mathrm{mV_{pp}}$ 高度吻合；实测单端增益 $A_{u1}=-16.63$（相对仿真 $-16.61$ 仅差 $+0.12\\%$），恰好是双端差模增益 $-32.78$ 的一半。",
+      "closingRecap": {
+        "oneSentenceCore": "50Ω 与 510Ω 分压必测板端，单端正好双端一半。",
+        "keyConditions": "对应资料：Lab3_Report.tex / lab3-slides.pdf S2",
+        "whyTriggered": "抓住「50Ω/510Ω 分压与单双端」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab4-vsfb",
+      "chapterId": "lab4",
+      "sourceBadge": "实验4 · 电压串联",
+      "type": "calculation",
+      "typeLabel": "四工况与 Ro 降 92.25%",
+      "pptRef": "lab4-slides.pdf S2",
+      "diagramType": "lab4_vsfb",
+      "title": "跨级电压串联负反馈四工况实测、20mVpp 测量法与 Ro 降幅计算",
+      "stem": "基于实测 $R_L=1993\\,\\Omega$ 与四工况数据（开环 $99.412/51.066$，闭环 $9.204/8.575$），计算开闭环输出电阻与带载保持率，说明 $20\\,\\mathrm{mV_{pp}}$ 示波器两步测量法。",
+      "triggers": [
+        {
+          "stemClause": "跨级电压串联负反馈四工况实测、20mVpp 测量法与",
+          "knowledgePoint": "四工况与 Ro 降 92.25%",
+          "why": "电压串联降阻九成二，保持率升至九成三。",
+          "locator": {
+            "corpusId": "rep-lab4-004",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab4_Report.tex",
+            "paraIndex": 4,
+            "chapter": "实验4 负反馈放大电路",
+            "section": "二、实验仪器设备",
+            "subHeading": "",
+            "page": "§4",
+            "searchPrefix": "两级阻容耦合放大与负反馈实验板（沿用实验二两只 "
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab4-004",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab4_Report.tex",
+              "paraIndex": 4,
+              "chapter": "实验4 负反馈放大电路",
+              "section": "二、实验仪器设备",
+              "subHeading": "",
+              "page": "§4",
+              "searchPrefix": "两级阻容耦合放大与负反馈实验板（沿用实验二两只 ",
+              "fullText": "两级阻容耦合放大与负反馈实验板（沿用实验二两只 2N2222A NPN 三极管）、直流稳压电源（实测板端 $V_CC=12.05, $）、函数信号发生器、数字万用表、Tektronix TBS1102C 双踪示波器、连接导线及 NI Multisim 14.3 仿真软件。断电隔离测得外接负载电阻实际阻值 $R_L=1993,Omega$（标称 $2, Omega$）。实物测量完成于 2026 年 10 月 23 日。",
+              "quote": "两级阻容耦合放大与负反馈实验板（沿用实验二两只 2N2222A NPN 三极管）、直流稳压电源（实测板端 $V_CC=12.05, $）、函数信号发生器、数字万用表、Tektronix TBS1102C 双踪示波器、连接导线及 NI Multisim 14.3 仿真软件。断电隔离"
+            }
+          ],
+          "teacherWalkthrough": "开环 $R_o=1886.8\\,\\Omega$（保持率 $51.37\\%$），闭环 $R_{of}=146.1\\,\\Omega$（保持率 $93.17\\%$），输出电阻降幅 $92.25\\%$；$20\\,\\mathrm{mV_{pp}}$ 须先用四板斧降噪再按 Function 精调至 $8.95\\,\\mathrm{mV/div}$ 纵向展开压缩量化误差。",
+          "marginNote": "电压串联降阻九成二，保持率升至九成三。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab4-vsfb-1",
+          "sourceTag": "实验4 · 电压串联",
+          "locationLabel": "Lab4_Report.tex · 二、实验仪器设备",
+          "corpusId": "rep-lab4-004",
+          "searchPrefix": "两级阻容耦合放大与负反馈实验板（沿用实验二两只 ",
+          "note": "电压串联降阻九成二，保持率升至九成三。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab4-004",
+          "priorityTag": "实验4 · 电压串联",
+          "topicTag": "四工况与 Ro 降 92.25%",
+          "marginNote": "电压串联降阻九成二，保持率升至九成三。"
+        }
+      ],
+      "examReadyAnswer": "开环 $R_o=1886.8\\,\\Omega$（保持率 $51.37\\%$），闭环 $R_{of}=146.1\\,\\Omega$（保持率 $93.17\\%$），输出电阻降幅 $92.25\\%$；$20\\,\\mathrm{mV_{pp}}$ 须先用四板斧降噪再按 Function 精调至 $8.95\\,\\mathrm{mV/div}$ 纵向展开压缩量化误差。",
+      "closingRecap": {
+        "oneSentenceCore": "电压串联降阻九成二，保持率升至九成三。",
+        "keyConditions": "对应资料：Lab4_Report.tex / lab4-slides.pdf S2",
+        "whyTriggered": "抓住「四工况与 Ro 降 92.25%」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab4-loading",
+      "chapterId": "lab4",
+      "sourceBadge": "实验4 · 公式精验",
+      "type": "calculation",
+      "typeLabel": "反馈网络负载效应修正",
+      "pptRef": "lab4-slides.pdf S3",
+      "diagramType": "lab4_loading",
+      "title": "计入 2.2 kΩ 反馈网络负载效应将闭环理论误差由 +7.6% 降至 -0.87%",
+      "stem": "在实验 4 中，$F_{uu}=0.09091$、硬件空载 $A_u=99.41$，直接套公式得 $9.904$ 比实测 $9.204$ 偏高 $+7.6\\%$。写出拆环负载修正推导。",
+      "triggers": [
+        {
+          "stemClause": "计入 2.2 kΩ 反馈网络负载效应将闭环理论误差由",
+          "knowledgePoint": "反馈网络负载效应修正",
+          "why": "反馈支路也是负载，拆环修正误差立降至 1% 内。",
+          "locator": {
+            "corpusId": "rep-lab4-007",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab4_Report.tex",
+            "paraIndex": 7,
+            "chapter": "实验4 负反馈放大电路",
+            "section": "2、负反馈理论关系与输出电阻计算",
+            "subHeading": "",
+            "page": "§7",
+            "searchPrefix": "设开环电压放大倍数为 $A_u$，反馈系数为 $"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab4-007",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab4_Report.tex",
+              "paraIndex": 7,
+              "chapter": "实验4 负反馈放大电路",
+              "section": "2、负反馈理论关系与输出电阻计算",
+              "subHeading": "",
+              "page": "§7",
+              "searchPrefix": "设开环电压放大倍数为 $A_u$，反馈系数为 $",
+              "fullText": "设开环电压放大倍数为 $A_u$，反馈系数为 $F_uu$，环路增益 $T=A_u F_uu$， $D=1+A_u F_uu$，则有： A_uf&=fracA_u1+A_u F_uu,qquad R_of=fracR_o1+A_u F_uu, F_uu&= .fracu_fu_o |_i_e1=0 fracR_e1R_f+R_e1=frac2002200=0.09091. 深度负反馈（$A_u F_uugg 1$）下 $A_uf 1/F_uu 11.0$。若进一步计入反馈网络对基本放大器输出端的并联负载效应（$R_f+R_e1=2.2, Omega$ 并接于输出端），带负载效应修正的开环基本放大器参数为 $A'_u=A_ufrac2.2, Omega2.2, Omega+R_o$、$R'_o=R_o 2.2, Omega$，对应修正反馈深度 $D'=1+A'_u F_uu$。实测输出电阻按同反馈状态下的空载、带载归一化增益求取： |A_u|=fracU_o, U_i, ,qquad R_o=R_L (frac|A_u, ||A_u, |-1 ).",
+              "quote": "设开环电压放大倍数为 $A_u$，反馈系数为 $F_uu$，环路增益 $T=A_u F_uu$， $D=1+A_u F_uu$，则有： A_uf&=fracA_u1+A_u F_uu,qquad R_of=fracR_o1+A_u F_uu, F_uu&= .fracu_fu_o"
+            }
+          ],
+          "teacherWalkthrough": "反馈支路 $R_f+R_{e1}=2.2\\,\\mathrm{k}\\Omega$ 并联在开环输出电阻 $1.887\\,\\mathrm{k}\\Omega$ 上，有效开环增益折减为 $A'_u=99.41\\times 2.2/(2.2+1.887)=53.51$，有效反馈深度 $D'=5.865$，修正闭环理论值 $A_{uf}=53.51/5.865=9.124$，误差降至 $-0.87\\%$。",
+          "marginNote": "反馈支路也是负载，拆环修正误差立降至 1% 内。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab4-loading-1",
+          "sourceTag": "实验4 · 公式精验",
+          "locationLabel": "Lab4_Report.tex · 2、负反馈理论关系与输出电阻计算",
+          "corpusId": "rep-lab4-007",
+          "searchPrefix": "设开环电压放大倍数为 $A_u$，反馈系数为 $",
+          "note": "反馈支路也是负载，拆环修正误差立降至 1% 内。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab4-007",
+          "priorityTag": "实验4 · 公式精验",
+          "topicTag": "反馈网络负载效应修正",
+          "marginNote": "反馈支路也是负载，拆环修正误差立降至 1% 内。"
+        }
+      ],
+      "examReadyAnswer": "反馈支路 $R_f+R_{e1}=2.2\\,\\mathrm{k}\\Omega$ 并联在开环输出电阻 $1.887\\,\\mathrm{k}\\Omega$ 上，有效开环增益折减为 $A'_u=99.41\\times 2.2/(2.2+1.887)=53.51$，有效反馈深度 $D'=5.865$，修正闭环理论值 $A_{uf}=53.51/5.865=9.124$，误差降至 $-0.87\\%$。",
+      "closingRecap": {
+        "oneSentenceCore": "反馈支路也是负载，拆环修正误差立降至 1% 内。",
+        "keyConditions": "对应资料：Lab4_Report.tex / lab4-slides.pdf S3",
+        "whyTriggered": "抓住「反馈网络负载效应修正」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab4-csfb",
+      "chapterId": "lab4",
+      "sourceBadge": "实验4 · 老师预告拓展",
+      "type": "comprehensive",
+      "typeLabel": "电流串联双假设失效与修复",
+      "pptRef": "lab4-slides.pdf S3",
+      "diagramType": "lab4_csfb",
+      "title": "纯分立电流串联 |Auf|≈2：双假设失效诊断、Ce2 上移修复与浮地差测",
+      "stem": "回应老师课堂预告：说明按 $|A_{uf}|\\approx R_L/R_{e1}$ 初选 $R_{e1}=1\\,\\mathrm{k}\\Omega$ 为何仅得 $1.637$（偏低 $18.1\\%$），写出两步修复与 6 工况验证（含 $3u_i$ 陷阱与 $171.1\\,\\mathrm{k}\\Omega$ 输出电阻）。",
+      "triggers": [
+        {
+          "stemClause": "纯分立电流串联 |Auf|≈2：双假设失效诊断、Ce",
+          "knowledgePoint": "电流串联双假设失效与修复",
+          "why": "双前提齐失效致 1.637；上移 Ce2+970Ω 命中 2.0024，浮地必差测。",
+          "locator": {
+            "corpusId": "rep-lab4-013",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab4_Report.tex",
+            "paraIndex": 13,
+            "chapter": "实验4 负反馈放大电路",
+            "section": "五、硬件实验数据记录与实测波形",
+            "subHeading": "",
+            "page": "§13",
+            "searchPrefix": "通电前万用表二极管挡测得 $T_1$ 正向 B-"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab4-013",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab4_Report.tex",
+              "paraIndex": 13,
+              "chapter": "实验4 负反馈放大电路",
+              "section": "五、硬件实验数据记录与实测波形",
+              "subHeading": "",
+              "page": "§13",
+              "searchPrefix": "通电前万用表二极管挡测得 $T_1$ 正向 B-",
+              "fullText": "通电前万用表二极管挡测得 $T_1$ 正向 B--E $0.723, $、B--C $0.721, $，$T_2$ 正向 B--E $0.721, $、B--C $0.719, $，反向均 OL，两管完好。实测静态工作点及四工况交流动态数据按教材表 5.5.2、表 5.5.3 填入表 3 与表 4，现场示波器截屏与实验板外观见图 4 和图 5。",
+              "quote": "通电前万用表二极管挡测得 $T_1$ 正向 B--E $0.723, $、B--C $0.721, $，$T_2$ 正向 B--E $0.721, $、B--C $0.719, $，反向均 OL，两管完好。实测静态工作点及四工况交流动态数据按教材表 5.5.2、表 5.5.3 填"
+            }
+          ],
+          "teacherWalkthrough": "初版同时违反深度负反馈（$A_g F_{iu}$ 过小）与忽略 $i_{e1}$ 两条前提；将 $C_{e2}$ 上移全旁路 $\\mathrm{E}_2$（开环跨导升 $6$ 倍）并重配 $R_{e1}=970\\,\\Omega, R'_{e1}=830\\,\\Omega$ 后，直流 $Q$ 点零变化，实得 $|u_L/u_i|=2.0024$、$R_{of}=171.1\\,\\mathrm{k}\\Omega$，且必须差分跨测 $u_L=u_D-u_{\\mathrm{FB}}$ 避开单端 $3u_i$ 陷阱。",
+          "marginNote": "双前提齐失效致 1.637；上移 Ce2+970Ω 命中 2.0024，浮地必差测。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab4-csfb-1",
+          "sourceTag": "实验4 · 老师预告拓展",
+          "locationLabel": "Lab4_Report.tex · 五、硬件实验数据记录与实测波形",
+          "corpusId": "rep-lab4-013",
+          "searchPrefix": "通电前万用表二极管挡测得 $T_1$ 正向 B-",
+          "note": "双前提齐失效致 1.637；上移 Ce2+970Ω 命中 2.0024，浮地必差测。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab4-013",
+          "priorityTag": "实验4 · 老师预告拓展",
+          "topicTag": "电流串联双假设失效与修复",
+          "marginNote": "双前提齐失效致 1.637；上移 Ce2+970Ω 命中 2.0024，浮地必差测。"
+        }
+      ],
+      "examReadyAnswer": "初版同时违反深度负反馈（$A_g F_{iu}$ 过小）与忽略 $i_{e1}$ 两条前提；将 $C_{e2}$ 上移全旁路 $\\mathrm{E}_2$（开环跨导升 $6$ 倍）并重配 $R_{e1}=970\\,\\Omega, R'_{e1}=830\\,\\Omega$ 后，直流 $Q$ 点零变化，实得 $|u_L/u_i|=2.0024$、$R_{of}=171.1\\,\\mathrm{k}\\Omega$，且必须差分跨测 $u_L=u_D-u_{\\mathrm{FB}}$ 避开单端 $3u_i$ 陷阱。",
+      "closingRecap": {
+        "oneSentenceCore": "双前提齐失效致 1.637；上移 Ce2+970Ω 命中 2.0024，浮地必差测。",
+        "keyConditions": "对应资料：Lab4_Report.tex / lab4-slides.pdf S3",
+        "whyTriggered": "抓住「电流串联双假设失效与修复」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab5-arch",
+      "chapterId": "lab5",
+      "sourceBadge": "实验5 · 三级设计",
+      "type": "comprehensive",
+      "typeLabel": "方案 C 选型与三级公式推导",
+      "pptRef": "lab5-slides.pdf S3–S6",
+      "diagramType": "lab5_arch",
+      "title": "四运放方案 C 三级波形变换参数推导与硬件资源映射",
+      "stem": "在 $\\pm 12\\,\\mathrm{V}$ 标准双电源下，由 $1\\,\\mathrm{kHz}, \\pm 3\\,\\mathrm{V}$ 正弦波同步生成 $\\pm 6\\,\\mathrm{V}$ 方波、$0\\sim +10\\,\\mathrm{V}$ 方波与 $0\\sim +6\\,\\mathrm{V}$ 正半周上升三角波。写出方案对比与四片 `UA741CD` 完整传递方程。",
+      "triggers": [
+        {
+          "stemClause": "四运放方案 C 三级波形变换参数推导与硬件资源映射",
+          "knowledgePoint": "方案 C 选型与三级公式推导",
+          "why": "U1 稳压限幅，U2 同相搬移，U3 实用积分，U4 翻转上移。",
+          "locator": {
+            "corpusId": "rep-lab5-014",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab5_Report.tex",
+            "paraIndex": 14,
+            "chapter": "实验5 集成运放波形变换电路",
+            "section": "3、整机元件清单与实验室实物配置对应",
+            "subHeading": "",
+            "page": "§14",
+            "searchPrefix": "综合 模板丝印器件表、 实验箱扩展插座及教师公布"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab5-014",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab5_Report.tex",
+              "paraIndex": 14,
+              "chapter": "实验5 集成运放波形变换电路",
+              "section": "3、整机元件清单与实验室实物配置对应",
+              "subHeading": "",
+              "page": "§14",
+              "searchPrefix": "综合 模板丝印器件表、 实验箱扩展插座及教师公布",
+              "fullText": "综合 模板丝印器件表、 实验箱扩展插座及教师公布的 $5.1, $ 与 $6.2, $ 单稳管库存，整机元件清单及实验室搭接替代方式整理于表 3。",
+              "quote": "综合 模板丝印器件表、 实验箱扩展插座及教师公布的 $5.1, $ 与 $6.2, $ 单稳管库存，整机元件清单及实验室搭接替代方式整理于表 3。"
+            }
+          ],
+          "teacherWalkthrough": "淘汰调轨方案 A 与串联饱和方案 B，采用四运放解耦方案 C：`U1` 配双向 `1N4733A`($5.1\\,\\mathrm{V}$) 与 $R_3=510\\,\\Omega$ 得 $\\pm 6.01\\,\\mathrm{V}$；`U2` 同相求和 $u_{o2}=\\frac{5}{6}u_{o1}+5.0\\,\\mathrm{V}$；`U3` 实用积分（$100\\,\\mathrm{nF}\\parallel 51\\,\\mathrm{k}\\Omega$）加 `U4` 反相搬移 $u_{o3}=-u_{\\mathrm{mid}}+3.0\\,\\mathrm{V}$。",
+          "marginNote": "U1 稳压限幅，U2 同相搬移，U3 实用积分，U4 翻转上移。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab5-arch-1",
+          "sourceTag": "实验5 · 三级设计",
+          "locationLabel": "Lab5_Report.tex · 3、整机元件清单与实验室实物配置对应",
+          "corpusId": "rep-lab5-014",
+          "searchPrefix": "综合 模板丝印器件表、 实验箱扩展插座及教师公布",
+          "note": "U1 稳压限幅，U2 同相搬移，U3 实用积分，U4 翻转上移。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab5-014",
+          "priorityTag": "实验5 · 三级设计",
+          "topicTag": "方案 C 选型与三级公式推导",
+          "marginNote": "U1 稳压限幅，U2 同相搬移，U3 实用积分，U4 翻转上移。"
+        }
+      ],
+      "examReadyAnswer": "淘汰调轨方案 A 与串联饱和方案 B，采用四运放解耦方案 C：`U1` 配双向 `1N4733A`($5.1\\,\\mathrm{V}$) 与 $R_3=510\\,\\Omega$ 得 $\\pm 6.01\\,\\mathrm{V}$；`U2` 同相求和 $u_{o2}=\\frac{5}{6}u_{o1}+5.0\\,\\mathrm{V}$；`U3` 实用积分（$100\\,\\mathrm{nF}\\parallel 51\\,\\mathrm{k}\\Omega$）加 `U4` 反相搬移 $u_{o3}=-u_{\\mathrm{mid}}+3.0\\,\\mathrm{V}$。",
+      "closingRecap": {
+        "oneSentenceCore": "U1 稳压限幅，U2 同相搬移，U3 实用积分，U4 翻转上移。",
+        "keyConditions": "对应资料：Lab5_Report.tex / lab5-slides.pdf S3–S6",
+        "whyTriggered": "抓住「方案 C 选型与三级公式推导」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab5-load",
+      "chapterId": "lab5",
+      "sourceBadge": "实验5 · 级联与带载",
+      "type": "calculation",
+      "typeLabel": "压摆率微调与 R3 失效机理",
+      "pptRef": "lab5-slides.pdf S7",
+      "diagramType": "lab5_load",
+      "title": "实验 5 压摆率/饱和恢复微调及 6 工况级间带载特性定量分析",
+      "stem": "解释级联时微调 $R_8:5.1\\to 4.8\\,\\mathrm{k}\\Omega$ 与 $R_{12}:40\\to 41\\,\\mathrm{k}\\Omega$ 的物理根源，并对比 `R3=3.3kΩ` 失效、未缓冲 `UO1` 接 $2\\,\\mathrm{k}\\Omega$ 降 $0.13\\,\\mathrm{V}$ 与深度反馈 `UO2/UO3` 带载稳定。",
+      "triggers": [
+        {
+          "stemClause": "实验 5 压摆率/饱和恢复微调及 6 工况级间带载特",
+          "knowledgePoint": "压摆率微调与 R3 失效机理",
+          "why": "降 R8 补压摆，调 R12 归谷值；R3 过大会抽干，环内稳如铁。",
+          "locator": {
+            "corpusId": "rep-lab5-001",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab5_Report.tex",
+            "paraIndex": 1,
+            "chapter": "实验5 集成运放波形变换电路",
+            "section": "实验5 集成运放波形变换电路",
+            "subHeading": "",
+            "page": "§1",
+            "searchPrefix": "thispagestyleempty *0.15"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab5-001",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab5_Report.tex",
+              "paraIndex": 1,
+              "chapter": "实验5 集成运放波形变换电路",
+              "section": "实验5 集成运放波形变换电路",
+              "subHeading": "",
+              "page": "§1",
+              "searchPrefix": "thispagestyleempty *0.15",
+              "fullText": "thispagestyleempty *0.15cm noindent bfserieszihao2实验5[0.45em]集成运放的综合运用：[0.35em]波形变换电路的设计 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill模拟电子技术实验 学 院： & coverfill自动化学院 专业班级： & coverfill25 级自动化创新班 姓 名： & coverfill陈汉理 学 号： & coverfill3125000866 指导老师： & coverfill杨健 setcounterpage1",
+              "quote": "thispagestyleempty *0.15cm noindent bfserieszihao2实验5[0.45em]集成运放的综合运用：[0.35em]波形变换电路的设计 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ "
+            }
+          ],
+          "teacherWalkthrough": "`UA741CD` 压摆率 $0.5\\,\\mathrm{V/\\mu s}$ 使边沿耗时 $30\\sim 40\\,\\mu\\mathrm{s}$ 折减面积约 $3\\%$，略降 $R_8$ 补幅值；比较器饱和恢复不对称引入微小正均值，略增 $R_{12}$ 归零谷值。$R_3=3.3\\,\\mathrm{k}\\Omega$ 供电不足 $1.2\\,\\mathrm{mA}$ 被后级抽干导致稳压崩溃；`UO2/UO3` 处深度反馈环内 $R_{of}\\ll 1\\,\\Omega$，带 $1\\,\\mathrm{k}\\Omega$ 载依然稳定。",
+          "marginNote": "降 R8 补压摆，调 R12 归谷值；R3 过大会抽干，环内稳如铁。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab5-load-1",
+          "sourceTag": "实验5 · 级联与带载",
+          "locationLabel": "Lab5_Report.tex · 实验5 集成运放波形变换电路",
+          "corpusId": "rep-lab5-001",
+          "searchPrefix": "thispagestyleempty *0.15",
+          "note": "降 R8 补压摆，调 R12 归谷值；R3 过大会抽干，环内稳如铁。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab5-001",
+          "priorityTag": "实验5 · 级联与带载",
+          "topicTag": "压摆率微调与 R3 失效机理",
+          "marginNote": "降 R8 补压摆，调 R12 归谷值；R3 过大会抽干，环内稳如铁。"
+        }
+      ],
+      "examReadyAnswer": "`UA741CD` 压摆率 $0.5\\,\\mathrm{V/\\mu s}$ 使边沿耗时 $30\\sim 40\\,\\mu\\mathrm{s}$ 折减面积约 $3\\%$，略降 $R_8$ 补幅值；比较器饱和恢复不对称引入微小正均值，略增 $R_{12}$ 归零谷值。$R_3=3.3\\,\\mathrm{k}\\Omega$ 供电不足 $1.2\\,\\mathrm{mA}$ 被后级抽干导致稳压崩溃；`UO2/UO3` 处深度反馈环内 $R_{of}\\ll 1\\,\\Omega$，带 $1\\,\\mathrm{k}\\Omega$ 载依然稳定。",
+      "closingRecap": {
+        "oneSentenceCore": "降 R8 补压摆，调 R12 归谷值；R3 过大会抽干，环内稳如铁。",
+        "keyConditions": "对应资料：Lab5_Report.tex / lab5-slides.pdf S7",
+        "whyTriggered": "抓住「压摆率微调与 R3 失效机理」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    },
+    {
+      "id": "prob-lab5-qa",
+      "chapterId": "lab5",
+      "sourceBadge": "实验5 · 课件思考题",
+      "type": "short_answer",
+      "typeLabel": "课件第 9 页必答两问",
+      "pptRef": "lab5-slides.pdf S9",
+      "diagramType": "lab5_qa",
+      "title": "实验 5 思考题两问：为何不调电源轨、为何不直连电压源抬电位",
+      "stem": "完整作答课件第 9 页两道工程思考题，给出规范的共地运放求和电平搬移方案。",
+      "triggers": [
+        {
+          "stemClause": "实验 5 思考题两问：为何不调电源轨、为何不直连电压",
+          "knowledgePoint": "课件第 9 页必答两问",
+          "why": "禁调共轨电源，禁并/串外部直流源，统一用运放共地求和搬移。",
+          "locator": {
+            "corpusId": "rep-lab5-001",
+            "sourceKind": "word_textbook",
+            "docFile": "Lab5_Report.tex",
+            "paraIndex": 1,
+            "chapter": "实验5 集成运放波形变换电路",
+            "section": "实验5 集成运放波形变换电路",
+            "subHeading": "",
+            "page": "§1",
+            "searchPrefix": "thispagestyleempty *0.15"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "核心电路原理、参数推导与实验核对",
+          "citations": [
+            {
+              "corpusId": "rep-lab5-001",
+              "sourceKind": "word_textbook",
+              "docFile": "Lab5_Report.tex",
+              "paraIndex": 1,
+              "chapter": "实验5 集成运放波形变换电路",
+              "section": "实验5 集成运放波形变换电路",
+              "subHeading": "",
+              "page": "§1",
+              "searchPrefix": "thispagestyleempty *0.15",
+              "fullText": "thispagestyleempty *0.15cm noindent bfserieszihao2实验5[0.45em]集成运放的综合运用：[0.35em]波形变换电路的设计 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ 课 程： & coverfill模拟电子技术实验 学 院： & coverfill自动化学院 专业班级： & coverfill25 级自动化创新班 姓 名： & coverfill陈汉理 学 号： & coverfill3125000866 指导老师： & coverfill杨健 setcounterpage1",
+              "quote": "thispagestyleempty *0.15cm noindent bfserieszihao2实验5[0.45em]集成运放的综合运用：[0.35em]波形变换电路的设计 zihao-3bfseries renewcommandarraystretch1.8 @r@ l@ "
+            }
+          ],
+          "teacherWalkthrough": "（1）不调电源：饱和压降 $1.5\\sim 2\\,\\mathrm{V}$ 离散温漂、毁坏 `MK-3A` 共享 $\\pm 12\\,\\mathrm{V}$ 轨（后级无法输出 $+10\\,\\mathrm{V}$）、加重饱和恢复延迟、缩小共模范围、违背标准供电；（2）不直连直流源：并联致硬短路烧芯片、串联要求独立浮地易被示波器地线短接、串阻大幅抬高输出阻抗。规范做法是用运放求和电路接入共地 $\\pm 12\\,\\mathrm{V}$ 电源。",
+          "marginNote": "禁调共轨电源，禁并/串外部直流源，统一用运放共地求和搬移。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ann-prob-lab5-qa-1",
+          "sourceTag": "实验5 · 课件思考题",
+          "locationLabel": "Lab5_Report.tex · 实验5 集成运放波形变换电路",
+          "corpusId": "rep-lab5-001",
+          "searchPrefix": "thispagestyleempty *0.15",
+          "note": "禁调共轨电源，禁并/串外部直流源，统一用运放共地求和搬移。"
+        }
+      ],
+      "textbookRefs": [
+        {
+          "corpusId": "rep-lab5-001",
+          "priorityTag": "实验5 · 课件思考题",
+          "topicTag": "课件第 9 页必答两问",
+          "marginNote": "禁调共轨电源，禁并/串外部直流源，统一用运放共地求和搬移。"
+        }
+      ],
+      "examReadyAnswer": "（1）不调电源：饱和压降 $1.5\\sim 2\\,\\mathrm{V}$ 离散温漂、毁坏 `MK-3A` 共享 $\\pm 12\\,\\mathrm{V}$ 轨（后级无法输出 $+10\\,\\mathrm{V}$）、加重饱和恢复延迟、缩小共模范围、违背标准供电；（2）不直连直流源：并联致硬短路烧芯片、串联要求独立浮地易被示波器地线短接、串阻大幅抬高输出阻抗。规范做法是用运放求和电路接入共地 $\\pm 12\\,\\mathrm{V}$ 电源。",
+      "closingRecap": {
+        "oneSentenceCore": "禁调共轨电源，禁并/串外部直流源，统一用运放共地求和搬移。",
+        "keyConditions": "对应资料：Lab5_Report.tex / lab5-slides.pdf S9",
+        "whyTriggered": "抓住「课件第 9 页必答两问」核心公式与实测约束，写全推导与定量对比即可拿满报告分。"
+      }
+    }
+  ]
+}

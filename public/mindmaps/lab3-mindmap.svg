@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 576" width="970" height="576">
+  <rect width="970" height="576" fill="#FAF7F0"/>
+  <rect x="8" y="8" width="954" height="560" fill="none" stroke="#D9D2C4" stroke-width="1.5"/>
+  <path d="M246.0 288.0 H278.0 M278.0 103.0 V457.0" fill="none" stroke="#6C655B" stroke-width="2"/>
+  <g id="node-lab3-root"><rect x="36" y="251.0" width="210" height="74" fill="#1C1B18"/><text x="141.0" y="283.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#FFFDF8">实验3 差动直流放大</text><text x="141.0" y="305.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#D8D2C6">3×9013 · ±12V · 双尾部</text></g>
+  <path d="M278.0 103.0 H310.0" fill="none" stroke="#14829A" stroke-width="2"/>
+  <g id="node-lab3-b0"><rect x="310" y="81.0" width="210" height="44" fill="#EAF3F6" stroke="#14829A" stroke-width="1.8"/><rect x="310" y="81.0" width="6" height="44" fill="#14829A"/><text x="326" y="108.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">双电源与直流调零</text></g>
+  <path d="M520.0 103.0 H548.0 M548.0 59.0 V147.0" fill="none" stroke="#14829A" stroke-width="1.5"/>
+  <path d="M548.0 59.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab3-b0-l0"><rect x="590" y="42.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="63.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">隔离双路电源左负接右正做 GND，带载校准 ±12.04V</text></g>
+  <path d="M548.0 103.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab3-b0-l1"><rect x="590" y="86.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="107.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">18 组二极管挡在路检查，优先银色插头防接触漂移</text></g>
+  <path d="M548.0 147.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab3-b0-l2"><rect x="590" y="130.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="151.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">200mV 档调 Rp 使 |Uod(0)| ≤ 5mV（UCQ 仍约 6.2–6.4V）</text></g>
+  <path d="M278.0 269.0 H310.0" fill="none" stroke="#C97A16" stroke-width="2"/>
+  <g id="node-lab3-b1"><rect x="310" y="247.0" width="210" height="44" fill="#FBF1DF" stroke="#C97A16" stroke-width="1.8"/><rect x="310" y="247.0" width="6" height="44" fill="#C97A16"/><text x="326" y="274.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">双尾对比与共模抑制</text></g>
+  <path d="M520.0 269.0 H548.0 M548.0 203.0 V335.0" fill="none" stroke="#C97A16" stroke-width="1.5"/>
+  <path d="M548.0 203.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab3-b1-l0"><rect x="590" y="186.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="207.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">差模增益两尾相近：V3 实测 -32.78，Re1 实测 -32.60</text></g>
+  <path d="M548.0 247.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab3-b1-l1"><rect x="590" y="230.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="251.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">纯共模必须单源一拖二，防双源误差混入寄生差模</text></g>
+  <path d="M548.0 291.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab3-b1-l2"><rect x="590" y="274.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="295.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">Re1 单端 Ac=-0.490 (30.4dB)；V3 降至 -0.0014 (81.4dB)</text></g>
+  <path d="M548.0 335.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab3-b1-l3"><rect x="590" y="318.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="339.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">单端输出因尾部共模负反馈仍具初步共模抑制</text></g>
+  <path d="M278.0 457.0 H310.0" fill="none" stroke="#2D7A4D" stroke-width="2"/>
+  <g id="node-lab3-b2"><rect x="310" y="435.0" width="210" height="44" fill="#EEF4EA" stroke="#2D7A4D" stroke-width="1.8"/><rect x="310" y="435.0" width="6" height="44" fill="#2D7A4D"/><text x="326" y="462.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">单双端、失配与交流分压</text></g>
+  <path d="M520.0 457.0 H548.0 M548.0 391.0 V523.0" fill="none" stroke="#2D7A4D" stroke-width="1.5"/>
+  <path d="M548.0 391.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab3-b2-l0"><rect x="590" y="374.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="395.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">ΔUC1=-ΔUC2，双端输出差模增益严格为单端的 2 倍</text></g>
+  <path d="M548.0 435.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab3-b2-l1"><rect x="590" y="418.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="439.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">1% 负载失配引起约 55mV 静态零偏，区分零偏与共模斜率</text></g>
+  <path d="M548.0 479.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab3-b2-l2"><rect x="590" y="462.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="483.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">AFG 50Ω 与 Rb1=510Ω 分压：150mVpp 实得 136.2mVpp</text></g>
+  <path d="M548.0 523.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab3-b2-l3"><rect x="590" y="506.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="527.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">教材 P97 三问：优缺点、CMRR 物理意义、集成运放前置级</text></g>
+</svg>

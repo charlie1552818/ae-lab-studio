@@ -1,0 +1,25 @@
+{
+  "name": "模电实验工作台 · 模拟电子技术实验报告与刷题",
+  "short_name": "模电实验工作台",
+  "description": "广东工业大学《模拟电子技术实验》工作台：实验 1 至实验 5 报告拆题练习、老师全部提问、按题无解析截图直贴、Multisim 仿真与全套原始资料库。",
+  "start_url": "/ae-lab-studio/",
+  "scope": "/ae-lab-studio/",
+  "display": "standalone",
+  "background_color": "#FFF6E6",
+  "theme_color": "#14829A",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/ae-lab-studio/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/ae-lab-studio/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
