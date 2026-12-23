@@ -1,0 +1,128 @@
+[
+  {
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_01_Stage1_Comparator.ms14",
+    "png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_01_Stage1_Comparator_osc.png",
+    "size": 26022,
+    "readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  282.392 us\t     2.937 V\t     6.013 V\r\n  772.425 us\t    -2.959 V\t    -6.013 V\r\n  490.033 us\t    -5.896 V\t   -12.026 V",
+      "t1": 0.00028239199999999996,
+      "a1": 2.937,
+      "b1": 6.013,
+      "t2": 0.0007724249999999999,
+      "a2": -2.959,
+      "b2": -6.013,
+      "dt": 0.000490033,
+      "da": -5.896,
+      "db": -12.026
+    }
+  },
+  {
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_02_Stage2_LevelShift.ms14",
+    "png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_02_Stage2_LevelShift_osc.png",
+    "size": 22518,
+    "readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  274.086 us\t     6.000 V\t     9.972 V\r\n  764.120 us\t    -6.000 V\t -915.793 uV\r\n  490.033 us\t   -12.000 V\t    -9.972 V",
+      "t1": 0.000274086,
+      "a1": 6.0,
+      "b1": 9.972,
+      "t2": 0.00076412,
+      "a2": -6.0,
+      "b2": -0.0009157929999999999,
+      "dt": 0.000490033,
+      "da": -12.0,
+      "db": -9.972
+    }
+  },
+  {
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_03_Stage3_Integrator_Triangle.ms14",
+    "png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_03_Stage3_Integrator_Triangle_osc.png",
+    "size": 22929,
+    "readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  498.339 us\t     6.000 V\t     5.914 V\r\n  996.678 us\t    -6.000 V\t  104.668 mV\r\n  498.339 us\t   -12.000 V\t    -5.809 V",
+      "t1": 0.000498339,
+      "a1": 6.0,
+      "b1": 5.914,
+      "t2": 0.000996678,
+      "a2": -6.0,
+      "b2": 0.10466800000000001,
+      "dt": 0.000498339,
+      "da": -12.0,
+      "db": -5.809
+    }
+  },
+  {
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_04_Full_Cascaded_UO2_UO3.ms14",
+    "png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_04_Full_Cascaded_UO2_UO3_osc.png",
+    "size": 24012,
+    "readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  971.761 us\t     5.287 V\t     6.046 V\r\n  465.116 us\t     3.758 V\t   96.222 mV\r\n -506.645 us\t    -1.529 V\t    -5.950 V",
+      "t1": 0.0009717609999999999,
+      "a1": 5.287,
+      "b1": 6.046,
+      "t2": 0.00046511599999999996,
+      "a2": 3.758,
+      "b2": 0.096222,
+      "dt": -0.000506645,
+      "da": -1.529,
+      "db": -5.95
+    }
+  },
+  {
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_04_Full_Cascaded_UO2_UO3.ms14",
+    "png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_04_Full_Cascaded_UO2_Cursors_osc.png",
+    "size": 25004,
+    "readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  697.674 us\t     9.968 V\t     3.208 V\r\n    1.163 ms\t   12.335 mV\t     3.674 V\r\n  465.116 us\t    -9.956 V\t  465.779 mV",
+      "t1": 0.0006976739999999999,
+      "a1": 9.968,
+      "b1": 3.208,
+      "t2": 0.001163,
+      "a2": 0.012335,
+      "b2": 3.674,
+      "dt": 0.00046511599999999996,
+      "da": -9.956,
+      "db": 0.465779
+    }
+  },
+  {
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_05_Full_Cascaded_IN_UO1.ms14",
+    "png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_05_Full_Cascaded_IN_UO1_osc.png",
+    "size": 24179,
+    "readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  274.086 us\t     2.960 V\t     5.992 V\r\n  764.120 us\t    -2.975 V\t    -5.984 V\r\n  490.033 us\t    -5.936 V\t   -11.976 V",
+      "t1": 0.000274086,
+      "a1": 2.96,
+      "b1": 5.992,
+      "t2": 0.00076412,
+      "a2": -2.975,
+      "b2": -5.984,
+      "dt": 0.000490033,
+      "da": -5.936,
+      "db": -11.976
+    }
+  },
+  {
+    "ms14": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_06_Full_Cascaded_LoadTest.ms14",
+    "png": "C:\\Users\\Charl\\Desktop\\05_Coursework\\Sophomore_Fall\\Analog_Electronics_Lab\\Lab5\\Sim_Clean_20261220\\Lab5_06_Full_Cascaded_LoadTest_osc.png",
+    "size": 24309,
+    "readout": {
+      "ok": true,
+      "raw": "        Time\t   Channel_A\t   Channel_B\r\n  963.455 us\t     5.804 V\t     6.247 V\r\n  456.811 us\t     6.343 V\t  159.120 mV\r\n -506.645 us\t  539.016 mV\t    -6.088 V",
+      "t1": 0.000963455,
+      "a1": 5.804,
+      "b1": 6.247,
+      "t2": 0.00045681099999999995,
+      "a2": 6.343,
+      "b2": 0.15912,
+      "dt": -0.000506645,
+      "da": 0.5390159999999999,
+      "db": -6.088
+    }
+  }
+]

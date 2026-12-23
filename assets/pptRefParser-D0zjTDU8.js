@@ -1,0 +1,6 @@
+import{c as f}from"./index--4EwE1bv.js";/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const r=[["path",{d:"M3 6h18",key:"d0wm0j"}],["path",{d:"M7 12h10",key:"b7w52i"}],["path",{d:"M10 18h4",key:"1ulq68"}]],m=f("list-filter",r),c={"lab1-slides.pdf":"实验1课件","lab2-slides.pdf":"实验2课件","lab3-slides.pdf":"实验3课件","lab4-slides.pdf":"实验4课件","lab5-slides.pdf":"实验5课件","lab1-manual-scans.pdf":"实验1指导书","lab2-manual-scans.pdf":"实验2指导书","lab3-manual-scans.pdf":"实验3指导书","lab4-manual-scans.pdf":"实验4指导书"},h={lab1:"lab1-slides.pdf",lab2:"lab2-slides.pdf",lab3:"lab3-slides.pdf",lab4:"lab4-slides.pdf",lab5:"lab5-slides.pdf",general:"lab1-slides.pdf"};function $(i,p){const a=[],n=new Set,b=/(lab[1-5]-slides\.pdf|lab[1-4]-manual-scans\.pdf)(?:\s*S(\d+)(?:[–-](?:S)?(\d+))?)?/g;let l;for(;(l=b.exec(i))!==null;){const s=l[1],e=c[s]??s,d=l[2]?parseInt(l[2],10):1,o=l[3]?`~${parseInt(l[3],10)}`:"",t=`${s}:${d}`;n.has(t)||(n.add(t),a.push({docFile:s,slideNum:d,label:l[2]?`${e} 第${d}${o}页`:`${e} 首页`}))}if(a.length===0){const s=h[p]??"lab1-slides.pdf",e=c[s]??s;a.push({docFile:s,slideNum:1,label:`${e} 第1页`})}return a.slice(0,3)}export{m as L,$ as p};

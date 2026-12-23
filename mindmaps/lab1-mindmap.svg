@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 720" width="970" height="720">
+  <rect width="970" height="720" fill="#FAF7F0"/>
+  <rect x="8" y="8" width="954" height="704" fill="none" stroke="#D9D2C4" stroke-width="1.5"/>
+  <path d="M246.0 360.0 H278.0 M278.0 125.0 V623.0" fill="none" stroke="#6C655B" stroke-width="2"/>
+  <g id="node-lab1-root"><rect x="36" y="323.0" width="210" height="74" fill="#1C1B18"/><text x="141.0" y="355.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#FFFDF8">实验1 共射单管放大</text><text x="141.0" y="377.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#D8D2C6">9013 / 2N2222A · +12V</text></g>
+  <path d="M278.0 125.0 H310.0" fill="none" stroke="#14829A" stroke-width="2"/>
+  <g id="node-lab1-b0"><rect x="310" y="103.0" width="210" height="44" fill="#EAF3F6" stroke="#14829A" stroke-width="1.8"/><rect x="310" y="103.0" width="6" height="44" fill="#14829A"/><text x="326" y="130.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">偏置电路与静态 Q 点</text></g>
+  <path d="M520.0 125.0 H548.0 M548.0 59.0 V191.0" fill="none" stroke="#14829A" stroke-width="1.5"/>
+  <path d="M548.0 59.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab1-b0-l0"><rect x="590" y="42.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="63.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">Rb1=47kΩ / Rb2=12kΩ 戴维南 VTH=2.44V, Rb=9.56kΩ</text></g>
+  <path d="M548.0 103.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab1-b0-l1"><rect x="590" y="86.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="107.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">在路二极管挡：B-E/B-C 约 0.71V，E-B/C-E 因分流非 OL</text></g>
+  <path d="M548.0 147.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab1-b0-l2"><rect x="590" y="130.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="151.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">实测 UBQ=2.21V, UCQ=8.01V, UEQ=1.59V, UCEQ=6.42V</text></g>
+  <path d="M548.0 191.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab1-b0-l3"><rect x="590" y="174.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="195.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">接断 CE 与空带载下直流 Q 点严格不变</text></g>
+  <path d="M278.0 313.0 H310.0" fill="none" stroke="#C97A16" stroke-width="2"/>
+  <g id="node-lab1-b1"><rect x="310" y="291.0" width="210" height="44" fill="#FBF1DF" stroke="#C97A16" stroke-width="1.8"/><rect x="310" y="291.0" width="6" height="44" fill="#C97A16"/><text x="326" y="318.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">动态增益与 CE 效应</text></g>
+  <path d="M520.0 313.0 H548.0 M548.0 247.0 V379.0" fill="none" stroke="#C97A16" stroke-width="1.5"/>
+  <path d="M548.0 247.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab1-b1-l0"><rect x="590" y="230.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="251.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">接 CE 空载 Au 实测 -18.785，带载 2.4kΩ 降至 -9.903</text></g>
+  <path d="M548.0 291.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab1-b1-l1"><rect x="590" y="274.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="295.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">断 CE 空载 Au 实测 -2.115（相对仿真仅差 -1.03%）</text></g>
+  <path d="M548.0 335.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab1-b1-l2"><rect x="590" y="318.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="339.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">CE=100μF 与旧课件 47μF 在 1kHz 下增益差不足 1.5%</text></g>
+  <path d="M548.0 379.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab1-b1-l3"><rect x="590" y="362.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="383.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">经验合格线 Uo,pp &gt; 1.5V，不足时按三步替换 CE</text></g>
+  <path d="M278.0 479.0 H310.0" fill="none" stroke="#2D7A4D" stroke-width="2"/>
+  <g id="node-lab1-b2"><rect x="310" y="457.0" width="210" height="44" fill="#EEF4EA" stroke="#2D7A4D" stroke-width="1.8"/><rect x="310" y="457.0" width="6" height="44" fill="#2D7A4D"/><text x="326" y="484.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">输入与输出电阻测量</text></g>
+  <path d="M520.0 479.0 H548.0 M548.0 435.0 V523.0" fill="none" stroke="#2D7A4D" stroke-width="1.5"/>
+  <path d="M548.0 435.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab1-b2-l0"><rect x="590" y="418.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="439.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">B 端串 Rs=5.1kΩ 测 Ri：实测 5.90kΩ，断 CE 升至 9.19kΩ</text></g>
+  <path d="M548.0 479.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab1-b2-l1"><rect x="590" y="462.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="483.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">欧姆挡不能直测 Ri（C1 隔直）；Rs 须与 Ri 同量级</text></g>
+  <path d="M548.0 523.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab1-b2-l2"><rect x="590" y="506.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="527.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">A 端接 CE 测 Ro：归一化法 2.153kΩ 优于直接比 2.329kΩ</text></g>
+  <path d="M278.0 623.0 H310.0" fill="none" stroke="#B24034" stroke-width="2"/>
+  <g id="node-lab1-b3"><rect x="310" y="601.0" width="210" height="44" fill="#F6ECEA" stroke="#B24034" stroke-width="1.8"/><rect x="310" y="601.0" width="6" height="44" fill="#B24034"/><text x="326" y="628.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">失真机制与四板斧法</text></g>
+  <path d="M520.0 623.0 H548.0 M548.0 579.0 V667.0" fill="none" stroke="#B24034" stroke-width="1.5"/>
+  <path d="M548.0 579.0 H590.0" fill="none" stroke="#B24034" stroke-width="1.4"/>
+  <g id="node-lab1-b3-l0"><rect x="590" y="562.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="583.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">饱和失真：Q 点过高 Rb1=22kΩ，输出底部削平于 -1.008V</text></g>
+  <path d="M548.0 623.0 H590.0" fill="none" stroke="#B24034" stroke-width="1.4"/>
+  <g id="node-lab1-b3-l1"><rect x="590" y="606.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="627.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">截止失真：Q 点过低 Rb1=160kΩ，输出顶部削平于 +0.302V</text></g>
+  <path d="M548.0 667.0 H590.0" fill="none" stroke="#B24034" stroke-width="1.4"/>
+  <g id="node-lab1-b3-l2"><rect x="590" y="650.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="671.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">四板斧：CH1 触发 -&gt; HF Reject -&gt; 50% -&gt; Average 256</text></g>
+</svg>

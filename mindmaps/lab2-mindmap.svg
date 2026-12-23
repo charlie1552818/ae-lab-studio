@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 576" width="970" height="576">
+  <rect width="970" height="576" fill="#FAF7F0"/>
+  <rect x="8" y="8" width="954" height="560" fill="none" stroke="#D9D2C4" stroke-width="1.5"/>
+  <path d="M246.0 288.0 H278.0 M278.0 103.0 V457.0" fill="none" stroke="#6C655B" stroke-width="2"/>
+  <g id="node-lab2-root"><rect x="36" y="251.0" width="210" height="74" fill="#1C1B18"/><text x="141.0" y="283.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="700" fill="#FFFDF8">实验2 两级阻容耦合</text><text x="141.0" y="305.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#D8D2C6">双 2N2222A · VCC=12.02V</text></g>
+  <path d="M278.0 103.0 H310.0" fill="none" stroke="#14829A" stroke-width="2"/>
+  <g id="node-lab2-b0"><rect x="310" y="81.0" width="210" height="44" fill="#EAF3F6" stroke="#14829A" stroke-width="1.8"/><rect x="310" y="81.0" width="6" height="44" fill="#14829A"/><text x="326" y="108.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">双级静态与电源校准</text></g>
+  <path d="M520.0 103.0 H548.0 M548.0 59.0 V147.0" fill="none" stroke="#14829A" stroke-width="1.5"/>
+  <path d="M548.0 59.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab2-b0-l0"><rect x="590" y="42.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="63.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">双管 4 个 PN 结正反共测 8 次，正向约 0.724–0.727V</text></g>
+  <path d="M548.0 103.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab2-b0-l1"><rect x="590" y="86.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="107.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">弃用实验箱偏低电源，双通道稳压源校准至 12.02V</text></g>
+  <path d="M548.0 147.0 H590.0" fill="none" stroke="#14829A" stroke-width="1.4"/>
+  <g id="node-lab2-b0-l2"><rect x="590" y="130.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="151.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">T1 低电流 0.91mA 高阻低噪；T2 中点 1.96mA 强驱动</text></g>
+  <path d="M278.0 269.0 H310.0" fill="none" stroke="#C97A16" stroke-width="2"/>
+  <g id="node-lab2-b1"><rect x="310" y="247.0" width="210" height="44" fill="#FBF1DF" stroke="#C97A16" stroke-width="1.8"/><rect x="310" y="247.0" width="6" height="44" fill="#C97A16"/><text x="326" y="274.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">两级增益与级间加载</text></g>
+  <path d="M520.0 269.0 H548.0 M548.0 203.0 V335.0" fill="none" stroke="#C97A16" stroke-width="1.5"/>
+  <path d="M548.0 203.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab2-b1-l0"><rect x="590" y="186.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="207.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">第二级 Ri2=8.66kΩ 并联 Rc1=2.2kΩ 得 R&#x27;L1=1.754kΩ</text></g>
+  <path d="M548.0 247.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab2-b1-l1"><rect x="590" y="230.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="251.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">空载 Au1=-7.344，Au2=-13.830，总增益 +101.52 同相</text></g>
+  <path d="M548.0 291.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab2-b1-l2"><rect x="590" y="274.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="295.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">带载 1.8kΩ 时 Au1 不变，Au 降 51.46% 反推 Ro=1.908kΩ</text></g>
+  <path d="M548.0 335.0 H590.0" fill="none" stroke="#C97A16" stroke-width="1.4"/>
+  <g id="node-lab2-b1-l3"><rect x="590" y="318.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="339.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">测 Uo1 与 Uo 必须全设为 AC 耦合，开环禁接 Cf/Rf</text></g>
+  <path d="M278.0 457.0 H310.0" fill="none" stroke="#2D7A4D" stroke-width="2"/>
+  <g id="node-lab2-b2"><rect x="310" y="435.0" width="210" height="44" fill="#EEF4EA" stroke="#2D7A4D" stroke-width="1.8"/><rect x="310" y="435.0" width="6" height="44" fill="#2D7A4D"/><text x="326" y="462.0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13.5" font-weight="700" fill="#1C1B18">1.5 倍增益板端改进</text></g>
+  <path d="M520.0 457.0 H548.0 M548.0 391.0 V523.0" fill="none" stroke="#2D7A4D" stroke-width="1.5"/>
+  <path d="M548.0 391.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab2-b2-l0"><rect x="590" y="374.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="395.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">板端插孔约束：仅能在 E1 与 GND 间并联 Rg 串 Cg</text></g>
+  <path d="M548.0 435.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab2-b2-l1"><rect x="590" y="418.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="439.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">理论初算 Rg=322Ω，Multisim 实选 E96 阻值 316Ω+100μF</text></g>
+  <path d="M548.0 479.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab2-b2-l2"><rect x="590" y="462.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="483.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">静态五位小数不变，|Au|=157.972 恰为原值 1.502 倍</text></g>
+  <path d="M548.0 523.0 H590.0" fill="none" stroke="#2D7A4D" stroke-width="1.4"/>
+  <g id="node-lab2-b2-l3"><rect x="590" y="506.0" width="340" height="34" fill="#FFFFFF" stroke="#CFC7B8" stroke-width="1.3"/><text x="602" y="527.5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#1C1B18">极值验证 +1.984V / -2.056V，对称无削顶削底</text></g>
+</svg>

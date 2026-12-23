@@ -1,0 +1,405 @@
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+% 实验 1 正式实验报告（XeLaTeX 编译）
+\usepackage{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{labelsep=space,font=small}
+\captionsetup[subfigure]{labelsep=space,font=footnotesize}
+\geometry{a4paper,left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm}
+\graphicspath{{build/assets/}{../03_Simulation/figures/}{../01_Raw_Data/Photos/}}
+\setCJKmainfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setCJKsansfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.22}
+\pagestyle{plain}
+
+\newcommand{\reportheading}[1]{%
+  \par\vspace{0.45em}\penalty-100\noindent{\bfseries\zihao{4}#1}\par\nobreak\vspace{0.35em}\nobreak%
+}
+\newcommand{\reportsubheading}[1]{%
+  \par\vspace{0.35em}\penalty-100\noindent{\bfseries\zihao{-4}#1}\par\nobreak\vspace{0.25em}\nobreak%
+}
+\newcommand{\coverfill}[1]{%
+  \underline{\makebox[7.1cm][l]{\hspace{0.35em}#1}}%
+}
+
+\begin{document}
+% -------------------- 封面 --------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.15cm}
+\noindent\includegraphics[width=2.22cm]{image2.jpeg}
+\vspace{0.2cm}
+\begin{center}
+  \includegraphics[width=12cm]{image1.jpeg}
+\end{center}
+\vspace{1.7cm}
+\begin{center}
+  {\bfseries\zihao{2}实验1\\[0.5em]晶体管共射单管放大电路}
+\end{center}
+\vspace{1.4cm}
+\begin{center}
+{\zihao{-3}\bfseries
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}r@{\hspace{0.75em}}l@{}}
+课\hspace{1.1em}程： & \coverfill{模拟电子技术实验}\\
+学\hspace{1.1em}院： & \coverfill{自动化学院}\\
+专业班级： & \coverfill{25 级自动化创新班}\\
+姓\hspace{1.1em}名： & \coverfill{陈汉理}\\
+学\hspace{1.1em}号： & \coverfill{3125000866}\\
+指导老师： & \coverfill{杨健}
+\end{tabular}
+}
+\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+
+\begin{center}
+{\bfseries\zihao{3}实验一 晶体管共射单管放大电路}
+\end{center}
+
+\reportheading{一、实验目的}
+\begin{enumerate}
+\item 掌握分压偏置式共射单管放大电路的组成、基本原理及晶体管放大条件。
+\item 掌握三极管好坏判别方法及静态工作点（$Q$ 点）的测量与计算方法。
+\item 掌握空载与带负载电压放大倍数 $A_u$、输入电阻 $R_i$ 和输出电阻 $R_o$ 的实验测量方法。
+\item 观察共射放大电路的反相放大关系、发射极旁路电容 $C_E$ 的作用，以及静态工作点设置不当引起的饱和失真与截止失真。
+\end{enumerate}
+
+\reportheading{二、实验仪器设备}
+单管共射放大电路实验板（板载 NPN 硅三极管 9013）、直流稳压电源（$+12\,\mathrm{V}$）、函数信号发生器、数字万用表、Tektronix TBS1102C 双踪数字示波器、连接导线及 NI Multisim 14.3 仿真软件（按课堂要求采用元件库 Zetex 版 2N2222A 模型）。实物测量完成于 2026 年 9 月 22 日。
+
+\reportheading{三、实验原理及实验内容}
+\reportsubheading{1、电路结构与元件参数}
+实验采用分压式工作点稳定共射放大电路：基极偏置电阻 $R_{b1}=47\,\mathrm{k}\Omega$、$R_{b2}=12\,\mathrm{k}\Omega$ 固定基极电位；集电极负载电阻 $R_c=2.4\,\mathrm{k}\Omega$；发射极由 $R_{e1}=100\,\Omega$ 与 $R_{e2}=1\,\mathrm{k}\Omega$ 串联组成直流负反馈以稳定 $Q$ 点；耦合电容 $C_1=C_2=10\,\mu\mathrm{F}$ 实现隔直通交；旁路电容 $C_E$ 跨接于 $R_{e2}$ 两端，使 $R_{e2}$ 在交流通路中被旁路而保留 $R_{e1}$ 构成局部交流串联负反馈。外接负载电阻 $R_L=2.4\,\mathrm{k}\Omega$，测量输入电阻时串联电阻 $R_s=5.1\,\mathrm{k}\Omega$，电源 $V_{CC}=+12\,\mathrm{V}$。
+
+需要说明的是，实物实验板丝印及新版实验教程均标注 $C_E=100\,\mu\mathrm{F}$，而旧版课堂课件中曾印作 $47\,\mu\mathrm{F}$。在 $f=1\,\mathrm{kHz}$ 下两者容抗分别为 $1.59\,\Omega$ 与 $3.39\,\Omega$，远小于串联支路 $R_{e1}+r_e\approx 116.5\,\Omega$，对中频增益影响不足 $1.5\%$；本文仿真统一按实物电路板与教材参数取 $C_E=100\,\mu\mathrm{F}$。
+
+\reportsubheading{2、静态与动态指标计算公式}
+断开交流信号源，测量三极管各极对地直流电位 $U_{BQ}$、$U_{CQ}$、$U_{EQ}$，则
+\begin{equation}
+\begin{aligned}
+U_{BEQ}&=U_{BQ}-U_{EQ},&\quad U_{CEQ}&=U_{CQ}-U_{EQ},\\
+I_{EQ}&=\frac{U_{EQ}}{R_{e1}+R_{e2}},&\quad
+I_{CQ}&\approx\frac{V_{CC}-U_{CQ}}{R_c}.
+\end{aligned}
+\end{equation}
+动态测试在输入端 A 点施加约 $80\,\mathrm{mV_{pp}}$、$1\,\mathrm{kHz}$ 正弦信号，在保证输出不失真的前提下用示波器同步读取实际输入峰峰值 $U_{i,\mathrm{pp}}$ 与输出峰峰值 $U_{o,\mathrm{pp}}$，按反相关系计入符号：
+\begin{equation}
+A_u=-\frac{U_{o,\mathrm{pp}}}{U_{i,\mathrm{pp}}},\qquad
+R_i=R_s\frac{U_{i,\mathrm{pp}}}{U_{s,\mathrm{pp}}-U_{i,\mathrm{pp}}}.
+\end{equation}
+测量输出电阻时，在相同输入条件下测得空载输出 $U_{o,\mathrm{NL}}$ 与带载输出 $U_{o,\mathrm{L}}$；若两次实测板端输入存在微小波动，应按增益归一化计算：
+\begin{equation}
+R_o=R_L\left(\frac{U_{o,\mathrm{NL}}}{U_{o,\mathrm{L}}}-1\right),\qquad
+R_{o,\text{归一化}}=R_L\left(\frac{|A_{u,\mathrm{NL}}|}{|A_{u,\mathrm{L}}|}-1\right).
+\end{equation}
+在中频小信号微变等效模型中，取 $r_e=U_T/I_{EQ}$（室温 $U_T\approx 26\,\mathrm{mV}$）、$r_{be}\approx r_{bb'}+(1+\beta)r_e$，设交流未旁路发射极电阻为 $R_{E,\mathrm{ac}}$（接入 $C_E$ 时 $R_{E,\mathrm{ac}}\approx R_{e1}=100\,\Omega$，断开 $C_E$ 时 $R_{E,\mathrm{ac}}=R_{e1}+R_{e2}=1.1\,\mathrm{k}\Omega$），则有：
+\begin{equation}
+\begin{aligned}
+A_u&\approx -\frac{\beta R'_L}{r_{be}+(1+\beta)R_{E,\mathrm{ac}}}\approx -\frac{R'_L}{r_e+R_{E,\mathrm{ac}}},\\
+R_i&\approx R_{b1}\parallel R_{b2}\parallel\bigl[r_{be}+(1+\beta)R_{E,\mathrm{ac}}\bigr],
+\end{aligned}
+\end{equation}
+其中空载时 $R'_L=R_c$，带载时 $R'_L=R_c\parallel R_L$。
+
+\reportheading{四、Multisim 14.3 电路搭建与仿真分析}
+\reportsubheading{1、仿真电路模型与静态工作点}
+在 NI Multisim 14.3 中按无交叉正交布线规范分别搭建接入/断开 $C_E$、空载/带载（$R_L=2.4\,\mathrm{k}\Omega$）、串入 $R_s=5.1\,\mathrm{k}\Omega$ 测输入电阻及失真分析共 8 套电路，均接入双踪示波器 XSC1（通道 A 红色接输入，通道 B 蓝色接输出，交流耦合），输入源设为 $40\,\mathrm{mV_{pk}}$（$80\,\mathrm{mV_{pp}}$）、$1\,\mathrm{kHz}$ 正弦波。晶体管采用课堂指定的 Zetex 2N2222A 模型（$\beta_F=220$，$V_{AF}=104\,\mathrm{V}$，$I_S=3.0611\times 10^{-14}\,\mathrm{A}$）。
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab1_01_CE_On_NoLoad_sch.png}
+\caption{接入 $C_E$、空载电路}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab1_02_CE_On_Loaded_2p4k_sch.png}
+\caption{接入 $C_E$、带载 $R_L=2.4\,\mathrm{k}\Omega$ 电路}
+\end{subfigure}
+\caption{实验一接入旁路电容 $C_E$ 的 Multisim 仿真原理图（零交叉正交布线）}
+\end{figure}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{共射放大电路静态工作点 Multisim 仿真结果}
+\begin{tabular}{lrrrrrrr}\toprule
+工况 & $U_{BQ}/\mathrm{V}$ & $U_{CQ}/\mathrm{V}$ & $U_{EQ}/\mathrm{V}$ & $I_{EQ}/\mathrm{mA}$ & $I_{CQ}/\mathrm{mA}$ & $U_{BEQ}/\mathrm{V}$ & $U_{CEQ}/\mathrm{V}$\\\midrule
+接入 $C_E$（$100\,\mu\mathrm{F}$） & 2.372 & 8.235 & 1.734 & 1.576 & 1.569 & 0.638 & 6.501\\
+断开 $C_E$ & 2.372 & 8.235 & 1.734 & 1.576 & 1.569 & 0.638 & 6.501\\\bottomrule
+\end{tabular}
+\end{table}
+由于电容在直流稳态下等效开路，接入或断开 $C_E$ 及外接负载 $R_L$ 均不改变静态工作点。$U_{CQ}>U_{BQ}>U_{EQ}$ 且 $U_{CEQ}=6.501\,\mathrm{V}\approx V_{CC}/2$，晶体管稳定工作于线性放大区中点附近，动态余量充足。
+
+\reportsubheading{2、电压放大倍数与相位仿真}
+对接入/断开 $C_E$ 与空载/带载四种组合运行 Multisim 瞬态分析及实时示波器 XSC1 捕获，稳态数据汇总于表 2，原理图与示波器波形见图 2 至图 3。
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{四种工况下电压放大倍数 Multisim 仿真结果（$f=1\,\mathrm{kHz}$）}
+\begin{tabular}{llrrrr}\toprule
+负载电阻 $R_L$ & 射极旁路电容 $C_E$ & $U_{i,\mathrm{pp}}/\mathrm{mV}$ & $U_{o,\mathrm{pp}}/\mathrm{V}$ & $A_u$ & 示波器游标 $\Delta U_o/\mathrm{V}$\\\midrule
+$\infty$（空载） & 接入（$100\,\mu\mathrm{F}$） & 79.88 & 1.6227 & $-20.314$ & 1.618\\
+$2.4\,\mathrm{k}\Omega$ & 接入（$100\,\mu\mathrm{F}$） & 79.88 & 0.8134 & $-10.183$ & 0.811\\
+$\infty$（空载） & 断开 & 79.88 & 0.1707 & $-2.137$ & 0.170\\
+$2.4\,\mathrm{k}\Omega$ & 断开 & 79.88 & 0.0854 & $-1.069$ & 0.085\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{../03_Simulation/figures/Lab1_01_CE_On_NoLoad_osc.png}
+\caption{接入 $C_E$、空载波形（$|A_u|=20.31$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{../03_Simulation/figures/Lab1_02_CE_On_Loaded_2p4k_osc.png}
+\caption{接入 $C_E$、带载 $2.4\,\mathrm{k}\Omega$ 波形（$|A_u|=10.18$）}
+\end{subfigure}
+\caption{接入 $C_E$ 时空载与带载 Multisim 示波器波形（红：输入 $U_i$，蓝：输出 $U_o$）}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_03_CE_Off_NoLoad_sch.png}
+\caption{断开 $C_E$、空载仿真原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_03_CE_Off_NoLoad_osc.png}
+\caption{断开 $C_E$、空载示波器波形（$|A_u|=2.14$）}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_04_CE_Off_Loaded_2p4k_sch.png}
+\caption{断开 $C_E$、带载 $2.4\,\mathrm{k}\Omega$ 原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_04_CE_Off_Loaded_2p4k_osc.png}
+\caption{断开 $C_E$、带载 $2.4\,\mathrm{k}\Omega$ 波形（$|A_u|=1.07$）}
+\end{subfigure}
+\caption{断开 $C_E$ 时空载与带载的 Multisim 原理图及示波器波形}
+\end{figure}
+
+\reportsubheading{3、输入电阻与输出电阻仿真}
+在输入端与信号源之间串入 $R_s=5.1\,\mathrm{k}\Omega$，用示波器通道 A 测源端 $U_s$、通道 B 测板端 $U_i$（图 4），同相分压结果及由表 2 推算的输出电阻列于表 3 与表 4。
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_05_Ri_CE_On_sch.png}
+\caption{输入电阻测量原理图（接入 $C_E$，$R_s=5.1\,\mathrm{k}\Omega$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_05_Ri_CE_On_osc.png}
+\caption{接入 $C_E$ 分压波形（$U_s\approx 79.9\,\mathrm{mV},U_i\approx 46.0\,\mathrm{mV}$）}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_06_Ri_CE_Off_sch.png}
+\caption{输入电阻测量原理图（断开 $C_E$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab1_06_Ri_CE_Off_osc.png}
+\caption{断开 $C_E$ 分压波形（$U_s\approx 79.9\,\mathrm{mV},U_i\approx 51.3\,\mathrm{mV}$）}
+\end{subfigure}
+\caption{输入电阻 $R_i$ 测量的 Multisim 仿真电路与同相分压波形}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{输入电阻 $R_i$ Multisim 仿真结果（$R_s=5.1\,\mathrm{k}\Omega$）}
+\begin{tabular}{lrrr}\toprule
+旁路状态 & $U_{s,\mathrm{pp}}/\mathrm{mV}$ & $U_{i,\mathrm{pp}}/\mathrm{mV}$ & $R_i/\mathrm{k}\Omega$\\\midrule
+接入 $C_E$ & 79.91 & 46.07 & 6.943\\
+断开 $C_E$ & 79.88 & 51.37 & 9.189\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{输出电阻 $R_o$ Multisim 仿真结果（$R_L=2.4\,\mathrm{k}\Omega$）}
+\begin{tabular}{lrrr}\toprule
+旁路状态 & 空载 $U_{o,\mathrm{NL}}/\mathrm{mV}$ & 带载 $U_{o,\mathrm{L}}/\mathrm{mV}$ & $R_o/\mathrm{k}\Omega$\\\midrule
+接入 $C_E$ & 1622.67 & 813.39 & 2.388\\
+断开 $C_E$ & 170.72 & 85.40 & 2.398\\\bottomrule
+\end{tabular}
+\end{table}
+
+\reportheading{五、硬件实验数据记录与波形}
+\reportsubheading{1、三极管二极管挡检查与静态工作点实测}
+通电前用数字万用表二极管挡对实验板 9013 三极管进行两组在路检查，结果见表 5。B--C、B--E 正向压降稳定在 $0.713\text{--}0.717\,\mathrm{V}$，C--B 反向超量程（OL）；E--B 与 C--E 的非 OL 读数源于板载外围偏置支路分流，说明晶体管发射结与集电结导通正常。
+
+\begin{table}[H]\centering\small
+\caption{三极管 9013 万用表二极管挡在路检查记录}
+\begin{tabular}{llrr}\toprule
+红表笔 & 黑表笔 & 第一组读数 & 第二组读数\\\midrule
+B & C & 0.716 V & 0.713 V\\
+B & E & 0.717 V & 0.714 V\\
+C & B & OL & OL\\
+E & B & 3.234 V & 3.235 V\\
+C & E & 2.710 V & 2.693 V\\\bottomrule
+\end{tabular}
+\end{table}
+
+接入 $+12\,\mathrm{V}$ 电源、断开交流输入后，测得静态各极对地电位并计算静态电流与极间电压如表 6 所示。实测 $U_{CQ}>U_{BQ}>U_{EQ}$ 且 $U_{CEQ}=6.42\,\mathrm{V}$，处于放大区。按标称电阻 $R_c=2.4\,\mathrm{k}\Omega$ 与 $R_{e1}+R_{e2}=1.1\,\mathrm{k}\Omega$ 独立推算的 $I_{CQ}$ 略高于 $I_{EQ}$（差约 $0.217\,\mathrm{mA}$），主要来自实际碳膜电阻公差与直流电源实际端电压微小偏离，保留原始实测电位记录。
+
+\begin{table}[H]\centering\small
+\caption{共射放大电路静态工作点硬件实测表（对应教材表 5.2.2）}
+\begin{tabular}{rrrrrrr}\toprule
+$U_{BQ}/\mathrm{V}$ & $U_{CQ}/\mathrm{V}$ & $U_{EQ}/\mathrm{V}$ & $I_{EQ}/\mathrm{mA}$ & $I_{CQ}/\mathrm{mA}$ & $U_{BEQ}/\mathrm{V}$ & $U_{CEQ}/\mathrm{V}$\\\midrule
+2.21 & 8.01 & 1.59 & 1.445 & 1.663 & 0.62 & 6.42\\\bottomrule
+\end{tabular}
+\end{table}
+
+\reportsubheading{2、动态性能指标实测记录与现场波形}
+在 A 端输入约 $80\,\mathrm{mV_{pp}}$、$1\,\mathrm{kHz}$ 正弦波，实测各工况增益、输入电阻与输出电阻见表 7 至表 9，对应示波器实拍图及实验电路板见图 5 与图 6。接入 $C_E$ 空载时实测 $U_{o,\mathrm{pp}}=1.608\,\mathrm{V}>1.5\,\mathrm{V}$，满足课堂验收阈值且输出与输入严格反相。
+
+\begin{table}[H]\centering\small
+\caption{空载与带载电压放大倍数实测表（对应教材表 5.2.3、表 5.3.2）}
+\begin{tabular}{llrrr}\toprule
+负载电阻 $R_L$ & 射极旁路电容 $C_E$ & 实测 $U_{i,\mathrm{pp}}/\mathrm{mV}$ & 实测 $U_{o,\mathrm{pp}}/\mathrm{V}$ & 实测计算 $A_u$\\\midrule
+$\infty$（空载） & 接入（$100\,\mu\mathrm{F}$） & 85.6 & 1.608 & $-18.785$\\
+$2.4\,\mathrm{k}\Omega$ & 接入（$100\,\mu\mathrm{F}$） & 82.4 & 0.816 & $-9.903$\\
+$\infty$（空载） & 断开 & 83.2 & 0.176 & $-2.115$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{输入电阻 $R_i$ 与输出电阻 $R_o$ 实测计算表（对应教材表 5.3.3、表 5.3.4）}
+\begin{tabular}{lrrr}\toprule
+输入电阻测试（$R_s=5.1\,\mathrm{k}\Omega$） & $U_{s,\mathrm{pp}}/\mathrm{mV}$ & $U_{i,\mathrm{pp}}/\mathrm{mV}$ & $R_i/\mathrm{k}\Omega$\\\midrule
+接入 $C_E$ & 88.0 & 47.2 & 5.900\\\midrule
+输出电阻测试（$R_L=2.4\,\mathrm{k}\Omega$） & $U_{o,\mathrm{NL}}/\mathrm{mV}$ & $U_{o,\mathrm{L}}/\mathrm{mV}$ & $R_o/\mathrm{k}\Omega$\\\midrule
+直接电压比法 & 1608 & 816 & 2.329\\
+输入归一化增益法（$18.785 / 9.903$） & 1608 & 816 & 2.153\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../01_Raw_Data/Photos/08_CE_____85.6mV_1.608V.jpg}
+\caption{接入 $C_E$、空载（$85.6\,\mathrm{mV}/1.608\,\mathrm{V}$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../01_Raw_Data/Photos/09_CE___RL2.4k_82.4mV_816mV.jpg}
+\caption{接入 $C_E$、带载 $2.4\,\mathrm{k}\Omega$（$82.4\,\mathrm{mV}/0.816\,\mathrm{V}$）}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../01_Raw_Data/Photos/10_CE_____83.2mV_176mV.jpg}
+\caption{断开 $C_E$、空载（$83.2\,\mathrm{mV}/0.176\,\mathrm{V}$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../01_Raw_Data/Photos/11_input_resistance_Rs5p1k_Ui47p2mV_Us88mV.jpg}
+\caption{输入电阻测量（$U_s=88.0\,\mathrm{mV},U_i=47.2\,\mathrm{mV}$）}
+\end{subfigure}
+\caption{实验一四组核心工况实测示波器照片}
+\end{figure}
+
+\begin{figure}[H]\centering
+\rotatebox[origin=c]{180}{\includegraphics[width=0.66\linewidth,height=6.0cm,keepaspectratio]{../01_Raw_Data/Photos/12________.jpg}}
+\caption{实验一单管共射放大电路实验板实物及参数丝印（已正向校正，板载 $C_E=100\,\mu\mathrm{F}$）}
+\end{figure}
+
+\reportheading{六、实验结果分析（理论、仿真与实测对比）}
+以仿真工作点 $I_{EQ}=1.576\,\mathrm{mA}$、$\beta=220$、$r_e=26\,\mathrm{mV}/1.576\,\mathrm{mA}=16.50\,\Omega$、$r_{bb'}\approx 200\,\Omega$ 计算中频理论值：$r_{be}\approx 3.85\,\mathrm{k}\Omega$，由此得接入 $C_E$ 空载 $|A_u|\approx 20.60$、带载 $|A_u|\approx 10.30$、断开 $C_E$ 空载 $|A_u|\approx 2.150$；输入电阻 $R_{i,\mathrm{on}}\approx 47\parallel 12\parallel 25.95=6.97\,\mathrm{k}\Omega$，$R_{i,\mathrm{off}}\approx 47\parallel 12\parallel 246.95=9.21\,\mathrm{k}\Omega$；输出电阻 $R_o\approx R_c=2.40\,\mathrm{k}\Omega$。三者综合对比见表 9。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{理论估算、Multisim 仿真与硬件实测综合对比}
+\begin{tabular}{lrrrr}\toprule
+性能指标 & 理论估算 & Multisim 仿真 & 硬件实测 & 相对仿真偏差\\\midrule
+静态 $U_{BQ}/U_{CQ}/U_{EQ}$ (V) & 2.44/8.07/1.74 & 2.37/8.24/1.73 & 2.21/8.01/1.59 & $-6.8\%$/$-2.7\%$/$-8.3\%$\\
+接入 $C_E$、空载 $|A_u|$ & 20.60 & 20.314 & 18.785 & $-7.53\%$\\
+接入 $C_E$、带载 $|A_u|$ & 10.30 & 10.183 & 9.903 & $-2.75\%$\\
+断开 $C_E$、空载 $|A_u|$ & 2.150 & 2.137 & 2.115 & $-1.03\%$\\
+接入 $C_E$、$R_i/\mathrm{k}\Omega$ & 6.97 & 6.943 & 5.900 & $-15.02\%$\\
+断开 $C_E$、$R_i/\mathrm{k}\Omega$ & 9.21 & 9.189 & --- & ---\\
+接入 $C_E$、$R_o/\mathrm{k}\Omega$ & 2.40 & 2.388 & 2.153（直接 2.329） & $-9.84\%$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{误差与规律分析}：
+\begin{enumerate}
+\item 理论值与 Multisim 仿真值高度一致（误差均在 $1.5\%$ 以内）；实测带载时增益下降 $47.28\%$（仿真下降 $49.87\%$），与 $R_L=R_c$ 使集电极交流负载减半的规律吻合。
+\item 断开 $C_E$ 时实测增益相对仿真偏差仅 $-1.03\%$，显著小于接入 $C_E$ 时的 $-7.53\%$：这是因为深度发射极负反馈使增益主要取决于电阻比值 $R_c/(R_{e1}+R_{e2})$，大幅削弱了 9013 与 2N2222A 之间 $\beta$ 及 $r_{be}$ 的差异。
+\item 实测输入电阻较仿真偏低 $15.02\%$，原因在于实测 9013 的 $\beta$ 与工作点略低于 2N2222A 模型，且串联分压公式分母 $U_s-U_i$ 对示波器峰峰值微小读数误差较为敏感。
+\item 实测空载与带载的板端输入相差约 $3.7\%$（$85.6\,\mathrm{mV}$ 与 $82.4\,\mathrm{mV}$），直接按电压比得 $2.329\,\mathrm{k}\Omega$，按各自实际输入归一化增益得 $2.153\,\mathrm{k}\Omega$，归一化法有效消除了输入幅值漂移引入的系统误差。
+\end{enumerate}
+
+\reportheading{七、思考题与拓展仿真验证}
+\reportsubheading{1、（教材 P78 第 1 题）为什么晶体管放大电路静态工作点设置不合理时，将会产生饱和失真或截止失真？}
+晶体管必须始终处于线性放大区（发射结正偏、集电结反偏）才能无失真放大。输出集电极交流摆幅受限于静态工作点到饱和区和截止区的距离：
+\begin{equation}
+\widehat{U}_{o,\max}\le\min\bigl\{\,I_{CQ}R'_L,\;\; U_{CEQ}-U_{CE,\mathrm{sat}}\,\bigr\}.
+\end{equation}
+\begin{itemize}
+\item \textbf{饱和失真（$Q$ 点过高）}：当偏置电流过大、$U_{CEQ}$ 偏低时，输入正半周使 $i_B$ 增大、$i_C$ 增大，工作点很快进入饱和区（$u_{CE}\approx U_{CE,\mathrm{sat}}$），$i_C$ 顶部受限，导致共射反相输出电压 $u_o$ 的\textbf{负半周（底部）被削平}。
+\item \textbf{截止失真（$Q$ 点过低）}：当偏置电流过小、$I_{CQ}$ 接近零时，输入负半周使发射结脱离导通区，$i_B\to 0$、$i_C\to 0$，工作点进入截止区，导致共射反相输出电压 $u_o$ 的\textbf{正半周（顶部）被削平}。
+\end{itemize}
+
+为直观验证该机理，在 Multisim 中将输入提高至 $240\,\mathrm{mV_{pp}}$（$120\,\mathrm{mV_{pk}}$），分别修改上偏置电阻 $R_{b1}=22\,\mathrm{k}\Omega$（抬高 $Q$ 点：$U_{BQ}=4.118\,\mathrm{V},U_{CQ}=4.487\,\mathrm{V},U_{EQ}=3.460\,\mathrm{V},U_{CEQ}=1.027\,\mathrm{V}$）和 $R_{b1}=160\,\mathrm{k}\Omega$（压低 $Q$ 点：$U_{BQ}=0.826\,\mathrm{V},U_{CQ}=11.477\,\mathrm{V},U_{EQ}=0.241\,\mathrm{V},I_{CQ}=0.218\,\mathrm{mA}$），仿真原理图与示波器波形见图 7。可见 $Q$ 点过高时蓝线输出负半周被削平于 $-1.01\,\mathrm{V}$（正半周仍达 $+1.46\,\mathrm{V}$），呈现典型饱和失真；$Q$ 点过低时蓝线输出正半周被削平于 $+0.30\,\mathrm{V}$（负半周达 $-0.80\,\mathrm{V}$），呈现典型截止失真，与理论完全吻合。
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab1_07_Distortion_Saturation_sch.png}
+\caption{饱和失真电路（$R_{b1}=22\,\mathrm{k}\Omega$，$Q$ 过高）}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab1_07_Distortion_Saturation_osc.png}
+\caption{饱和失真波形：输出负半周底部削平}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab1_08_Distortion_Cutoff_sch.png}
+\caption{截止失真电路（$R_{b1}=160\,\mathrm{k}\Omega$，$Q$ 过低）}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{../03_Simulation/figures/Lab1_08_Distortion_Cutoff_osc.png}
+\caption{截止失真波形：输出正半周顶部削平}
+\end{subfigure}
+\caption{静态工作点设置不当引起饱和失真与截止失真的 Multisim 仿真验证}
+\end{figure}
+
+\pagebreak[2]
+\reportsubheading{2、（教材 P78 第 2 题）晶体管单级放大电路希望提高信号放大倍数，可以采用什么方法？}
+由中频放大倍数公式 $A_u\approx -\dfrac{\beta(R_c\parallel R_L)}{r_{be}+(1+\beta)R_{E,\mathrm{ac}}}$ 可知，在不引入明显失真的前提下可采取以下措施：
+\begin{enumerate}
+\item \textbf{减小未旁路发射极交流电阻 $R_{E,\mathrm{ac}}$}：增大旁路电容覆盖范围或在 $R_{e1}$ 支路并联适当的隔直交流旁路支路，可在不改变直流 $Q$ 点的前提下大幅提升 $|A_u|$（代价是输入电阻略降、线性度对器件参数更敏感）。
+\item \textbf{适当增大集电极负载电阻 $R_c$（或提高负载 $R_L$）}：可增大交流等效负载 $R'_L=R_c\parallel R_L$，但须同步核对 $U_{CQ}=V_{CC}-I_{CQ}R_c$，防止 $U_{CEQ}$ 过小引起饱和失真。
+\item \textbf{选用电流放大系数 $\beta$ 更高的晶体管或适度提高 $I_{CQ}$}：提高 $I_{CQ}$ 可降低微变电阻 $r_e=U_T/I_{CQ}$（当 $R_{E,\mathrm{ac}}$ 很小时效果显著），同时需保证功耗与动态摆幅余量。
+\item \textbf{采用有源负载或改用多级放大电路}：当单级受供电电压与失真余量限制时，可通过多级级联或恒流源有源负载获得更高增益。
+\end{enumerate}
+
+\reportsubheading{3、（教材 P83 第 1 题）为什么晶体管单级放大电路负载放大倍数比空载时低？}
+从交流通路看，外接负载 $R_L$ 经输出耦合电容 $C_2$ 直接并联在集电极负载电阻 $R_c$ 两端，使集电极交流等效负载由 $R_c$ 减小为 $R'_L=R_c\parallel R_L<R_c$。当输入信号与 $Q$ 点不变时，集电极交流信号电流 $\dot{I}_c$ 基本不变，输出电压 $\dot{U}_o=-\dot{I}_c R'_L$ 随之按分压比例下降：
+\begin{equation}
+\frac{|A_{u,\mathrm{L}}|}{|A_{u,\mathrm{NL}}|}\approx\frac{R_c\parallel R_L}{R_c}=\frac{R_L}{R_c+R_L}=\frac{R_L}{R_o+R_L}.
+\end{equation}
+本电路 $R_c=R_L=2.4\,\mathrm{k}\Omega$，理论比值为 $0.500$；仿真测得 $10.183/20.314=0.5013$，硬件实测为 $9.903/18.785=0.5272$，充分印证了负载分流效应。
+
+\reportsubheading{4、（教材 P83 第 2 题）实际中希望晶体管单级放大电路的输入电阻是高还是低？希望输出电阻是高还是低？为什么？}
+对于常规电压放大电路，实际中希望\textbf{输入电阻 $R_i$ 尽量高}、\textbf{输出电阻 $R_o$ 尽量低}：
+\begin{equation}
+U_i=\frac{R_i}{R_s+R_i}U_s,\qquad U_L=\frac{R_L}{R_o+R_L}U_{o,\mathrm{NL}}.
+\end{equation}
+\begin{itemize}
+\item \textbf{高输入电阻 $R_i$}：可减小放大电路从信号源（内阻 $R_s$）或前级吸取的电流，降低源内阻上的分压衰减，使更多有用信号进入放大级。
+\item \textbf{低输出电阻 $R_o$}：可减小输出内阻上的压降，使带负载 $R_L$ 时输出电压衰减更小、带负载能力更强，在不同负载变化下输出电压更稳定。
+\end{itemize}
+
+\clearpage
+\reportsubheading{5、（课堂补充思考题）若将 $C_E$ 断开，该电路的 $A_u$、$R_i$ 和 $R_o$ 将如何变化，为什么？}
+断开 $C_E$ 不改变直流通路（$Q$ 点完全不变），但在交流通路中发射极未旁路电阻由 $R_{E,\mathrm{ac}}=R_{e1}=100\,\Omega$ 猛增至 $R_{e1}+R_{e2}=1.1\,\mathrm{k}\Omega$，局部交流电流串联负反馈显著增强，对三项动态指标的影响如下：
+\begin{enumerate}
+\item \textbf{电压放大倍数 $|A_u|$ 大幅下降}：由 $|A_u|\approx\dfrac{R'_L}{r_e+R_{E,\mathrm{ac}}}$，分母由 $116.5\,\Omega$ 增至 $1116.5\,\Omega$，空载增益理论上降至约原来的 $1/9.6$；仿真由 $20.314$ 降至 $2.137$（下降 $89.5\%$），实测由 $18.785$ 降至 $2.115$（下降 $88.7\%$）。
+\item \textbf{输入电阻 $R_i$ 明显增大}：射极电流串联负反馈将基极看入的输入阻抗由 $r_{be}+(1+\beta)R_{e1}\approx 25.95\,\mathrm{k}\Omega$ 提高至 $r_{be}+(1+\beta)(R_{e1}+R_{e2})\approx 246.95\,\mathrm{k}\Omega$，与偏置网络 $R_{b1}\parallel R_{b2}=9.56\,\mathrm{k}\Omega$ 并联后，仿真 $R_i$ 由 $6.943\,\mathrm{k}\Omega$ 上升至 $9.189\,\mathrm{k}\Omega$（增大 $32.3\%$），逼近偏置电阻并联上限。
+\item \textbf{输出电阻 $R_o$ 略微增大但几乎仍等于 $R_c$}：计入晶体管厄利（Early）输出电阻 $r_{ce}\approx V_{AF}/I_{CQ}\approx 66.3\,\mathrm{k}\Omega$，从集电极向管内看入的等效输出电阻为
+\begin{equation}
+R_{o,\mathrm{BJT}}\approx r_{ce}\left(1+\frac{\beta R_{E,\mathrm{ac}}}{r_{be}+R_{E,\mathrm{ac}}+R_b\parallel R_s}\right)+R_{E,\mathrm{ac}},\qquad
+R_o = R_c\parallel R_{o,\mathrm{BJT}}.
+\end{equation}
+断开 $C_E$ 增强了电流负反馈，使 $R_{o,\mathrm{BJT}}$ 由约 $465\,\mathrm{k}\Omega$ 大幅升至数 $\mathrm{M}\Omega$，但因其与 $R_c=2.4\,\mathrm{k}\Omega$ 并联，整机输出电阻仅由 $2.388\,\mathrm{k}\Omega$ 极其微弱地增至 $2.398\,\mathrm{k}\Omega$（$+0.4\%$），工程上可认为基本不变、仍近似等于 $R_c$。
+\end{enumerate}
+
+\reportheading{八、实验总结}
+本实验完成了 9013 三极管在路判别、静态工作点测试、接入/断开 $C_E$ 空载与带载增益测量、输入输出电阻测定以及 8 组零交叉 Multisim 14.3 仿真（含饱和与截止失真验证）。实测静态工作点 $U_{CEQ}=6.42\,\mathrm{V}$ 处于放大区；接入 $C_E$ 空载、带载及断开 $C_E$ 空载的实测 $|A_u|$ 分别为 $18.785$、$9.903$ 和 $2.115$，实测 $R_i=5.900\,\mathrm{k}\Omega$、归一化 $R_o=2.153\,\mathrm{k}\Omega$，与理论估算及 Multisim 仿真规律高度一致，系统验证了发射极旁路电容对增益与阻抗的调控作用及 $Q$ 点设置对非线性失真的决定性影响。
+\end{document}

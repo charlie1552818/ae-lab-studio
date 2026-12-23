@@ -1,0 +1,325 @@
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+% 实验 2 正式实验报告（XeLaTeX 编译）
+\usepackage{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{labelsep=space,font=small}
+\captionsetup[subfigure]{labelsep=space,font=footnotesize}
+\geometry{a4paper,left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm}
+\graphicspath{{build/assets/}{../03_Simulation/figures/}{../01_Raw_Data/Photos/}}
+\setCJKmainfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setCJKsansfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.22}
+\pagestyle{plain}
+
+\newcommand{\reportheading}[1]{%
+  \par\vspace{0.45em}\noindent{\bfseries\zihao{4}#1}\par\vspace{0.35em}%
+}
+\newcommand{\reportsubheading}[1]{%
+  \par\vspace{0.3em}\noindent{\bfseries\zihao{-4}#1}\par\vspace{0.25em}%
+}
+\newcommand{\coverfill}[1]{%
+  \underline{\makebox[7.1cm][l]{\hspace{0.35em}#1}}%
+}
+
+\begin{document}
+% -------------------- 封面 --------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.15cm}
+\noindent\includegraphics[width=2.22cm]{image2.jpeg}
+\vspace{0.2cm}
+\begin{center}
+  \includegraphics[width=12cm]{image1.jpeg}
+\end{center}
+\vspace{1.7cm}
+\begin{center}
+  {\bfseries\zihao{2}实验2\\[0.5em]两级阻容耦合交流放大电路}
+\end{center}
+\vspace{1.4cm}
+\begin{center}
+{\zihao{-3}\bfseries
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}r@{\hspace{0.75em}}l@{}}
+课\hspace{1.1em}程： & \coverfill{模拟电子技术实验}\\
+学\hspace{1.1em}院： & \coverfill{自动化学院}\\
+专业班级： & \coverfill{25 级自动化创新班}\\
+姓\hspace{1.1em}名： & \coverfill{陈汉理}\\
+学\hspace{1.1em}号： & \coverfill{3125000866}\\
+指导老师： & \coverfill{杨健}
+\end{tabular}
+}
+\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+
+\begin{center}
+{\bfseries\zihao{3}实验二 两级阻容耦合交流放大电路}
+\end{center}
+
+\reportheading{一、实验目的}
+\begin{enumerate}
+\item 掌握两级阻容耦合交流放大电路的组成特点及各级静态工作点的测量与计算方法。
+\item 掌握两级放大电路各级电压放大倍数与总电压放大倍数的测量与计算，理解级间负载效应与两级反相叠加后的同相输出关系。
+\item 理解两级电路静态工作点参数差异化的工程设计思路及外接负载对末级增益的影响。
+\item 针对实物电路板可接端口约束，设计保持静态工作点不变、将总增益提高至原值 $1.5$ 倍的交流旁路支路，并在 Multisim 14.3 中完成不失真波形验证。
+\end{enumerate}
+
+\reportheading{二、实验仪器设备}
+两级阻容耦合放大电路实验板（板载两只 2N2222A NPN 三极管）、直流稳压电源（实测稳定输出 $V_{CC}=12.02\,\mathrm{V}$）、函数信号发生器（AFG1022）、数字万用表、Tektronix TBS1102C 双踪数字示波器、连接导线及 NI Multisim 14.3 仿真软件。实物测量完成于 2026 年 10 月 9 日。
+
+\reportheading{三、实验原理及实验内容}
+\reportsubheading{1、两级共射阻容耦合电路与端口说明}
+实验电路由两级分压偏置、发射极部分旁路的共射放大级经耦合电容 $C_2=10\,\mu\mathrm{F}$ 级联而成（图 1）。第一级参数：$R_{b1}=100\,\mathrm{k}\Omega$、$R_{b2}=24\,\mathrm{k}\Omega$、$R_{c1}=2.2\,\mathrm{k}\Omega$、$R_{e1}=200\,\Omega$、$R'_{e1}=1.6\,\mathrm{k}\Omega$、$C_{e1}=100\,\mu\mathrm{F}$；第二级参数：$R_{b3}=47\,\mathrm{k}\Omega$、$R_{b4}=15\,\mathrm{k}\Omega$、$R_{c2}=2.0\,\mathrm{k}\Omega$、$R_{e2}=130\,\Omega$、$R'_{e2}=1.0\,\mathrm{k}\Omega$、$C_{e2}=100\,\mu\mathrm{F}$；耦合电容 $C_1=C_2=C_3=10\,\mu\mathrm{F}$。
+
+实验板引出四个关键测点：B 端为串入 $R_s=10\,\mathrm{k}\Omega$ 前的信号源端（$U_s$），A 端为放大器实际输入端（$U_i$），C 端为级间测点（$U_{o1}$），D 端为总输出端（$U_o$）。本实验断开板底跨级负反馈支路（实测空载总增益 $+101.52$ 与开环仿真 $+105.18$ 一致，确证跨级反馈处于断开状态）；课件标称负载为 $2.0\,\mathrm{k}\Omega$，本次实测接入负载为 $R_L=1.8\,\mathrm{k}\Omega$，数据分析以 $1.8\,\mathrm{k}\Omega$ 为准并附 $2.0\,\mathrm{k}\Omega$ 仿真对照。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth,height=5.6cm,keepaspectratio]{build/assets/Courseware_Circuits_No_Embedded_Title.png}
+\caption{两级阻容耦合放大电路原理与测试端口示意图}
+\end{figure}
+
+\reportsubheading{2、静态与动态指标计算公式}
+无交流输入时分别测得 $T_1$、$T_2$ 各极对地电位，计算：
+\begin{equation}
+\begin{aligned}
+U_{BEQ}&=U_{BQ}-U_{EQ},&\quad U_{CEQ}&=U_{CQ}-U_{EQ},\\
+I_{EQ}&=\frac{U_{EQ}}{R_e+R'_e},&\quad
+I_{CQ}&\approx\frac{V_{CC}-U_{CQ}}{R_c}.
+\end{aligned}
+\end{equation}
+在 A 端输入 $1\,\mathrm{kHz}$、约 $25.6\,\mathrm{mV_{pp}}$ 正弦波，第一级反相、第二级再次反相，故总输出与输入同相：
+\begin{equation}
+A_{u1}=-\frac{U_{o1,\mathrm{pp}}}{U_{i,\mathrm{pp}}},\qquad
+A_u=+\frac{U_{o,\mathrm{pp}}}{U_{i,\mathrm{pp}}},\qquad
+A_{u2}=\frac{A_u}{A_{u1}}\approx -\frac{U_{o,\mathrm{pp}}}{U_{o1,\mathrm{pp}}}.
+\end{equation}
+中频微变等效模型中，第一级交流等效负载为 $R'_{L1}=R_{c1}\parallel R_{i2}$，其中 $R_{i2}=R_{b3}\parallel R_{b4}\parallel\bigl[r_{be2}+(1+\beta_2)R_{e2}\bigr]$；第二级交流等效负载空载时为 $R_{c2}$，带载时为 $R'_{L2}=R_{c2}\parallel R_L$：
+\begin{equation}
+\begin{aligned}
+A_{u1}&\approx -\frac{\beta_1 R'_{L1}}{r_{be1}+(1+\beta_1)R_{e1}},\qquad
+A_{u2}\approx -\frac{\beta_2 R'_{L2}}{r_{be2}+(1+\beta_2)R_{e2}},\\
+A_u &= A_{u1}A_{u2}.
+\end{aligned}
+\end{equation}
+
+\reportheading{四、Multisim 14.3 电路搭建与仿真分析}
+在 NI Multisim 14.3 中按零交叉正交规范搭建两级阻容耦合放大电路（原理图中 $R'_{e1}$、$R'_{e2}$ 标注为 \texttt{Rep1}、\texttt{Rep2} 以符合 Multisim 位号规则），电源 $V_{CC}=12.02\,\mathrm{V}$，输入 $12.8\,\mathrm{mV_{pk}}$（$25.6\,\mathrm{mV_{pp}}$）、$1\,\mathrm{kHz}$，晶体管采用 2N2222A 模型（$\beta_F=255$，$V_{AF}=74\,\mathrm{V}$，$I_S=10^{-14}\,\mathrm{A}$）。静态与动态仿真结果分别见表 1、表 2，原理图及白底示波器波形见图 2 至图 4。
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{两级放大电路静态工作点 Multisim 仿真结果（$V_{CC}=12.02\,\mathrm{V}$）}
+\begin{tabular}{lrrrrrrr}\toprule
+晶体管 & $U_{BQ}/\mathrm{V}$ & $U_{CQ}/\mathrm{V}$ & $U_{EQ}/\mathrm{V}$ & $I_{EQ}/\mathrm{mA}$ & $I_{CQ}/\mathrm{mA}$ & $U_{BEQ}/\mathrm{V}$ & $U_{CEQ}/\mathrm{V}$\\\midrule
+$Q_1$（第 1 级） & 2.265 & 10.053 & 1.615 & 0.897 & 0.894 & 0.650 & 8.437\\
+$Q_2$（第 2 级） & 2.829 & 8.213 & 2.159 & 1.911 & 1.904 & 0.670 & 6.054\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{两级放大电路动态增益 Multisim 仿真结果（$f=1\,\mathrm{kHz}$，$U_{i,\mathrm{pp}}=25.57\,\mathrm{mV}$）}
+\begin{tabular}{lrrrrrr}\toprule
+负载工况 & $U_{i,\mathrm{pp}}/\mathrm{mV}$ & $U_{o1,\mathrm{pp}}/\mathrm{mV}$ & $U_{o,\mathrm{pp}}/\mathrm{V}$ & $A_{u1}$ & $A_{u2}$ & $A_u$\\\midrule
+空载（$R_L=\infty$） & 25.57 & 195.19 & 2.6893 & $-7.634$ & $-13.778$ & $+105.175$\\
+带载 $1.8\,\mathrm{k}\Omega$（实测负载） & 25.57 & 195.38 & 1.2787 & $-7.641$ & $-6.545$ & $+50.008$\\
+带载 $2.0\,\mathrm{k}\Omega$（教材标称） & 25.57 & 195.37 & 1.3495 & $-7.641$ & $-6.907$ & $+52.777$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab2_01_NoLoad_Uo_sch.png}
+\caption{空载测总输出 $U_o$ 仿真原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab2_01_NoLoad_Uo_osc.png}
+\caption{空载总输出波形（同相，$2.675\,\mathrm{V_{pp}}$）}
+\end{subfigure}
+\caption{实验二空载总输出 Multisim 仿真电路与示波器波形}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab2_02_NoLoad_Uo1_sch.png}
+\caption{空载测第一级输出 $U_{o1}$ 仿真原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab2_02_NoLoad_Uo1_osc.png}
+\caption{第一级输出波形（反相，$194.4\,\mathrm{mV_{pp}}$）}
+\end{subfigure}
+\caption{实验二第一级输出 $U_{o1}$ Multisim 仿真电路与示波器波形}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab2_03_Loaded_1p8k_sch.png}
+\caption{带载 $R_L=1.8\,\mathrm{k}\Omega$ 仿真原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab2_03_Loaded_1p8k_osc.png}
+\caption{带载 $1.8\,\mathrm{k}\Omega$ 总输出波形（同相，$1.272\,\mathrm{V_{pp}}$）}
+\end{subfigure}
+\caption{实验二接入 $R_L=1.8\,\mathrm{k}\Omega$ 负载的 Multisim 仿真电路与示波器波形}
+\end{figure}
+
+\reportheading{五、硬件实验数据记录与现场波形}
+\reportsubheading{1、三极管检查与静态工作点实测}
+万用表二极管挡检查结果：$T_1$ 正向压降 B--E 为 $0.727\,\mathrm{V}$、B--C 为 $0.726\,\mathrm{V}$；$T_2$ 正向压降 B--E 为 $0.725\,\mathrm{V}$、B--C 为 $0.724\,\mathrm{V}$；反向均显示 OL，两只 2N2222A 均完好。静态各极实测电位及计算值按教材表 5.4.2 填入表 3。第二级由标称电阻独立估算的 $I_{CQ2}$ 略高于 $I_{EQ2}$ 约 $0.004\,\mathrm{mA}$，属万用表分辨率与电阻公差所致。
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{两级放大电路静态工作点实测表（对应教材表 5.4.2）}
+\begin{tabular}{lrrrrrrr}\toprule
+晶体管 & $U_{BQ}/\mathrm{V}$ & $U_{CQ}/\mathrm{V}$ & $U_{EQ}/\mathrm{V}$ & $I_{EQ}/\mathrm{mA}$ & $I_{CQ}/\mathrm{mA}$ & $U_{BEQ}/\mathrm{V}$ & $U_{CEQ}/\mathrm{V}$\\\midrule
+$T_1$（第 1 级） & 2.25 & 10.05 & 1.64 & 0.911 & 0.895 & 0.61 & 8.41\\
+$T_2$（第 2 级） & 2.84 & 8.10 & 2.21 & 1.956 & 1.960 & 0.63 & 5.89\\\bottomrule
+\end{tabular}
+\end{table}
+
+\reportsubheading{2、动态电压放大倍数实测与现场示波器照片}
+示波器采用交流耦合（CH1 接 A 端输入，CH2 接 C 端或 D 端输出），实测数据按教材表 5.4.3 填入表 4，四组核心工况示波器照片与信号源设置见图 5 和图 6。空载总输出 $2.600\,\mathrm{V_{pp}}>1.6\,\mathrm{V_{pp}}$，满足课堂检验标准且波形对称无削顶。
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{两级放大电路电压放大倍数实测表（对应教材表 5.4.3）}
+\begin{tabular}{lrrrrrr}\toprule
+负载工况 & $U_{i,\mathrm{pp}}/\mathrm{mV}$ & $U_{o1,\mathrm{pp}}/\mathrm{mV}$ & $U_{o,\mathrm{pp}}/\mathrm{V}$ & $A_{u1}$ & $A_{u2}$ & $A_u$\\\midrule
+空载（$R_L=\infty$） & 25.60 / 25.61 & 188.0 & 2.600 & $-7.344$ & $-13.830$ & $+101.523$\\
+带载（$R_L=1.8\,\mathrm{k}\Omega$） & 25.58 / 25.57 & 190.5 & 1.260 & $-7.447$ & $-6.614$ & $+49.276$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../01_Raw_Data/Photos/Weixin Image_20261027022456_424_8.jpg}
+\caption{空载：$U_i$ 与一级输出 $U_{o1}$（反相，$188.0\,\mathrm{mV_{pp}}$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../01_Raw_Data/Photos/Weixin Image_20261027022457_425_8.jpg}
+\caption{空载：$U_i$ 与总输出 $U_o$（同相，$2.600\,\mathrm{V_{pp}}$）}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../01_Raw_Data/Photos/Weixin Image_20261027022455_423_8.jpg}
+\caption{带载 $1.8\,\mathrm{k}\Omega$：$U_i$ 与一级输出 $U_{o1}$（反相，$190.5\,\mathrm{mV_{pp}}$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{../01_Raw_Data/Photos/Weixin Image_20261027022453_422_8.jpg}
+\caption{带载 $1.8\,\mathrm{k}\Omega$：$U_i$ 与总输出 $U_o$（同相，$1.260\,\mathrm{V_{pp}}$）}
+\end{subfigure}
+\caption{实验二四组核心工况现场实测示波器照片}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.56\linewidth,height=5.0cm,keepaspectratio]{../01_Raw_Data/Photos/Weixin Image_20261027022517_433_8.jpg}
+\caption{实验二现场信号发生器（AFG1022）设置记录}
+\end{figure}
+
+\reportheading{六、数据处理与实验结果分析}
+\reportsubheading{1、两级静态工作点差异化设计原因分析（数据处理 1）}
+对比表 1 与表 3 可见，第一级与第二级静态工作点均稳定在放大区，且两级参数存在刻意差异，其工程设计依据如下：
+\begin{enumerate}
+\item \textbf{前级低电流偏置（$I_{CQ1}\approx 0.90\,\mathrm{mA},U_{CEQ1}\approx 8.41\,\mathrm{V}$）}：第一级接收微弱输入信号（$U_i\approx 25.6\,\mathrm{mV_{pp}}$，输出仅约 $0.19\,\mathrm{V_{pp}}$），动态摆幅需求小；选取较小的 $I_{CQ1}$ 配合较大的偏置电阻（$100\,\mathrm{k}\Omega/24\,\mathrm{k}\Omega$），一方面增大 $r_{be1}$ 与第一级输入电阻 $R_{i1}$、减轻对信号源的加载，另一方面降低前级散粒噪声与静态功耗。
+\item \textbf{末级中点高电流偏置（$I_{CQ2}\approx 1.96\,\mathrm{mA},U_{CEQ2}\approx 5.89\,\mathrm{V}\approx V_{CC}/2$）}：第二级直接驱动外部负载 $R_L=1.8\text{--}2.0\,\mathrm{k}\Omega$ 且输出摆幅大（空载达 $2.6\,\mathrm{V_{pp}}$ 以上）；设置较大的 $I_{CQ2}$ 可提高跨导并增强电流驱动能力，同时将 $U_{CEQ2}$ 置于供电电压中点附近，以最大化上下对称不失真动态摆幅。
+\item \textbf{发射极分段旁路结构}：每级射极均采用较大直流电阻（$1.8\,\mathrm{k}\Omega$ 与 $1.13\,\mathrm{k}\Omega$）稳定 $Q$ 点以抵御温度和 $\beta$ 离散性，同时只旁路下段 $R'_{e1},R'_{e2}$、保留小阻值未旁路电阻 $R_{e1}=200\,\Omega,R_{e2}=130\,\Omega$，用适度局部交流负反馈换取增益稳定度与良好线性度。
+\end{enumerate}
+
+\reportsubheading{2、理论估算、Multisim 仿真与硬件实测对比（数据处理 2）}
+按仿真工作点估算中频小信号参数：$r_{e1}=26/0.897=28.99\,\Omega$，$r_{e2}=26/1.911=13.61\,\Omega$，取 $\beta=255,r_{bb'}\approx 200\,\Omega$，则 $r_{be1}\approx 7.62\,\mathrm{k}\Omega$、$r_{be2}\approx 3.68\,\mathrm{k}\Omega$；第二级输入电阻 $R_{i2}=47\parallel 15\parallel\bigl[3.68+256\times 0.13\bigr]=8.66\,\mathrm{k}\Omega$，第一级等效负载 $R'_{L1}=2.2\parallel 8.66=1.754\,\mathrm{k}\Omega$。由此得理论空载 $A_{u1}\approx -7.66$、$A_{u2}\approx -13.93$、$A_u\approx +106.7$；接 $1.8\,\mathrm{k}\Omega$ 负载时 $R'_{L2}=2.0\parallel 1.8=0.947\,\mathrm{k}\Omega$，$A_{u2}\approx -6.60$、$A_u\approx +50.5$。综合对比见表 5。
+
+\begin{table}[H]\centering\small
+\caption{理论估算、Multisim 仿真与硬件实测增益对比}
+\begin{tabular}{lrrrr}\toprule
+性能指标 & 理论估算 & Multisim 仿真 & 硬件实测 & 实测相对仿真偏差\\\midrule
+空载 $|A_{u1}|$ & 7.66 & 7.634 & 7.344 & $-3.80\%$\\
+空载 $|A_{u2}|$ & 13.93 & 13.778 & 13.830 & $+0.38\%$\\
+空载 $|A_u|$ & 106.7 & 105.175 & 101.523 & $-3.47\%$\\
+带载（$1.8\,\mathrm{k}\Omega$）$|A_{u1}|$ & 7.66 & 7.641 & 7.447 & $-2.54\%$\\
+带载（$1.8\,\mathrm{k}\Omega$）$|A_{u2}|$ & 6.60 & 6.545 & 6.614 & $+1.05\%$\\
+带载（$1.8\,\mathrm{k}\Omega$）$|A_u|$ & 50.5 & 50.008 & 49.276 & $-1.46\%$\\\bottomrule
+\end{tabular}
+\end{table}
+实测与仿真偏差均控制在 $4\%$ 以内，验证了局部射极负反馈对器件 $\beta$ 离散性的强稳定作用；微小残余偏差主要来自电阻标称公差、三极管模型参数差异与示波器峰峰值测量分辨力。
+
+\reportsubheading{3、外接负载对放大倍数的影响（数据处理 3）}
+接入 $R_L=1.8\,\mathrm{k}\Omega$ 后，实测第一级 $|A_{u1}|$ 基本不变（$7.344\to 7.447$），而第二级 $|A_{u2}|$ 从 $13.830$ 降至 $6.614$、总增益 $|A_u|$ 从 $101.523$ 降至 $49.276$（下降 $51.46\%$，仿真下降 $52.45\%$）。这是因为两级由耦合电容及晶体管单向传输特性隔离，外接负载 $R_L$ 仅与末级 $R_{c2}=2.0\,\mathrm{k}\Omega$ 并联，使第二级交流等效负载减小为 $R_{c2}\parallel R_L=0.947\,\mathrm{k}\Omega$。由戴维南等效公式可间接估算末级输出电阻：
+\begin{equation}
+R_o\approx R_L\left(\frac{|A_{u,\mathrm{NL}}|}{|A_{u,\mathrm{L}}|}-1\right)=1.8\left(\frac{101.523}{49.276}-1\right)=1.908\,\mathrm{k}\Omega,
+\end{equation}
+仿真对应为 $1.986\,\mathrm{k}\Omega$，与理论 $R_o\approx R_{c2}=2.0\,\mathrm{k}\Omega$ 高度吻合。
+
+\reportheading{七、思考题与 1.5 倍增益改进设计}
+\reportsubheading{1、（教材 P87 第 1 题）为什么两级阻容耦合交流放大电路中采用阻容耦合？可以去掉耦合电容吗？}
+\begin{enumerate}
+\item \textbf{采用阻容耦合的原因}：耦合电容 $C_1,C_2,C_3$ 对直流等效开路、对中频交流呈低阻抗，因此能将各级直流偏置完全隔离，使第一级与第二级可以独立设计、独立调试各自的静态工作点，互不牵连，同时顺利传递交流信号，电路结构简单、成本低。
+\item \textbf{不能直接去掉耦合电容}：若直接拆除 $C_2$ 使级间断路，交流信号无法送入第二级；若用导线直接短接 $C_2$，第一级高达 $10.05\,\mathrm{V}$ 的静态集电极电位将直接加到第二级基极上，瞬间破坏两级偏置网络并迫使第二级严重饱和，放大电路完全失效。若需放大直流或极低频信号，必须重新设计专用的直接耦合电路（如差动放大级及电平移位电路）。
+\end{enumerate}
+
+\reportsubheading{2、（教材 P87 第 2 题）为什么实际放大器采用多级阻容耦合交流放大电路？其带来的优点和缺点是什么？}
+实际传感器或前级输出的有用信号往往仅有微伏至毫伏量级，单级放大电路的增益有限，难以直接推动后级负载，因此需要将多级放大器级联以获得满足工程需求的总电压增益（$A_u=A_{u1}A_{u2}\cdots A_{un}$）。
+\begin{itemize}
+\item \textbf{主要优点}：（1）总增益成倍提高（如本实验两级空载增益达 $101.5$ 倍）；（2）各级直流工作点相互独立，便于分级设计与调试；（3）可按“前级高阻低噪、末级大摆幅强驱动”原则分区优化各级性能。
+\item \textbf{主要缺点}：（1）\textbf{通频带变窄}：多级级联使下限截止频率 $f_L$ 升高、上限截止频率 $f_H$ 降低，总通频带比任一单独放大级都窄；（2）\textbf{级间加载与失真累积}：后级输入电阻会降低前级实际增益，前级噪声与非线性失真也会被后级逐级放大；（3）\textbf{低频与集成受限}：无法放大直流与极低频信号，大容量电解电容难以在集成电路芯片内部实现。
+\end{itemize}
+
+\reportsubheading{3、（课堂拓展设计题）如何保持静态工作点不变，使两级放大电路总电压放大倍数提高到原来的 1.5 倍？}
+\textbf{（1）实物实验板端口合法性与电路方案}
+
+课堂与实验板原理图（图 1）明确限定：第一级发射极电阻 $R_{e1}=200\,\Omega$ 与 $R'_{e1}=1.6\,\mathrm{k}\Omega$ 之间的内部节点未引出外部插孔，实物实验板上可供外接元件的发射极端口仅有 $T_1$ 发射极端子 $\mathrm{E}_1$ 与公共地 $\mathrm{GND}$。因此，\textbf{合法的物理接法是将串联的电阻 $R_g$ 与大电容 $C_g=100\,\mu\mathrm{F}$ 直接跨接在 $\mathrm{E}_1$ 端子与 $\mathrm{GND}$ 之间}（而非跨接在不可触及的 $R_{e1}$ 两端）。
+
+由于 $C_g=100\,\mu\mathrm{F}$ 在直流下完全开路，该支路不改变第一级或第二级的任何直流偏置通路，静态工作点绝对不变；在 $f=1\,\mathrm{kHz}$ 交流工作频率下，$C_{e1}$ 与 $C_g$ 的容抗均仅为 $|X_C|=1/(2\pi\cdot 10^3\cdot 10^{-4})=1.59\,\Omega\ll 200\,\Omega$，交流通路中 $R'_{e1}$ 已被 $C_{e1}$ 短路接地，故接于 $\mathrm{E}_1$--$\mathrm{GND}$ 的 $R_g$ 在交流意义上正好与 $R_{e1}$ 形成并联，从而降低第一级发射极交流退化电阻、提升 $A_{u1}$ 及总增益 $A_u$。
+
+\textbf{（2）参数定量推导}
+
+保持第二级参数不变（$A_{u2}$ 不变），要求总增益提升为原来的 $k=1.5$ 倍，即 $A'_{u1}/A_{u1}=1.5$。由小信号公式：
+\begin{equation}
+\frac{A'_{u1}}{A_{u1}}=\frac{r_{be1}+(1+\beta_1)R_{e1}}{r_{be1}+(1+\beta_1)(R_{e1}\parallel R_g)}
+\approx\frac{r_{e1}+R_{e1}}{r_{e1}+(R_{e1}\parallel R_g)}=1.5.
+\end{equation}
+代入 $r_{e1}=28.99\,\Omega$、$R_{e1}=200\,\Omega$（计入 $r_{bb'}/(1+\beta_1)\approx 0.78\,\Omega$ 得等效 $r'_{e1}\approx 29.8\,\Omega$）：
+\begin{equation}
+\begin{aligned}
+R_{e1}\parallel R_g&=\frac{r'_{e1}+R_{e1}}{1.5}-r'_{e1}=\frac{229.8}{1.5}-29.8=123.4\,\Omega,\\
+R_g&=\frac{R_{e1}\cdot 123.4}{R_{e1}-123.4}\approx 322\,\Omega.
+\end{aligned}
+\end{equation}
+进一步在 Multisim 中计入 $C_{e1},C_g$ 有限容抗及晶体管厄利电阻 $r_{ce1}$ 进行微调，选取标准 E96 阻值 \textbf{$R_g=316\,\Omega$}（串联 $C_g=100\,\mu\mathrm{F}$ 接于 $\mathrm{E}_1$--$\mathrm{GND}$）。
+
+\textbf{（3）Multisim 仿真与不失真波形最大/最小值验证}
+
+搭建零交叉改进电路并运行 Multisim 14.3 直流与瞬态仿真（图 7），前后指标对比见表 6。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{板端合法 $\mathrm{E}_1$--$\mathrm{GND}$ 增益改进方案（$R_g=316\,\Omega,C_g=100\,\mu\mathrm{F}$）仿真验证}
+\begin{tabular}{lrrrrrrr}\toprule
+方案 & $U_{BQ1}/U_{CQ1}/U_{EQ1}$(V) & $U_{o1,\mathrm{pp}}$/mV & $U_{o,\max}$/V & $U_{o,\min}$/V & $U_{o,\mathrm{pp}}$/V & $|A_u|$ & 倍率\\\midrule
+原电路空载 & 2.265/10.053/1.615 & 195.19 & $+1.3267$ & $-1.3626$ & 2.6893 & 105.175 & $1.000\times$\\
+改进电路空载 & 2.265/10.053/1.615 & 294.70 & $+1.9837$ & $-2.0557$ & 4.0394 & 157.972 & $1.502\times$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.54\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab2_04_Gain1p5x_BoardLegal_E1_GND_sch.png}
+\caption{板端合法 $\mathrm{E}_1$--$\mathrm{GND}$ 并联 $R_g=316\,\Omega,C_g=100\,\mu\mathrm{F}$ 原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.44\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{../03_Simulation/figures/Lab2_04_Gain1p5x_BoardLegal_E1_GND_osc.png}
+\caption{改进后 XSC1 波形（$T_1=+1.992\,\mathrm{V}$，$T_2=-2.027\,\mathrm{V}$，$4.020\,\mathrm{V_{pp}}$ 无失真）}
+\end{subfigure}
+\caption{实验二 1.5 倍增益改进方案（$\mathrm{E}_1$--$\mathrm{GND}$ 支路）Multisim 原理图与示波器验证}
+\end{figure}
+
+由表 6 与图 7 可见：（1）接入 $\mathrm{E}_1$--$\mathrm{GND}$ 支路后，$Q_1$、$Q_2$ 全部静态电位在小数点后五位内保持完全不变（零漂移）；（2）输出交流波形在 Multisim COM 中测得\textbf{最大值 $U_{o,\max}=+1.984\,\mathrm{V}$、最小值 $U_{o,\min}=-2.056\,\mathrm{V}$}（峰峰值 $4.039\,\mathrm{V}$，总增益 $157.972$ 即 \textbf{$1.502\times$}，误差仅 $+0.13\%$），示波器 XSC1 实时峰谷游标亦精确读出 \textbf{$T_1=+1.992\,\mathrm{V}$、$T_2=-2.027\,\mathrm{V}$}（$\Delta U_o=4.020\,\mathrm{V_{pp}}$，与原空载示波器读数 $2.675\,\mathrm{V_{pp}}$ 之比为 \textbf{$1.503\times$}）；（3）正负半周对称度良好（$|U_{o,\max}|$ 与 $|U_{o,\min}|$ 差异仅 $3.5\%$），远小于第二级 $U_{CEQ2}\approx 6.05\,\mathrm{V}$ 的动态摆幅上限，无任何饱和或截止削顶失真。
+
+\reportheading{八、实验总结}
+本实验完成了两级阻容耦合放大电路的静态偏置检验、空载与 $1.8\,\mathrm{k}\Omega$ 带载的一级及总增益实测与 Multisim 14.3 零交叉仿真对照。实测空载 $A_{u1}=-7.344$、$A_u=+101.523$，带载 $A_{u1}=-7.447$、$A_u=+49.276$，验证了两级反相叠加得同相输出以及末级负载不影响前级增益的级联规律；同时严格遵循实物板端口约束，在 $\mathrm{E}_1$--$\mathrm{GND}$ 间设计串联 $R_g=316\,\Omega$、$C_g=100\,\mu\mathrm{F}$ 交流旁路支路，在静态工作点零变化的前提下将总增益精确提升至 $1.502$ 倍且输出正负峰值对称无失真。
+\end{document}
+

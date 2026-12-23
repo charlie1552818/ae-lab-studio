@@ -1,0 +1,341 @@
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+% 实验 3 正式实验报告（XeLaTeX 编译）
+\usepackage{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{labelsep=space,font=small}
+\captionsetup[subfigure]{labelsep=space,font=footnotesize}
+\geometry{a4paper,left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm}
+\graphicspath{{build/assets/}{../03_Simulation/figures/}{../01_Raw_Data/Photos/}}
+\setCJKmainfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setCJKsansfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.22}
+\pagestyle{plain}
+
+\newcommand{\reportheading}[1]{%
+  \par\vspace{0.45em}\noindent{\bfseries\zihao{4}#1}\par\vspace{0.35em}%
+}
+\newcommand{\reportsubheading}[1]{%
+  \par\vspace{0.3em}\noindent{\bfseries\zihao{-4}#1}\par\vspace{0.25em}%
+}
+\newcommand{\coverfill}[1]{%
+  \underline{\makebox[7.1cm][l]{\hspace{0.35em}#1}}%
+}
+
+\begin{document}
+% -------------------- 封面 --------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.15cm}
+\noindent\includegraphics[width=2.22cm]{image2.jpeg}
+\vspace{0.2cm}
+\begin{center}
+  \includegraphics[width=12cm]{image1.jpeg}
+\end{center}
+\vspace{1.7cm}
+\begin{center}
+  {\bfseries\zihao{2}实验3\\[0.5em]差动直流放大电路}
+\end{center}
+\vspace{1.4cm}
+\begin{center}
+{\zihao{-3}\bfseries
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}r@{\hspace{0.75em}}l@{}}
+课\hspace{1.1em}程： & \coverfill{模拟电子技术实验}\\
+学\hspace{1.1em}院： & \coverfill{自动化学院}\\
+专业班级： & \coverfill{25 级自动化创新班}\\
+姓\hspace{1.1em}名： & \coverfill{陈汉理}\\
+学\hspace{1.1em}号： & \coverfill{3125000866}\\
+指导老师： & \coverfill{杨健}
+\end{tabular}
+}
+\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+
+\begin{center}
+{\bfseries\zihao{3}实验三 差动直流放大电路}
+\end{center}
+
+\reportheading{一、实验目的}
+\begin{enumerate}
+\item 熟悉差动直流放大器的工作原理、电路对称结构以及零点漂移抑制机制。
+\item 掌握差动直流放大器的双电源接入、直流调零与静态工作点测试方法。
+\item 掌握直流差模与共模电压放大倍数、共模抑制比（CMRR）及交流单端增益的测试与计算方法。
+\item 对比公共发射极电阻 $R_{e1}$ 与晶体管恒流源 $V_3$ 两种尾部电路对共模抑制性能的影响。
+\end{enumerate}
+
+\reportheading{二、实验仪器设备}
+差动放大电路实验板（$V_1,V_2,V_3$ 均为 9013 型 NPN 硅三极管）、两路独立直流稳压电源（隔离串联构成 $\pm 12\,\mathrm{V}$ 双电源，板端实测 $+12.04\,\mathrm{V}$、$-12.03\,\mathrm{V}$）、可调直流差模信号源、函数发生器（AFG1022）、数字万用表、Tektronix TBS1102C 双踪示波器、连接导线及 NI Multisim 14.3 仿真软件。实物测量完成于 2026 年 10 月 16 日。
+
+\reportheading{三、实验原理及实验内容}
+\reportsubheading{1、差动放大电路结构与两种尾部电路}
+实验电路由对称的差分对管 $V_1,V_2$、等值集电极负载电阻 $R_{c1}=R_{c2}=10\,\mathrm{k}\Omega$、基极接地电阻 $R_{b1}=R_{b2}=510\,\Omega$ 及射极调零电位器 $R_p$（实物蓝板标称 $500\,\Omega$，课件旧图标 $470\,\Omega$）组成（图 1）。尾部有两种互斥接法：（1）\textbf{公共射极电阻尾}，由 $R_{e1}=10\,\mathrm{k}\Omega$ 接至 $-12\,\mathrm{V}$；（2）\textbf{晶体管恒流源尾}，由 $V_3$ 与分压偏置电阻 $R_1=62\,\mathrm{k}\Omega$、$R_2=13\,\mathrm{k}\Omega$、射极电阻 $R_{e2}=3\,\mathrm{k}\Omega$ 组成，为差分对提供稳定尾电流并呈现极高交流动态内阻。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.90\linewidth,height=5.6cm,keepaspectratio]{build/assets/Differential_Circuit_Slides_No_Header.png}
+\caption{差动直流放大电路原理与测试示意图（含 $V_3$ 恒流源与 $R_{e1}$ 尾电阻两种尾部）}
+\end{figure}
+
+\reportsubheading{2、差模/共模增益、单双端关系与 CMRR 公式}
+令双端差模输入 $u_{id}=u_{i1}-u_{i2}$，共模输入 $u_{icm}=(u_{i1}+u_{i2})/2$，双端输出 $u_{od}=u_{c1}-u_{c2}$。由教材小信号模型，理想对称差动放大器的差模增益与输入方式（双端或单端）无关，仅与输出方式有关：
+\begin{equation}
+A_{ud}=-\frac{\beta R_c}{r_{be}+(1+\beta)\dfrac{R_p}{2}},\qquad
+A_{ud1}=\frac{A_{ud}}{2},\qquad
+A_{ud2}=-\frac{A_{ud}}{2}.
+\end{equation}
+对于纯共模信号，当采用公共尾电阻 $R_{e1}$ 时，单端输出共模增益近似为 $A_{uc1}=A_{uc2}\approx -\dfrac{R_c}{2R_{e1}}=-0.50$；采用 $V_3$ 恒流源时，尾部等效交流内阻 $r_{o3}\gg R_{e1}$，单端共模增益大幅降至接近零。在直流实验数据处理中，必须扣除各自尾部零输入基线 $U_{CQ1},U_{CQ2},U_{od}(0)$：
+\begin{equation}
+A_{d1}=\frac{U_{C1}-U_{CQ1}}{U_{i1}-U_{i2}},\quad
+A_{d2}=\frac{U_{C2}-U_{CQ2}}{U_{i1}-U_{i2}},\quad
+A_{d,\text{双}}=\frac{U_{od}-U_{od}(0)}{U_{i1}-U_{i2}}.
+\end{equation}
+对于正负共模（$\pm 0.1\,\mathrm{V}$）数据，采用对称中心差分可消去恒定静态零偏，共模抑制比定义为：
+\begin{equation}
+\begin{aligned}
+A_c^{\pm}&=\frac{U_{\text{out}}(+0.1)-U_{\text{out}}(-0.1)}{0.2},\\
+\mathrm{CMRR}&=\left|\frac{A_d}{A_c}\right|,\qquad
+\mathrm{CMRR}_{\mathrm{dB}}=20\log_{10}(\mathrm{CMRR}).
+\end{aligned}
+\end{equation}
+
+\reportheading{四、Multisim 14.3 镜像对称电路搭建与系统仿真}
+在 NI Multisim 14.3 中按完全镜像对称、零交叉正交规范搭建 $V_3$ 恒流源与 $R_{e1}=10\,\mathrm{k}\Omega$ 两种尾部电路（图 2），器件采用匹配 2N2222A 模型（$\beta_F=255,V_{AF}=74\,\mathrm{V},I_S=1.434\times 10^{-14}\,\mathrm{A}$），$R_p=500\,\Omega$ 置中点（$R_{p1}=R_{p2}=250\,\Omega$），基极接地电阻 $R_{b1}=R_{b2}=510\,\Omega$，双电源 $\pm 12\,\mathrm{V}$。共完成 12 组对称直流工况、8 组 $1\%$ 负载失配直流工况（含差模与共模）以及 2 组 $1\,\mathrm{kHz}$ 交流单端瞬态仿真。
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.8cm,keepaspectratio]{../03_Simulation/figures/Lab3_V3_DC_Zero_sch.png}
+\caption{$V_3$ 恒流源尾部镜像对称电路}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.8cm,keepaspectratio]{../03_Simulation/figures/Lab3_Re1_DC_Zero_sch.png}
+\caption{$R_{e1}=10\,\mathrm{k}\Omega$ 尾电阻镜像对称电路}
+\end{subfigure}
+\caption{实验三两种尾部结构的 Multisim 镜像对称原理图（零交叉正交布线）}
+\end{figure}
+
+\reportsubheading{1、对称电路 12 组直流工况与单端/双端对比}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{对称模型下 12 组直流工作点、差模与共模 Multisim 仿真结果}
+\begin{tabular}{llrrrrr}\toprule
+尾部结构 & 输入工况 $U_{i1}/U_{i2}$ (V) & $U_{C1}/\mathrm{V}$ & $U_{C2}/\mathrm{V}$ & $U_{od}/\mathrm{V}$ & $U_{E1}/\mathrm{V}$ & $U_{\mathrm{TAIL}}/\mathrm{V}$\\\midrule
+$V_3$ 恒流源 & 零输入 $0.0 / 0.0$ & 6.2608 & 6.2608 & $+0.0000$ & $-0.6294$ & $-0.7734$\\
+$V_3$ 恒流源 & 双端正差模 $+0.1 / -0.1$ & 2.9891 & 9.5337 & $-6.5446$ & $-0.5422$ & $-0.7683$\\
+$V_3$ 恒流源 & 双端反差模 $-0.1 / +0.1$ & 9.5337 & 2.9891 & $+6.5446$ & $-0.7064$ & $-0.7683$\\
+$V_3$ 恒流源 & 单端差模 $+0.2 / 0.0$ & 2.9890 & 9.5335 & $-6.5445$ & $-0.4422$ & $-0.6683$\\
+$V_3$ 恒流源 & 正共模 $+0.1 / +0.1$ & 6.2607 & 6.2607 & $+0.0000$ & $-0.5294$ & $-0.6734$\\
+$V_3$ 恒流源 & 负共模 $-0.1 / -0.1$ & 6.2610 & 6.2610 & $+0.0000$ & $-0.7293$ & $-0.8733$\\\midrule
+$R_{e1}$ 尾电阻 & 零输入 $0.0 / 0.0$ & 6.4048 & 6.4048 & $+0.0000$ & $-0.6287$ & $-0.7690$\\
+$R_{e1}$ 尾电阻 & 双端正差模 $+0.1 / -0.1$ & 3.1475 & 9.6579 & $-6.5103$ & $-0.5417$ & $-0.7638$\\
+$R_{e1}$ 尾电阻 & 双端反差模 $-0.1 / +0.1$ & 9.6579 & 3.1475 & $+6.5103$ & $-0.7051$ & $-0.7638$\\
+$R_{e1}$ 尾电阻 & 单端差模 $+0.2 / 0.0$ & 3.0925 & 9.6149 & $-6.5223$ & $-0.4419$ & $-0.6654$\\
+$R_{e1}$ 尾电阻 & 正共模 $+0.1 / +0.1$ & 6.3557 & 6.3557 & $+0.0000$ & $-0.5289$ & $-0.6706$\\
+$R_{e1}$ 尾电阻 & 负共模 $-0.1 / -0.1$ & 6.4538 & 6.4538 & $+0.0000$ & $-0.7284$ & $-0.8675$\\\bottomrule
+\end{tabular}
+\end{table}
+
+由表 1 导出关键定量规律：
+\begin{enumerate}
+\item \textbf{静态工作点与差模增益}：$V_3$ 尾静态 $I_{E3}=1.156\,\mathrm{mA},I_{C1}=I_{C2}=0.574\,\mathrm{mA},U_{B3}=-7.884\,\mathrm{V},U_{E3}=-8.532\,\mathrm{V}$；$R_{e1}$ 尾 $I_{\mathrm{tail}}=1.123\,\mathrm{mA},I_{C1}=I_{C2}=0.560\,\mathrm{mA}$。两者双端差模增益分别为 $A_{d,\mathrm{V3}}=-32.723$、$A_{d,R_e}=-32.552$（相差仅 $0.52\%$），单端差模增益精确等于双端一半（$-16.362$ 与 $-16.276$）。
+\item \textbf{单端共模抑制的压倒性优势}：纯对称下双端共模输出恒为零，但单端集电极 $U_{C1}$ 对 $\pm 0.1\,\mathrm{V}$ 共模的响应差异悬殊——$R_{e1}$ 尾 $A_{c1}=-0.4903$（与理论 $-R_c/(2R_{e1})=-0.50$ 吻合，单端 $\mathrm{CMRR}=33.2$ 即 $30.42\,\mathrm{dB}$），而 $V_3$ 恒流源尾 $A_{c1}=-0.00140$（单端 $\mathrm{CMRR}=11689$ 即 $81.36\,\mathrm{dB}$），共模抑制能力提高 \textbf{350 倍}！
+\item \textbf{单端激励 $(+0.2,0)\,\mathrm{V}$ 与双端激励 $(+0.1,-0.1)\,\mathrm{V}$ 对照}：两者差模分量同为 $0.2\,\mathrm{V}$，前者含 $+0.1\,\mathrm{V}$ 共模分量。在 $V_3$ 尾下双端输出仅差 $+0.081\,\mathrm{mV}$，而在 $R_{e1}$ 尾下差 $-11.98\,\mathrm{mV}$，进一步印证恒流源尾对共模成分的强免疫力。
+\end{enumerate}
+
+\reportsubheading{2、$1\%$ 集电极负载失配下的完整双端 CMRR 仿真}
+将左管集电极电阻改为 $R_{c1}=10.1\,\mathrm{k}\Omega$（$+1\%$ 失配）、$R_{c2}=10.0\,\mathrm{k}\Omega$，在\textbf{同一失配模型}上完整运行零输入、正负共模与差模工况（表 2），避免跨模型拼接计算 CMRR。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{$R_{c1}$ 失配 $+1\%$（$10.1\,\mathrm{k}\Omega$ 对 $10\,\mathrm{k}\Omega$）时的双端零偏、共模斜率与同模型 CMRR}
+\begin{tabular}{llrrrr}\toprule
+尾部 & 工况 $U_{i1}/U_{i2}$ (V) & $U_{C1}/\mathrm{V}$ & $U_{C2}/\mathrm{V}$ & $U_{od}$ & 同模型导出指标\\\midrule
+$V_3$ & 零输入 $0/0$ & 6.20377 & 6.26052 & $-56.757\,\mathrm{mV}$ & 零偏 $-56.76\,\mathrm{mV}$\\
+$V_3$ & 正共模 $+0.1/+0.1$ & 6.20363 & 6.26038 & $-56.757\,\mathrm{mV}$ & $A_{c,\text{双}}=-6\times 10^{-6}$\\
+$V_3$ & 负共模 $-0.1/-0.1$ & 6.20391 & 6.26066 & $-56.756\,\mathrm{mV}$ & $A_{d,\text{双}}=-32.885$\\
+$V_3$ & 差模 $+0.1/-0.1$ & 2.89948 & 9.53320 & $-6.6337\,\mathrm{V}$ & $\mathrm{CMRR}\gg 10^5$（受数值精度限）\\\midrule
+$R_{e1}$ & 零输入 $0/0$ & 6.34912 & 6.40446 & $-55.337\,\mathrm{mV}$ & 零偏 $-55.34\,\mathrm{mV}$\\
+$R_{e1}$ & 正共模 $+0.1/+0.1$ & 6.29960 & 6.35542 & $-55.820\,\mathrm{mV}$ & $A_{c,\text{双}}=-0.004828$\\
+$R_{e1}$ & 负共模 $-0.1/-0.1$ & 6.39864 & 6.45349 & $-54.854\,\mathrm{mV}$ & $A_{d,\text{双}}=-32.713$\\
+$R_{e1}$ & 差模 $+0.1/-0.1$ & 3.05950 & 9.65741 & $-6.5979\,\mathrm{V}$ & $\mathrm{CMRR}=6775$（$76.62\,\mathrm{dB}$）\\\bottomrule
+\end{tabular}
+\end{table}
+由表 2 可清晰区分\textbf{静态零偏}与\textbf{共模传输斜率}：$1\%$ 电阻失配在两种尾部下均产生约 $-55\,\mathrm{mV}$ 静态零偏（与硬件实测共模读数量级吻合），但在 $\pm 0.1\,\mathrm{V}$ 共模变化下，$R_{e1}$ 尾输出漂移 $0.966\,\mathrm{mV}$（$A_{c,\text{双}}=-4.83\times 10^{-3}$），而 $V_3$ 恒流源尾几乎完全不变（$<0.01\,\mathrm{mV}$），直观揭示了恒流源与元件匹配对双端 CMRR 的协同机理。
+
+\reportsubheading{3、$1\,\mathrm{kHz}$ 交流单端输入、单端输出仿真（计入 $50\,\Omega$ 信号源内阻）}
+为严格还原实验台 AFG1022（高阻挡设定 $150\,\mathrm{mV_{pp}}$、内阻 $50\,\Omega$）接入板端 $R_{b1}=510\,\Omega$ 的分压机制，在仿真中显式串入 $R_s=50\,\Omega$（理论分压 $150\times\frac{510}{50+510}=136.6\,\mathrm{mV_{pp}}$），得到图 3 与表 3 结果。仿真板端输入 $U_{i1}=136.41\,\mathrm{mV_{pp}}$、单端输出 $U_{o1}=2.2657\,\mathrm{V_{pp}}$（$A_{u1}=-16.610$），与硬件示波器实测 $136.2\,\mathrm{mV_{pp}}$、$2.265\,\mathrm{V_{pp}}$（$-16.63$）吻合度达 \textbf{$0.12\%$}！
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{$1\,\mathrm{kHz}$ 交流单端激励 Multisim 仿真结果（$U_s=150\,\mathrm{mV_{pp}},R_s=50\,\Omega,R_{b1}=510\,\Omega$）}
+\begin{tabular}{lrrrr}\toprule
+尾部结构 & 源电压 $U_{s,\mathrm{pp}}/\mathrm{mV}$ & 板端 $U_{i1,\mathrm{pp}}/\mathrm{mV}$ & 单端输出 $U_{o1,\mathrm{pp}}/\mathrm{V}$ & 单端增益 $A_{u1}$\\\midrule
+$V_3$ 恒流源 & 149.82 & 136.41 & 2.2657 & $-16.610$\\
+$R_{e1}=10\,\mathrm{k}\Omega$ 尾电阻 & 149.82 & 136.40 & 2.2904 & $-16.791$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab3_V3_AC_1kHz_sch.png}
+\caption{$V_3$ 恒流源单端交流仿真原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab3_V3_AC_1kHz_osc.png}
+\caption{$V_3$ 尾单端输入/输出反相波形}
+\end{subfigure}\\[0.4em]
+\begin{subfigure}{0.53\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab3_Re1_AC_1kHz_sch.png}
+\caption{$R_{e1}$ 尾电阻单端交流仿真原理图}
+\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../03_Simulation/figures/Lab3_Re1_AC_1kHz_osc.png}
+\caption{$R_{e1}$ 尾单端输入/输出反相波形}
+\end{subfigure}
+\caption{实验三 $1\,\mathrm{kHz}$ 单端交流激励 Multisim 原理图与示波器波形（红：$U_{i1}$，蓝：$U_{o1}$）}
+\end{figure}
+
+\reportheading{五、硬件实验数据记录与现场照片}
+\reportsubheading{1、三极管二极管挡检查与静态工作点实测}
+通电前用万用表二极管挡检查 $V_1,V_2,V_3$（9013），18 组在路读数见表 4：三管 B--E、B--C 正向压降高度一致（$0.704\text{--}0.706\,\mathrm{V}$），反向均为 OL，C--E 方向部分非 OL 读数为板载外围电阻通路所致，器件均完好。
+
+\begin{table}[H]\centering\footnotesize
+\caption{三只 9013 三极管二极管挡在路检查表（18 组读数）}
+\begin{tabular}{lrrrrrr}\toprule
+晶体管 & B--E（正） & B--C（正） & E--B（反） & C--B（反） & C--E（在路） & E--C（在路）\\\midrule
+$V_1$ & 0.705 V & 0.704 V & OL & OL & 2.897 V & OL\\
+$V_2$ & 0.706 V & 0.705 V & OL & OL & 2.890 V & OL\\
+$V_3$ & 0.705 V & 0.705 V & OL & OL & OL & 1.385 V\\\bottomrule
+\end{tabular}
+\end{table}
+
+采用两路外接稳压电源隔离串联提供 $+12.04\,\mathrm{V}$ 与 $-12.03\,\mathrm{V}$ 供电，精细调节 $R_p$ 完成零输入调零后（$R_{e1}$ 尾双端残压 $+0.10\,\mathrm{mV}$，$V_3$ 尾 $-4.6\,\mathrm{mV}$，均满足 $|U_{od}(0)|\le 5\,\mathrm{mV}$ 课堂要求），测得全部 18 组静态电位见表 5（对应教材表 5.6.2）。
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{两种尾部结构静态工作点实测表（对应教材表 5.6.2）}
+\begin{tabular}{llrrrrrr}\toprule
+尾部 & 器件 & $U_{BQ}/\mathrm{V}$ & $U_{CQ}/\mathrm{V}$ & $U_{EQ}/\mathrm{V}$ & $U_{BEQ}/\mathrm{V}$ & $U_{CEQ}/\mathrm{V}$ & $I_{CQ}/\mathrm{mA}$\\\midrule
+$R_{e1}$ 尾 & $V_1$ & $+0.0006$ & 6.39 & $-0.576$ & 0.577 & 6.966 & 0.565\\
+$R_{e1}$ 尾 & $V_2$ & $+0.0000$ & 6.39 & $-0.577$ & 0.577 & 6.967 & 0.565\\
+$R_{e1}$ 尾 & $V_3$（未接入） & $-10.60$ & $-11.25$ & $-11.25$ & 0.65 & 0.00 & ---\\\midrule
+$V_3$ 恒流源 & $V_1$ & $+0.0004$ & 6.22 & $-0.579$ & 0.579 & 6.799 & 0.582\\
+$V_3$ 恒流源 & $V_2$ & $+0.0000$ & 6.22 & $-0.579$ & 0.579 & 6.799 & 0.582\\
+$V_3$ 恒流源 & $V_3$（接入） & $-7.90$ & $-0.727$ & $-8.50$ & 0.60 & 7.773 & 1.177\\\bottomrule
+\end{tabular}
+\end{table}
+
+\reportsubheading{2、直流差模、共模及交流单端实测表（补齐单双端增益与 CMRR）}
+按教材表 5.6.3、表 5.6.4、表 5.6.5 及课堂要求，将所有实测电压及完整导出的单端增益 $A_{d1},A_{d2},A_{c1},A_{c2}$、双端增益 $A_{d,\text{双}},A_{c,\text{双}}$ 及 CMRR 列于表 6 至表 8，现场实拍照片见图 4 与图 5。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
+\caption{直流差模双端与单端输入电压放大倍数实测表（对应课件表 4.6.2 / 4.6.3）}
+\begin{tabular}{llrrrrrr}\toprule
+输入 $(U_{i1},U_{i2})$ & 尾部 & $U_{C1}/\mathrm{V}$ & $U_{C2}/\mathrm{V}$ & $U_{od}/\mathrm{V}$ & $A_{d1}$ & $A_{d2}$ & $A_{d,\text{双}}$\\\midrule
+$(+0.1,-0.1)\,\mathrm{V}$ & $V_3$ & 2.95 & 9.52 & $-6.56$ & $-16.35$ & $+16.50$ & $-32.78$\\
+$(+0.1,-0.1)\,\mathrm{V}$ & $R_{e1}$ & 3.15 & 9.69 & $-6.52$ & $-16.20$ & $+16.50$ & $-32.60$\\
+$(+0.2,\,0.0)\,\mathrm{V}$ & $V_3$ & 2.95 & 9.53 & $-6.57$ & $-16.35$ & $+16.55$ & $-32.83$\\
+$(+0.2,\,0.0)\,\mathrm{V}$ & $R_{e1}$ & 3.13 & 9.61 & $-6.48$ & $-16.30$ & $+16.10$ & $-32.40$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\caption{直流共模电压放大倍数与 CMRR 实测表（对应课件表 4.6.4，中心差分法）}
+\begin{tabular}{llrrrrrrr}\toprule
+输入 $(U_{i1},U_{i2})$ & 尾部 & $U_{C1}$/V & $U_{C2}$/V & $U_{od}$/mV & $A_{c1}^{\pm}$ & $A_{c2}^{\pm}$ & $A_{c,\text{双}}^{\pm}$ & 单端 / 双端 CMRR\\\midrule
+$(+0.1,+0.1)\,\mathrm{V}$ & $V_3$ & 6.21 & 6.27 & $-55.8$ & $-0.05$ & $0.00$ & $-0.0505$ & 单端 $\ge 327$（$50.3\,\mathrm{dB}$）\\
+$(-0.1,-0.1)\,\mathrm{V}$ & $V_3$ & 6.22 & 6.27 & $-45.7$ & \multicolumn{3}{c}{（$\Delta U_{od}=-10.1\,\mathrm{mV}$）} & 双端表观 $649$（$56.25\,\mathrm{dB}$）\\\midrule
+$(+0.1,+0.1)\,\mathrm{V}$ & $R_{e1}$ & 6.35 & 6.41 & $-53.3$ & $-0.50$ & $-0.45$ & $-0.0150$ & 单端 $34.4$（$30.73\,\mathrm{dB}$）\\
+$(-0.1,-0.1)\,\mathrm{V}$ & $R_{e1}$ & 6.45 & 6.50 & $-50.3$ & \multicolumn{3}{c}{（受零漂与分辨率影响）} & 双端表观不作定值外推\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{交流 $1\,\mathrm{kHz}$ 单端输入、单端输出实测表（对应教材表 5.6.5，Tektronix TBS1102C）}
+\begin{tabular}{lrrr}\toprule
+测试项目 & 输入 CH1（板端 $U_{i1}$） & 输出 CH2（集电极 $U_{o1}$） & 交流增益 $A_{u1}$\\\midrule
+峰峰值（源设 $150\,\mathrm{mV_{pp}}$） & $136.2\,\mathrm{mV_{pp}}$ & $2.265\,\mathrm{V_{pp}}$ & $-16.63$（反相）\\
+频率 / 周期（交流耦合） & $1.002\,\mathrm{kHz}$ & $1.001\,\mathrm{kHz}$ / $998.5\,\mu\mathrm{s}$ & ---\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.32\linewidth}\centering
+\rotatebox{90}{\includegraphics[height=4.2cm,width=4.4cm,keepaspectratio]{../01_Raw_Data/Photos/1000122563.jpg}}
+\caption{$R_{e1}$ 尾调零（$-000.1\,\mathrm{mV}$）}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{../01_Raw_Data/Photos/1000122566.jpg}
+\caption{$V_3$ 尾调零（$-004.6\,\mathrm{mV}$）}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{../01_Raw_Data/Photos/1000122569.jpg}
+\caption{$V_3$ 尾双端差模（$-06.56\,\mathrm{V}$）}
+\end{subfigure}
+\caption{实验三静态调零与直流双端差模实测现场记录}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{0.56\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../01_Raw_Data/Photos/1000122570.jpg}
+\caption{交流单端实测波形（CH1：$136.2\,\mathrm{mV_{pp}}$，CH2：$2.265\,\mathrm{V_{pp}},1.001\,\mathrm{kHz}$）}
+\end{subfigure}\hfill
+\begin{subfigure}{0.41\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{../01_Raw_Data/Photos/1000122571.jpg}
+\caption{测试全景（AFG1022 高阻设 $150\,\mathrm{mV_{pp}},1\,\mathrm{kHz}$）}
+\end{subfigure}
+\caption{实验三交流单端输入/输出实测示波器与仪器台架照片}
+\end{figure}
+
+\reportheading{六、实验结果综合分析与对照}
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
+\caption{理论、Multisim 仿真与硬件实测核心指标综合对照}
+\begin{tabular}{lrrrr}\toprule
+对比指标 & 理论估算 & Multisim 仿真 & 硬件实测 & 相对仿真偏差\\\midrule
+$V_3$ 尾静态 $U_{CQ1}/U_{CQ2}$ (V) & 6.20 & 6.261 & 6.22 & $-0.65\%$\\
+$R_{e1}$ 尾静态 $U_{CQ1}/U_{CQ2}$ (V) & 6.38 & 6.405 & 6.39 & $-0.23\%$\\
+$V_3$ 尾双端差模 $A_{d,\text{双}}$ & $-33.2$ & $-32.72$ & $-32.78$ & $+0.18\%$\\
+$R_{e1}$ 尾双端差模 $A_{d,\text{双}}$ & $-32.9$ & $-32.55$ & $-32.60$ & $+0.15\%$\\
+$V_3$ 尾单端共模 $A_{c1}^{\pm}$ & $\approx 0$ & $-0.0014$ & $-0.05$（分辨率限） & ---\\
+$R_{e1}$ 尾单端共模 $A_{c1}^{\pm}$ & $-0.500$ & $-0.490$ & $-0.475$（均值） & $-3.1\%$\\
+交流单端输入 $U_{i1,\mathrm{pp}}$ (mV) & 136.6 & 136.41 & 136.2 & $-0.15\%$\\
+交流单端增益 $A_{u1}$ & $-16.6$ & $-16.61$ & $-16.63$ & $+0.12\%$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{单端输出与双端输出的严格 2 倍关系}：在同一组直流差模表 6 中，$V_3$ 尾 $A_{d1}=-16.35,A_{d2}=+16.50,A_{d,\text{双}}=-32.78$，$R_{e1}$ 尾 $A_{d1}=-16.20,A_{d2}=+16.50,A_{d,\text{双}}=-32.60$，严格验证了 $|A_{d,\text{双}}|\approx 2|A_{d1}|=2|A_{d2}|$；且交流单端实测 $A_{u1}=-16.63$ 与直流单端一致。
+\item \textbf{恒流源尾对比公共尾电阻的实测铁证}：虽然双端差模增益几乎相等（$-32.78$ 对 $-32.60$），但在单端共模激励下，$R_{e1}$ 尾实测 $A_{c1}^{\pm}=-0.50,A_{c2}^{\pm}=-0.45$（均值 $-0.475$，单端 $\mathrm{CMRR}\approx 34.4=30.7\,\mathrm{dB}$），而换接 $V_3$ 恒流源后 $U_{C1}$ 仅变动 $0.01\,\mathrm{V}$、$U_{C2}$ 读数不变（单端 $\mathrm{CMRR}\ge 327=50.3\,\mathrm{dB}$），单端共模抑制能力提升逾一个数量级。双端实测因零漂及 $10\,\mathrm{mV}$ 级失配偏移，$V_3$ 尾表观双端 $\mathrm{CMRR}=|{-32.78}/{-0.0505}|\approx 649$（$56.25\,\mathrm{dB}$）。
+\item \textbf{单端与双端差模激励对比}：保持 $U_{id}=0.2\,\mathrm{V}$，由 $(+0.1,-0.1)\,\mathrm{V}$ 改为 $(+0.2,0)\,\mathrm{V}$ 引入 $+0.1\,\mathrm{V}$ 共模成分后，$V_3$ 尾双端输出仅变动 $10\,\mathrm{mV}$，而 $R_{e1}$ 尾变动达 $40\,\mathrm{mV}$，说明恒流源尾部能显著减小共模电位偏移对差模输出的影响。
+\end{enumerate}
+
+\reportheading{七、教材思考题解答}
+\reportsubheading{1、（教材 P97 第 1 题）差动直流放大器的优点是什么？缺点是什么？}
+\begin{itemize}
+\item \textbf{主要优点}：（1）\textbf{极强的零点漂移与共模干扰抑制能力}：对称双管结构与高阻恒流源尾部使温度漂移、电源波动及工频干扰作为共模信号在双端输出中相互抵消；（2）\textbf{支持直流及极低频直接耦合放大}，无需大容量耦合电容，极易集成化；（3）具备双端/单端灵活输入输出形式，静态工作点稳定性高。
+\item \textbf{主要缺点}：（1）\textbf{元件成倍增加且对对称匹配度要求苛刻}（本实验 1\% 电阻失配即带来约 $55\,\mathrm{mV}$ 零偏），分立元件难以做到完全一致，常需增设调零电位器；（2）通常需要正负双电源供电以兼顾零输入静态工作点与共模输入范围；（3）静态功耗约为单管电路的两倍，单端输出时差模电压增益仅为双端输出的一半。
+\end{itemize}
+
+\reportsubheading{2、（教材 P97 第 2 题）共模抑制比 CMRR 的物理意义是什么？实际中差动直流放大器有什么作用？}
+\begin{itemize}
+\item \textbf{CMRR 的物理意义}：$\mathrm{CMRR}=|A_{ud}/A_{uc}|$（分贝形式为 $20\log_{10}\mathrm{CMRR}$）定量刻画差动放大器\textbf{“放大有用差模信号、抑制无用共模信号”的相对分辨能力}。CMRR 越大，说明相同幅度的共模干扰或温漂在输出端折算的等效误差越小，电路抗干扰与抗零漂性能越优良。
+\item \textbf{实际工程作用}：（1）在电桥传感器（应变片、热电偶、压力传感器）及生物医学微弱信号（心电 ECG、脑电 EEG）采集中，从高达数伏的工频共模噪声背景里精准提取微伏至毫伏级的微弱差分信号；（2）作为高精度直流放大器、仪器仪表放大器及多级直接耦合放大器的低漂移前置输入级；（3）用于比较器、模拟乘法器及高速差分总线接口（消除地环路干扰与电磁耦合噪声）。
+\end{itemize}
+
+\reportsubheading{3、（教材 P97 第 3 题）为什么大量的模拟运算放大器集成电路中都采用差动直流放大器的电路结构？}
+\begin{enumerate}
+\item \textbf{硅片工艺天然契合对称与热耦合}：集成电路难以制造大容量隔直耦合电容，只能采用直接耦合；而同一硅片上紧邻光刻生成的差分对管具有几乎一致的 $\beta,V_{BE}$ 参数和相同的温度环境，使温度漂移高度共模化并被双端抵消，完美克服直接耦合放大器的零漂难题。
+\item \textbf{天然实现同相/反相双输入端口}：运放的核心功能是对 $(u_+-u_-)$ 进行高增益差分放大以支持各类深度负反馈组态，差动输入级直接提供对称的高阻双输入端与极高 CMRR。
+\item \textbf{便于配合有源负载与电流镜提升增益}：集成电路中易于用晶体管恒流源和电流镜作为差动级的尾源与有源负载，既能省去大阻值电阻占用芯片面积，又能以极少级数获得极高开环增益与稳定直流偏置。
+\end{enumerate}
+
+\reportheading{八、实验总结}
+本实验完成了差动直流放大器的 $\pm 12\,\mathrm{V}$ 串联双电源搭建、三管 9013 检测、双尾部调零与 18 组静态电位测试、直流差模/共模双单端增益实测及 $1\,\mathrm{kHz}$ 交流单端实测，并配合 22 组零交叉镜像对称 Multisim 14.3 仿真进行了全面对照。结果定量证实了双端输出差模增益为单端输出的 2 倍（$-32.78$ 对 $-16.35/-16.63$）、$V_3$ 恒流源尾部较 $R_{e1}$ 尾电阻使单端共模抑制能力提升逾一个数量级（仿真达 350 倍），以及信号源 $50\,\Omega$ 内阻与 $510\,\Omega$ 基极电阻的分压规律（仿真与实测误差仅 $0.12\%$）。
+\end{document}

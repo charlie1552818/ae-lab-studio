@@ -1,0 +1,374 @@
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+% 实验 5 正式实验报告，采用 XeLaTeX 编译
+\usepackage{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist{itemsep=1.5pt,parsep=0pt,topsep=3pt}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{labelsep=space,font=small}
+\captionsetup[subfigure]{labelsep=space,font=footnotesize,justification=centering}
+\geometry{a4paper,left=3.175cm,right=3.175cm,top=2.54cm,bottom=2.54cm}
+\graphicspath{{build/assets/}{../Sim_Clean_20261220/}}
+\setCJKmainfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setCJKsansfont[AutoFakeBold=2]{FZXiaoBiaoSong-B05S}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\linespread{1.19}
+\pagestyle{plain}
+
+\newcommand{\reportheading}[1]{%
+  \par\vspace{0.45em}\penalty-100\noindent{\bfseries\zihao{4}#1}\par\nobreak\vspace{0.35em}\nobreak%
+}
+\newcommand{\reportsubheading}[1]{%
+  \par\vspace{0.35em}\penalty-100\noindent{\bfseries\zihao{-4}#1}\par\nobreak\vspace{0.25em}\nobreak%
+}
+\newcommand{\coverfill}[1]{%
+  \underline{\makebox[7.1cm][l]{\hspace{0.35em}#1}}%
+}
+
+\begin{document}
+% -------------------- 封面 --------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.15cm}
+\noindent\includegraphics[width=2.22cm]{image2.jpeg}
+\vspace{0.2cm}
+\begin{center}
+  \includegraphics[width=12cm]{image1.jpeg}
+\end{center}
+\vspace{1.5cm}
+\begin{center}
+  {\bfseries\zihao{2}实验5\\[0.45em]集成运放的综合运用：\\[0.35em]波形变换电路的设计}
+\end{center}
+\vspace{1.2cm}
+\begin{center}
+{\zihao{-3}\bfseries
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}r@{\hspace{0.75em}}l@{}}
+课\hspace{1.1em}程： & \coverfill{模拟电子技术实验}\\
+学\hspace{1.1em}院： & \coverfill{自动化学院}\\
+专业班级： & \coverfill{25 级自动化创新班}\\
+姓\hspace{1.1em}名： & \coverfill{陈汉理}\\
+学\hspace{1.1em}号： & \coverfill{3125000866}\\
+指导老师： & \coverfill{杨健}
+\end{tabular}
+}
+\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+
+\begin{center}
+{\bfseries\zihao{3}实验五\hspace{0.5em}集成运放的综合运用：波形变换电路的设计}
+\end{center}
+
+\reportheading{一、实验目的}
+\begin{enumerate}
+\item 了解通用型集成运算放大器的外特性、内部饱和限幅与压摆率等关键电气参数。
+\item 掌握集成运算放大器的线性应用电路与非线性应用电路的拓扑组成、数学建模方法及工作原理，包括同相与反相求和放大电路、实用有源积分电路以及过零电压比较器。
+\item 掌握多级波形变换电路的总体方案设计、分步仿真、整机级联调试、级间负载效应分析与示波器极值测量方法，完成实验室实物搭接前的完整仿真设计准备。
+\end{enumerate}
+
+\reportheading{二、实验仪器及器件}
+\begin{itemize}
+\item \textbf{信号与电源设备}：双路直流稳压电源，固定输出 $+12\,\mathrm{V}$ 与 $-12\,\mathrm{V}$ 双电源轨；函数信号发生器，提供幅值 $3\,\mathrm{V}$、峰峰值 $6\,\mathrm{V}$、频率 $1\,\mathrm{kHz}$ 的标准正弦波激励信号。
+\item \textbf{测量仪器与仿真环境}：数字万用表、双踪或多通道数字示波器以及 NI Multisim 14.3 电子电路仿真软件。
+\item \textbf{实验平台与核心器件}：\texttt{MK-3A} 运放综合实验模块板，含 3 路 DIP-8 运放插座、$\pm 12\,\mathrm{V}$ 电源指示、两只 $100\,\mathrm{k}\Omega$ 电位器 \texttt{RP1} 与 \texttt{RP2}、一只标称 $6\,\mathrm{V}$ 双向稳压管及标称阻容元件；\texttt{ZYMNX-1} 模拟电路实验箱，提供设计实验区的 2 个 8 脚 DIP 插座和 1 个 14 脚 DIP 插座；4 片通用型集成运放 \texttt{UA741CD}；实验室常备的 2 只标称 $5.1\,\mathrm{V}$ 单向稳压管 \texttt{1N4733A}，以及碳膜电阻与薄膜电容若干。
+\end{itemize}
+
+\reportheading{三、实验原理}
+\reportsubheading{1、运算放大器的外特性}
+通用型集成运算放大器是一种高增益直接耦合差动放大器件，以实验室常用的 \texttt{UA741CD} 为例，其主要外特性包括：开环差模电压放大倍数 $A_{od}\approx 2\times 10^5$、差模输入电阻 $r_{id}\approx 2\,\mathrm{M}\Omega$、开环输出电阻 $r_o\approx 75\text{--}150\,\Omega$、单位增益带宽约 $1\,\mathrm{MHz}$、转换速率即压摆率 $\mathrm{SR}\approx 0.5\,\mathrm{V/\mu s}$。在 $\pm 12\,\mathrm{V}$ 双电源供电下，受内部输出级晶体管饱和压降限制，最大不失真输出电压摆幅为 $\pm U_{\mathrm{om}}\approx \pm 10.0\,\mathrm{V}$。
+
+根据外部反馈条件，运放工作在两个基本区域：引入深度电压负反馈时，运放进入\textbf{线性工作区}，满足“虚短”关系 $u_+ \approx u_-$ 与“虚断”关系 $i_+ \approx i_- \approx 0$；处于开环或引入正反馈时，运放进入\textbf{非线性工作区}，输出电压迅速翻转并饱和在 $+U_{\mathrm{om}}$ 或 $-U_{\mathrm{om}}$，此时不再满足虚短，但输入端仍满足高阻虚断近似。
+
+\reportsubheading{2、运算放大器的线性应用电路}
+\begin{enumerate}
+\item \textbf{同相比例与求和电平搬移电路}：多个电压信号分别经电阻接入运放同相端，利用叠加定理求得同相端电位 $u_+$，再由反相端电阻 $R_6,R_7$ 构成同相比例放大器，输出电压满足
+\begin{equation}
+u_o = \left(1+\frac{R_7}{R_6}\right)\left(\frac{R_5}{R_4+R_5}u_{i1}+\frac{R_4}{R_4+R_5}u_{i2}\right).
+\end{equation}
+该结构输入电阻较高、输出信号与输入信号同相，适合在不倒相的前提下对双向方波同步完成比例缩放与正向直流电平抬高。
+\item \textbf{反相求和电平搬移电路}：输入信号与固定直流参考电压分别经电阻接入反相端，同相端经平衡电阻接地，反相端为虚地。由节点电流方程可得
+\begin{equation}
+u_o = -\left(\frac{R_{13}}{R_{11}}u_{i1}+\frac{R_{13}}{R_{12}}u_{i2}\right).
+\end{equation}
+将固定负电源 $-12\,\mathrm{V}$ 作为 $u_{i2}$ 接入即可在输出端产生精确稳定的正向直流偏置，同时将交流分量倒相，用于反转积分器的三角波斜率。
+\item \textbf{实用有源积分电路}：将电阻 $R_8$ 接在反相输入端、电容 $C_1$ 跨接于输出端与反相端之间构成反相积分器。对于理想积分器，输入端微小失调电压、偏置电流或方波占空比误差都会随时间持续累积，使输出迅速饱和。在 $C_1$ 两端并联直流稳定电阻 $R_{10}$ 后，低频直流放大倍数被限制为 $-R_{10}/R_8$，彻底消除直流积分漂移；只要满足时间常数 $\tau_{\mathrm{DC}} = R_{10}C_1 \gg T/2$，对周期为 $T$、幅值为 $\pm U_{o1}$ 的对称方波，稳态三角波单峰值严格满足
+\begin{equation}
+U_{\mathrm{mid,pk}} = U_{o1}\cdot\frac{R_{10}}{R_8}\tanh\!\left(\frac{T}{4R_{10}C_1}\right)
+\approx \frac{U_{o1}T}{4R_8C_1}\left[1-\frac{1}{3}\left(\frac{T}{4R_{10}C_1}\right)^2\right].
+\end{equation}
+\end{enumerate}
+
+\reportsubheading{3、运算放大器的非线性应用电路}
+运放开环工作构成同相过零电压比较器时，同相端接输入正弦波 $u_i$，反相端经平衡电阻接地作为 $0\,\mathrm{V}$ 参考电平。当 $u_i > 0$ 时运放输出正饱和电压 $+U_{\mathrm{om}}$；当 $u_i < 0$ 时输出负饱和电压 $-U_{\mathrm{om}}$。由于不同运放芯片的 $\pm U_{\mathrm{om}}$ 存在离散性且随电源电压波动，实际工程中在运放输出端串联限流电阻 $R_3$ 并对地接入两只反向串联的稳压管 \texttt{DZ1}、\texttt{DZ2} 进行双向稳压限幅。在任一半周期内，一只稳压管工作于反向击穿区且压降为 $U_Z$，另一只处于正向导通区且压降为 $U_F$，从而把输出方波高、低电平精确钳位在
+\begin{equation}
+U_{o1,H} = +(U_Z+U_F),\qquad U_{o1,L} = -(U_Z+U_F).
+\end{equation}
+设计限流电阻 $R_3$ 时，必须保证在接入后级负载之后，流经稳压管的剩余电流仍高于最小稳定电流 $I_{Z\min}$，同时不超过运放最大输出电流与稳压管额定功耗。
+
+\reportheading{四、实验设计任务、方案对比与元件清单}
+\reportsubheading{1、波形变换指标分解}
+依据课程课件第 6 页给定的四通道示波器参考波形与课堂要求，整套电路在固定 $\pm 12\,\mathrm{V}$ 双电源供电下，输入频率 $f=1\,\mathrm{kHz}$、峰值为 $\pm 3\,\mathrm{V}$ 的标准正弦波 $u_i$，同步产生三路不同形态与电平的输出波形，具体指标与课件参考值对照列于表 1。需要说明的是，课件文件夹中缺失第 5 页文字指标页，设计指标全部由第 6 页四通道示波器游标读数及教师通知精确还原；同时按课程进度安排，当前报告聚焦完整电路设计、理论分析与 Multisim 14.3 仿真验证，后续 6 学时课堂实物测试数据可在搭接完成后直接补入。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.0pt}
+\caption{实验五四路波形设计指标与课件第 6 页参考示波器游标读数对照表}
+\begin{tabularx}{\linewidth}{@{}lllcc>{\raggedright\arraybackslash}X@{}}\toprule
+通道与节点 & 波形类型 & 设计目标 / $\mathrm{V}$ & 课件参考 Max / Min & 频率与占空比 & 相位关系要求\\\midrule
+Ch A / \texttt{IN} & 正弦波 $u_i$ & $-3.0\sim +3.0$ & $+2.985$ / $-2.850\,\mathrm{V}$ & $1\,\mathrm{kHz}$ 对称 & 相位基准 $0^\circ$\\
+Ch B / \texttt{UO1} & 双向方波 $u_{o1}$ & $-6.0\sim +6.0$ & $+5.987$ / $-6.173\,\mathrm{V}$ & $1\,\mathrm{kHz},50\%$ & 与 $u_i$ 同相\\
+Ch C / \texttt{UO2} & 单向方波 $u_{o2}$ & $0.0\sim +10.0$ & $+9.991$ / $-0.129\,\mathrm{V}$ & $1\,\mathrm{kHz},50\%$ & 与 $u_i,u_{o1}$ 同相\\
+Ch D / \texttt{UO3} & 单向三角波 $u_{o3}$ & $0.0\sim +6.0$ & $+5.953$ / $+0.040\,\mathrm{V}$ & $1\,\mathrm{kHz}$ 对称 & 正半周升、负半周降\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\reportsubheading{2、候选拓扑方案对比与最优方案选定}
+围绕四路波形的同步生成，比较了三种典型拓扑方案，性能与可行性对照见表 2。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
+\caption{波形变换电路三种候选设计方案综合对比表}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X@{}}\toprule
+方案名称 & 核心电路结构 & 主要优点 & 存在缺陷或取舍结论\\\midrule
+方案 A：调电源或外加偏置源法 & 调节运放正负电源电压得到 $\pm 6\,\mathrm{V}$ 或 $0\sim 10\,\mathrm{V}$ 饱和方波，直接串联直流源抬高电位 & 看似省去稳压管与加法运放级 & 违反 $\pm 12\,\mathrm{V}$ 固定供电规范；不同芯片饱和压降离散大；共地仪器易短路，不可采用\\\midrule
+方案 B：单向方波直接积分法 & 由第二级 $0\sim +10\,\mathrm{V}$ 单向方波经隔直电容耦合后送入积分器，再叠加偏置 & 似乎只需逐级串联连接 & 隔直电容充电时间长且在 $1\,\mathrm{kHz}$ 下存在明显波形顶降与相位超前；单向输入含 $+5\,\mathrm{V}$ 直流分量，直接直流积分会立即饱和\\\midrule
+\textbf{方案 C：四运放模块化并行支路方案} & 固定 $\pm 12\,\mathrm{V}$ 供电；\texttt{U1} 比较器加双 $5.1\,\mathrm{V}$ 稳压管得 $u_{o1}$；\texttt{U2} 同相求和得 $u_{o2}$；\texttt{U3} 对 $u_{o1}$ 有损积分加 \texttt{U4} 反相搬移得 $u_{o3}$ & 基准稳压精度高；积分输入直流均值为 $0\,\mathrm{V}$ 无漂移饱和；两输出级均深度负反馈低阻带载；与 \texttt{MK-3A} 和 \texttt{ZYMNX-1} 完全匹配 & 需用 4 片单运放或 1 片四运放，实验室板箱插座完全满足，\textbf{选定为最优方案}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+从系统框图角度看，方案 C 采用“一级非线性整形、两路并行线性变换”的模块化结构：输入正弦波 $u_i$ 经由 \texttt{U1} 与双向稳压限幅输出高稳定度双向方波 $u_{o1}$ 后，一路送入 \texttt{U2} 同相加法级输出 $0\sim +10\,\mathrm{V}$ 单向方波 $u_{o2}$，另一路送入 \texttt{U3} 反相实用积分器与 \texttt{U4} 反相直流偏置搬移级输出 $0\sim +6\,\mathrm{V}$ 单向三角波 $u_{o3}$。两路后级变换相互解耦、独立可调，现场调试时可以逐级验证定位问题。
+
+\reportsubheading{3、整机元件清单与实验室实物配置对应}
+综合 \texttt{MK-3A} 模板丝印器件表、\texttt{ZYMNX-1} 实验箱扩展插座及教师公布的 $5.1\,\mathrm{V}$ 与 $6.2\,\mathrm{V}$ 单稳管库存，整机元件清单及实验室搭接替代方式整理于表 3。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\caption{实验五完整级联电路元件参数清单及实验室硬件搭接对应表}
+\begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}\toprule
+位号 & 功能级 & 仿真取值 & 器件作用 & 实验室 \texttt{MK-3A} / \texttt{ZYMNX-1} 实现方式\\\midrule
+\texttt{U1}--\texttt{U4} & 四级运放 & \texttt{UA741CD} 4 片 & 比较、求和、积分、搬移 & \texttt{MK-3A} 3 路 8 脚插座加 \texttt{ZYMNX-1} 1 路 8 脚插座\\
+\texttt{DZ1,DZ2} & 第一级 & \texttt{1N4733A} 5.1\,V 2 只 & 反向串联实现 $\pm 6\,\mathrm{V}$ 限幅 & 实验室 5.1\,V 单稳管两只反向串联，也可用板载 6\,V 双稳管\\
+\texttt{R1,R2} & 第一级 & $10\,\mathrm{k}\Omega,10\,\mathrm{k}\Omega$ & 限流保护与偏置平衡 & 直接使用 \texttt{MK-3A} 板载 $10\,\mathrm{k}\Omega$ 电阻\\
+\texttt{R3} & 第一级 & $510\,\Omega$ & 限流并保证足够稳压电流 & 实验箱分立插孔区插接 $510\,\Omega$ 电阻\\
+\texttt{R4,R5} & 第二级 & $20\,\mathrm{k}\Omega,40\,\mathrm{k}\Omega$ & $u_{o1}$ 与 $+12\,\mathrm{V}$ 加权 & 板载 $20\,\mathrm{k}\Omega$，两只 $20\,\mathrm{k}\Omega$ 串联得 $40\,\mathrm{k}\Omega$\\
+\texttt{R6,R7} & 第二级 & $20\,\mathrm{k}\Omega,5\,\mathrm{k}\Omega$ & 设定同相增益 $1.25$ & 板载 $20\,\mathrm{k}\Omega$，两只 $10\,\mathrm{k}\Omega$ 并联得 $5\,\mathrm{k}\Omega$ 或用 $5.1\,\mathrm{k}\Omega$\\
+\texttt{R8,R9} & 第三级 & $4.8\,\mathrm{k}\Omega,4.7\,\mathrm{k}\Omega$ & 积分时间常数与平衡 & 板载 $9.1\,\mathrm{k}\Omega\parallel 10\,\mathrm{k}\Omega=4.76\,\mathrm{k}\Omega$ 或 $5.1\,\mathrm{k}\Omega$ 并 \texttt{RP2} 微调\\
+\texttt{C1,R10} & 第三级 & $100\,\mathrm{nF},51\,\mathrm{k}\Omega$ & 积分电容与直流稳定电阻 & 直接使用 \texttt{MK-3A} 板载 $100\,\mathrm{nF}$ 电容与 $51\,\mathrm{k}\Omega$ 电阻\\
+\texttt{R11,R13} & 第三级 & $10\,\mathrm{k}\Omega,10\,\mathrm{k}\Omega$ & $-1$ 倍斜率反转与求和 & 直接使用 \texttt{MK-3A} 板载 $10\,\mathrm{k}\Omega$ 电阻\\
+\texttt{R12,R14} & 第三级 & $41\,\mathrm{k}\Omega,4.7\,\mathrm{k}\Omega$ & 由 $-12\,\mathrm{V}$ 产生 $+2.93\,\mathrm{V}$ 偏置 & 用 \texttt{MK-3A} 电位器 \texttt{RP1} 调至 $40\text{--}41\,\mathrm{k}\Omega$ 精确归零谷值\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\reportheading{五、各级单元电路理论设计、参数依据与分步仿真}
+按照课件第 7 页第 2 条要求，在整机级联之前，首先在 NI Multisim 14.3 中对三个核心功能级分别建立独立测试工程，并利用示波器白底 \texttt{Reverse} 模式与 \texttt{DC} 耦合通过 \texttt{T1} 和 \texttt{T2} 游标直接读取波形最大值与最小值。全套原理图严格保持正交布线、没有不同网络导线交叉，且各关键网络导线配色与课件第 6 页示波器一致：输入正弦波 \texttt{IN} 为红色，双向方波 \texttt{UO1} 为品红色，单向方波 \texttt{UO2} 为绿色，单向三角波 \texttt{UO3} 为蓝色。
+
+\reportsubheading{1、第一级：同相过零电压比较与双向稳压限幅电路}
+\textbf{设计原理与参数依据}：将 $u_i=3\sin(2\pi\cdot 1000 t)\,\mathrm{V}$ 经 $R_1=10\,\mathrm{k}\Omega$ 接入 \texttt{U1} 同相端，反相端经 $R_2=10\,\mathrm{k}\Omega$ 接地。当 $u_i > 0$ 时 \texttt{U1} 输出正饱和电压 $U_{\mathrm{om}+}\approx +10.0\,\mathrm{V}$；当 $u_i < 0$ 时输出负饱和电压 $U_{\mathrm{om}-}\approx -10.0\,\mathrm{V}$，从而实现与输入正弦波同相的方波整形。稳压管型号选定实验室库存的 5.1\,V 单向稳压管 \texttt{1N4733A} 而没有选用 6.2\,V 单稳管，原因在于两只单稳管反向串联时，总限幅电压等于击穿电压与正向导通压降之和。若选用两只 6.2\,V 单稳管，总限幅值达到 $\pm(6.2+0.8)\approx \pm 7.0\,\mathrm{V}$，明显超出 $\pm 6\,\mathrm{V}$ 指标；选用两只 5.1\,V 单稳管反向串联后，在约 $6\text{--}8\,\mathrm{mA}$ 工作电流下，反向击穿压降约 $5.12\,\mathrm{V}$、正向导通压降约 $0.88\,\mathrm{V}$，总限幅电压恰好落在 $\pm 6.00\,\mathrm{V}$。
+
+限流电阻 $R_3$ 取 $510\,\Omega$。空载时运放饱和输出到稳压节点的电流为
+\begin{equation}
+I_{R3} = \frac{|U_{\mathrm{om}}|-|U_{o1}|}{R_3} \approx \frac{10.0-6.0}{510} \approx 7.8\,\mathrm{mA},
+\end{equation}
+该电流远低于 \texttt{UA741CD} 的 $25\,\mathrm{mA}$ 短路电流上限，稳压管功耗约 $6.0\,\mathrm{V}\times 7.8\,\mathrm{mA}\approx 47\,\mathrm{mW}$ 远小于 $1\,\mathrm{W}$ 额定值，同时在后续接入第二、三级合计约 $1.5\,\mathrm{mA}$ 负载电流后，稳压管仍保有超过 $6\,\mathrm{mA}$ 的深击穿工作电流，确保输出幅值稳定。
+
+\textbf{分步仿真结果}：独立第一级原理图与白底 \texttt{XSC1} 示波器截图见图 1。示波器游标实测显示：输入通道 \texttt{Ch A} 峰值为 $+2.937\,\mathrm{V}$、谷值为 $-2.959\,\mathrm{V}$；输出通道 \texttt{Ch B} 高电平 \texttt{T1} 为 $+6.013\,\mathrm{V}$，低电平 \texttt{T2} 为 $-6.013\,\mathrm{V}$，峰峰值 $12.026\,\mathrm{V}$，相对 $\pm 6.00\,\mathrm{V}$ 目标的误差仅为 $+0.22\%$，且正半周高电平、负半周低电平，与输入正弦波严格同相。
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{Lab5_01_Stage1_Comparator_sch.png}
+\caption{第一级比较与双向稳压限幅原理图}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{Lab5_01_Stage1_Comparator_osc.png}
+\caption{红 $u_i$，品红 $u_{o1}$：$-6.013\sim{+}6.013\,\mathrm{V}$}
+\end{subfigure}
+\caption{第一级同相过零比较与双向限幅电路独立仿真原理图与示波器波形}
+\end{figure}
+
+\reportsubheading{2、第二级：同相求和与直流电平搬移电路}
+\textbf{设计原理与参数依据}：目标是将双向方波 $u_{o1}\in[-6,+6]\,\mathrm{V}$ 变换为同相单向正方波 $u_{o2}\in[0,+10]\,\mathrm{V}$。由两点线性映射 $(-6,0)$ 与 $(+6,+10)$ 唯一确定所需传输关系为
+\begin{equation}
+u_{o2} = \frac{10-0}{6-(-6)}\,u_{o1} + \frac{10+0}{2} = \frac{5}{6}u_{o1} + 5.0\,\mathrm{V}.
+\end{equation}
+为了保证 $u_{o2}$ 与 $u_{o1}$ 同相并且减轻对前级 \texttt{UO1} 的负载抽取，采用由 \texttt{U2} 构成的同相求和放大电路，利用系统现成的 $+12\,\mathrm{V}$ 电源提供正向直流偏置。将 \texttt{UO1} 经 $R_4=20\,\mathrm{k}\Omega$、$+12\,\mathrm{V}$ 经 $R_5=40\,\mathrm{k}\Omega$ 共同接入 \texttt{U2} 同相端，则同相端电压为
+\begin{equation}
+u_+ = \frac{40}{20+40}\,u_{o1} + \frac{20}{20+40}\times 12 = \frac{2}{3}u_{o1} + 4.0\,\mathrm{V}.
+\end{equation}
+反相端取 $R_6=20\,\mathrm{k}\Omega$ 接地、$R_7=5\,\mathrm{k}\Omega$ 反馈，设定同相电压放大倍数 $A_+ = 1+R_7/R_6 = 1.25$，于是输出电压为
+\begin{equation}
+u_{o2} = 1.25\left(\frac{2}{3}u_{o1}+4.0\right) = \frac{5}{6}u_{o1} + 5.0\,\mathrm{V}.
+\end{equation}
+代入 $u_{o1}=+6\,\mathrm{V}$ 得 $u_{o2}=+10.00\,\mathrm{V}$，代入 $u_{o1}=-6\,\mathrm{V}$ 得 $u_{o2}=0.00\,\mathrm{V}$。同时校验了同相输入端直流等效电阻 $R_4\parallel R_5 = 13.3\,\mathrm{k}\Omega$，输入端从 \texttt{UO1} 汲取的最大电流仅约 $0.3\,\mathrm{mA}$，不会影响第一级稳压状态；在 $\pm 12\,\mathrm{V}$ 供电下，\texttt{UA741CD} 的最大正输出恰可达 $+10.0\,\mathrm{V}$，无削顶风险。
+
+\textbf{分步仿真结果}：使用标准 $\pm 6\,\mathrm{V}$、$1\,\mathrm{kHz}$ 脉冲电压源驱动独立第二级，原理图与示波器波形见图 2。游标实测显示：输入通道 \texttt{Ch A} 为 $+6.000\,\mathrm{V}$ 至 $-6.000\,\mathrm{V}$；输出通道 \texttt{Ch B} 高电平 \texttt{T1} 为 $+9.972\,\mathrm{V}$，低电平 \texttt{T2} 为 $-0.916\,\mathrm{mV}$，峰峰值 $9.972\,\mathrm{V}$，与目标 $0.00\sim +10.00\,\mathrm{V}$ 偏差不足 $0.28\%$，与输入方波严格同相。
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{Lab5_02_Stage2_LevelShift_sch.png}
+\caption{第二级同相求和电平搬移原理图}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{Lab5_02_Stage2_LevelShift_osc.png}
+\caption{品红输入 $\pm 6\,\mathrm{V}$，绿 $u_{o2}$：$0.00\sim{+}9.972\,\mathrm{V}$}
+\end{subfigure}
+\caption{第二级同相求和与直流电平搬移电路独立仿真原理图与示波器波形}
+\end{figure}
+
+\reportsubheading{3、第三级：实用反相积分器与反相直流偏置搬移级}
+\textbf{设计原理与参数依据}：第三级需要由方波变换出 $0\sim +6\,\mathrm{V}$ 的单向正三角波，并要求在原正弦波正半周期间由 $0\,\mathrm{V}$ 线性上升至 $+6\,\mathrm{V}$、在负半周期间由 $+6\,\mathrm{V}$ 线性下降至 $0\,\mathrm{V}$。如果直接把单向正方波 $u_{o2}$ 送入积分器，其 $+5\,\mathrm{V}$ 直流分量会迅速把积分电容充至饱和；因此电路由直流均值为 $0\,\mathrm{V}$ 的双向方波 $u_{o1}$ 作为积分输入，采用两片运放分工完成积分与搬移：
+\begin{enumerate}
+\item \textbf{实用反相积分级 \texttt{U3}}：选用 \texttt{MK-3A} 板载 $C_1 = 100\,\mathrm{nF}$ 与直流稳定电阻 $R_{10}=51\,\mathrm{k}\Omega$ 并联，时间常数 $\tau_{\mathrm{DC}} = R_{10}C_1 = 5.1\,\mathrm{ms} = 10.2 \times (T/2)$。由式 (3) 可知，三角波线性度相对理想直线的偏差仅 $\frac{1}{3}(T/4\tau_{\mathrm{DC}})^2 = 0.08\%$，肉眼不可分辨；同时直流增益限制在 $-R_{10}/R_8\approx -10$，既能防止运放输入偏置电流引起积分饱和，又能缩短上电过渡过程。对于理想 $\pm 6\,\mathrm{V}$、$1\,\mathrm{kHz}$ 双向方波，按式 (3) 令 $U_{\mathrm{mid,pk}} = 3.0\,\mathrm{V}$ 反推积分输入电阻：
+\begin{equation}
+R_8 = \frac{U_{o1} R_{10}}{U_{\mathrm{mid,pk}}}\tanh\!\left(\frac{T}{4R_{10}C_1}\right)
+= \frac{6.0\times 51\,\mathrm{k}\Omega}{3.0}\times 0.04898 \approx 5.00\,\mathrm{k}\Omega.
+\end{equation}
+独立测试选用板载标准值 $R_8=5.1\,\mathrm{k}\Omega$，同相端接平衡电阻 $R_9=4.7\,\mathrm{k}\Omega \approx R_8\parallel R_{10}$。在 $u_{o1}=+6\,\mathrm{V}$ 正半周内，反相积分输出 $u_{\mathrm{mid}}$ 从 $+3\,\mathrm{V}$ 线性下降至 $-3\,\mathrm{V}$；在 $u_{o1}=-6\,\mathrm{V}$ 负半周内，从 $-3\,\mathrm{V}$ 线性上升至 $+3\,\mathrm{V}$。
+\item \textbf{反相斜率翻转与 $+3\,\mathrm{V}$ 搬移级 \texttt{U4}}：为了将 $u_{\mathrm{mid}}$ 的下降斜率翻转为正半周上升、同时整体上移 $+3.0\,\mathrm{V}$ 至 $[0, +6]\,\mathrm{V}$，令 \texttt{U4} 构成单位增益反相加法器：$R_{11}=10\,\mathrm{k}\Omega$ 接 $u_{\mathrm{mid}}$，$R_{12}=40\,\mathrm{k}\Omega$ 接系统固定 $-12\,\mathrm{V}$ 电源，反馈电阻 $R_{13}=10\,\mathrm{k}\Omega$，同相平衡电阻 $R_{14}=4.7\,\mathrm{k}\Omega \approx R_{11}\parallel R_{12}\parallel R_{13}$。于是输出电压为
+\begin{equation}
+u_{o3} = -\left(\frac{10}{10}u_{\mathrm{mid}} + \frac{10}{40}\times(-12)\right) = -u_{\mathrm{mid}} + 3.0\,\mathrm{V}.
+\end{equation}
+当 $u_{\mathrm{mid}}$ 在正半周由 $+3\,\mathrm{V}$ 降至 $-3\,\mathrm{V}$ 时，$u_{o3}$ 同步由 $0\,\mathrm{V}$ 线性升至 $+6\,\mathrm{V}$；在负半周由 $+6\,\mathrm{V}$ 线性降至 $0\,\mathrm{V}$，幅值、直流位置与相位三项全部精准满足设计要求。
+\end{enumerate}
+
+\textbf{分步仿真结果}：独立第三级原理图与示波器波形见图 3。COM 60\,ms 稳态数据显示中间对称三角波 \texttt{UMID} 为 $-2.996\,\mathrm{V}$ 至 $+2.996\,\mathrm{V}$，均值 $0.000\,\mathrm{V}$；输出 \texttt{UO3} 为 $+0.009\,\mathrm{V}$ 至 $+5.991\,\mathrm{V}$，均值 $+3.000\,\mathrm{V}$。实时白底示波器游标实测显示：在 \texttt{Ch A} 为 $+6.000\,\mathrm{V}$ 的下降沿处，\texttt{Ch B} 达到峰值 \texttt{T1} 为 $+5.914\,\mathrm{V}$；在 \texttt{Ch A} 为 $-6.000\,\mathrm{V}$ 的上升沿处，\texttt{Ch B} 回到谷值 \texttt{T2} 为 $+0.105\,\mathrm{V}$，半周期 $\Delta T=498.3\,\mu\mathrm{s}$，波形斜边平直、转折尖锐。
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.51\linewidth}\centering
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{Lab5_03_Stage3_Integrator_Triangle_sch.png}
+\caption{第三级实用积分与反相搬移电路原理图}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{Lab5_03_Stage3_Integrator_Triangle_osc.png}
+\caption{品红 $\pm 6\,\mathrm{V}$，蓝 $u_{o3}$：${+}0.105\sim{+}5.914\,\mathrm{V}$}
+\end{subfigure}
+\caption{第三级实用反相积分与单向三角波搬移电路独立仿真原理图与示波器波形}
+\end{figure}
+
+\reportheading{六、整机级联仿真、级间耦合与负载影响分析}
+\reportsubheading{1、四运放完整级联系统设计与非理想效应修正}
+将上述三级电路在统一 $\pm 12\,\mathrm{V}$ 电源下完整级联后，最初沿用独立第三级参数 $R_8=5.1\,\mathrm{k}\Omega,R_{12}=40\,\mathrm{k}\Omega$ 进行整机仿真时，观察到了两项由真实器件非理想特性引起的微小级联差异：
+\begin{enumerate}
+\item \textbf{运放有限压摆率引起的积分面积折减}：独立第三级由 $1\,\mu\mathrm{s}$ 理想陡边方波驱动，而整机级联中第一级 \texttt{UA741CD} 压摆率约为 $0.5\,\mathrm{V/\mu s}$，输出在 $\pm 10\,\mathrm{V}$ 之间翻转需耗时约 $30\text{--}40\,\mu\mathrm{s}$，导致 $u_{o1}$ 梯形边沿占去半周期约 $3\%$ 的有效伏秒面积，使 \texttt{UO3} 峰峰值略降至 $5.80\,\mathrm{V}$。将积分电阻 $R_8$ 从 $5.1\,\mathrm{k}\Omega$ 微调为 $4.8\,\mathrm{k}\Omega$ 后，积分斜率略微增大 $6\%$，精准抵消了有限压摆率带来的幅值折减。
+\item \textbf{比较器饱和恢复不对称引起的微弱直流偏移}：开环比较器 \texttt{U1} 从正、负饱和状态退出时存在十几微秒的不对称恢复延迟，导致 $u_{o1}$ 占空比约为 $50.4\%$，引入约 $+0.02\text{--}0.05\,\mathrm{V}$ 的微弱正直流均值。该直流分量经积分级直流增益 $-R_{10}/R_8\approx -10.6$ 放大后，使 \texttt{UMID} 直流中心略偏负约 $-0.15\,\mathrm{V}$，进而抬高 \texttt{UO3} 谷值。将偏置电阻 $R_{12}$ 由 $40\,\mathrm{k}\Omega$ 略调至 $41\,\mathrm{k}\Omega$，即可把 \texttt{U4} 叠加直流由 $+3.00\,\mathrm{V}$ 微降至 $+2.93\,\mathrm{V}$，使级联后的三角波谷值重新回归 $+0.096\,\mathrm{V}$ 附近，在实验室操作时直接旋转 \texttt{RP1} 即可轻松完成该归零校准。
+\end{enumerate}
+
+最终定型的四运放完整级联原理图见图 4，由 Multisim 14.3 瞬态实测数据绘制的四通道同步对比波形见图 5，三幅不同通道与游标组合的实时白底 \texttt{XSC1} 示波器截图见图 6。全部通道在独立仿真、完整级联实时示波器实测与课件第 6 页参考值之间的详细对照列于表 4。
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth,height=8.6cm,keepaspectratio]{Lab5_04_Full_Cascaded_UO2_UO3_sch.png}
+\caption{实验五完整四运放级联波形变换电路 Multisim 14.3 原理图，无导线交叉}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\linewidth,height=7.8cm,keepaspectratio]{Lab5_04_All4_Channels_Combined.png}
+\caption{完整级联电路四通道波形同步对比图，直接取自 Multisim 14.3 瞬态实测数据}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{Lab5_05_Full_Cascaded_IN_UO1_osc.png}
+\caption{红 \texttt{IN} $\pm 2.97\,\mathrm{V}$，品红 \texttt{UO1} $-5.98\sim{+}5.99\,\mathrm{V}$}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{Lab5_04_Full_Cascaded_UO2_Cursors_osc.png}
+\caption{绿 \texttt{UO2} 极值游标：${+}0.012\sim{+}9.968\,\mathrm{V}$}
+\end{subfigure}\\[0.35em]
+\begin{subfigure}[t]{0.86\linewidth}\centering
+\includegraphics[width=0.72\linewidth,height=4.6cm,keepaspectratio]{Lab5_04_Full_Cascaded_UO2_UO3_osc.png}
+\caption{蓝 \texttt{UO3} 极值游标：${+}0.096\sim{+}6.046\,\mathrm{V}$，正半周上升、负半周下降}
+\end{subfigure}
+\caption{完整级联电路四路信号的 Multisim 14.3 实时示波器 \texttt{XSC1} 实测波形}
+\end{figure}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.0pt}
+\caption{分步仿真、完整级联实时示波器实测与课件参考指标三方定量对照表，单位均为 $\mathrm{V}$}
+\begin{tabularx}{\linewidth}{@{}lccccrr@{}}\toprule
+节点 & 设计目标 & 课件第 6 页参考 & 分步独立示波器实测 & 整机级联示波器实测 & 级联 $V_{\mathrm{pp}}$ & 相对误差\\\midrule
+\texttt{IN} & $-3.00\sim +3.00$ & $-2.850\sim +2.985$ & $-2.959\sim +2.937$ & $-2.975\sim +2.960$ & $5.936$ & $-1.07\%$\\
+\texttt{UO1} & $-6.00\sim +6.00$ & $-6.173\sim +5.987$ & $-6.013\sim +6.013$ & $-5.984\sim +5.992$ & $11.976$ & $-0.20\%$\\
+\texttt{UO2} & $0.00\sim +10.00$ & $-0.129\sim +9.991$ & $-0.001\sim +9.972$ & $+0.012\sim +9.968$ & $9.956$ & $-0.44\%$\\
+\texttt{UO3} & $0.00\sim +6.00$ & $+0.040\sim +5.953$ & $+0.105\sim +5.914$ & $+0.096\sim +6.046$ & $5.950$ & $-0.83\%$\\\bottomrule
+\end{tabularx}
+\end{table}
+
+由图 5、图 6 与表 4 可知，完整级联系统的三路目标输出波形在幅值、直流偏移、占空比和相位四方面全部达标：\texttt{UO1} 峰峰值误差仅 $-0.20\%$，\texttt{UO2} 峰峰值误差仅 $-0.44\%$，\texttt{UO3} 峰峰值误差仅 $-0.83\%$，与课件第 6 页四通道参考截图高度一致。
+
+\reportsubheading{2、前后级级间影响及输出带负载特性定量分析}
+为了验证课件第 7 页第 3 条要求的“分析前后级的影响，以及各级带负载后对波形的影响”，在 Multisim 14.3 中对整机系统分别施加不同阻值的输出负载与级间参数变化，定量测量结果汇总于表 5，输出端同时接入 $2\,\mathrm{k}\Omega$ 负载的电路图与实时示波器截图见图 7。
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\caption{不同级间限流电阻与输出负载下的 Multisim 14.3 稳态实测对比，单位 $\mathrm{V}$}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.2cm}ccrc>{\raggedright\arraybackslash}X@{}}\toprule
+测试工况 & 参数条件 & \texttt{UO1} Min/Max & \texttt{UO2} Min/Max & \texttt{UO2} $V_{\mathrm{pp}}$ & \texttt{UO3} Min/Max & 波形结论\\\midrule
+基准空载 & $R_3=510\,\Omega$, 空载 & $-5.984/{+}5.992$ & $+0.012/{+}9.996$ & $9.984$ & $+0.096/{+}6.046^*$ & 达标稳定\\
+轻载输出 & \texttt{UO2,UO3} 接 $10\,\mathrm{k}\Omega$ & $-5.984/{+}5.992$ & $+0.012/{+}9.997$ & $9.984$ & $-0.086/{+}6.073$ & 同空载一致\\
+中重载输出 & \texttt{UO2,UO3} 接 $2\,\mathrm{k}\Omega$ & $-5.984/{+}5.992$ & $-0.020/{+}9.997$ & $10.017$ & $+0.159/{+}6.247^*$ & 幅值稳定\\
+重载极限 & \texttt{UO2,UO3} 接 $1\,\mathrm{k}\Omega$ & $-5.984/{+}5.992$ & $+0.012/{+}9.993$ & $9.981$ & $+0.521/{+}6.488$ & 未明显跌落\\
+未缓冲带载 & 仅 \texttt{UO1} 接 $2\,\mathrm{k}\Omega$ & $-5.917/{+}5.928$ & $-0.013/{+}9.972$ & $9.985$ & $-0.139/{+}6.143$ & \texttt{UO1} 降 $0.13\,\mathrm{V}$\\
+限流不当 & $R_3=3.3\,\mathrm{k}\Omega$ & $-5.385/{+}5.702$ & $+0.463/{+}9.759$ & $9.296$ & $+2.251/{+}8.136$ & 稳压失效\\\bottomrule
+\end{tabularx}
+\par\vspace{0.25em}
+\raggedright\scriptsize 注：带 $*$ 项为实时白底示波器 \texttt{XSC1} 连续步长游标实测值，其余为 60\,ms COM 瞬态稳态分析数据。
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.55\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{Lab5_06_Full_Cascaded_LoadTest_sch.png}
+\caption{输出端接入 $R_{15}=R_{16}=2\,\mathrm{k}\Omega$ 负载的级联原理图}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.43\linewidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{Lab5_06_Full_Cascaded_LoadTest_osc.png}
+\caption{带 $2\,\mathrm{k}\Omega$ 负载实时示波器波形}
+\end{subfigure}
+\caption{输出端接入 $2\,\mathrm{k}\Omega$ 负载时的整机电路与实时示波器验证结果}
+\end{figure}
+
+结合表 5 与图 7 的数据，可以给出严密的电路理论解释：
+\begin{enumerate}
+\item \textbf{第一级与后级的级间负载效应}：第一级输出节点 \texttt{UO1} 是由限流电阻 $R_3$ 与双向稳压管串联构成的稳压节点，不处于运放负反馈环内。级联后，第三级反相输入端为虚地，其输入电阻 $R_8=4.8\,\mathrm{k}\Omega$ 在 $\pm 6\,\mathrm{V}$ 下向 \texttt{UO1} 抽取约 $\pm 1.25\,\mathrm{mA}$ 电流；第二级同相求和网络通过 $R_4=20\,\mathrm{k}\Omega$ 与 $+12\,\mathrm{V}$ 经 $R_5=40\,\mathrm{k}\Omega$ 产生不对称分流，在 \texttt{UO1} 为 $+6\,\mathrm{V}$ 时注入 $+0.10\,\mathrm{mA}$，在 \texttt{UO1} 为 $-6\,\mathrm{V}$ 时注入 $+0.30\,\mathrm{mA}$。当 $R_3=510\,\Omega$ 时，来自 \texttt{U1} 的总供电电流约 $7.8\,\mathrm{mA}$，扣除后级负载电流后稳压管仍处于深击穿低动态电阻区，$r_z\approx 5\text{--}10\,\Omega$，因此级联前后 \texttt{UO1} 仅从 $\pm 6.013\,\mathrm{V}$ 微微降至 $\pm 5.99\,\mathrm{V}$，变化不足 $0.4\%$。相反，如果误取过大限流电阻 $R_3=3.3\,\mathrm{k}\Omega$，最大供电电流降至 $1.2\,\mathrm{mA}$，被第三级输入电流全部抽干后稳压管退出稳压区，节点电压由电阻分压主导并出现严重正负不对称，致使 \texttt{UO1} 跌至 $-5.39\sim +5.70\,\mathrm{V}$，进而破坏 \texttt{UO2} 低电平并将 \texttt{UO3} 直流基线拉高超过 $2\,\mathrm{V}$。
+\item \textbf{未缓冲节点 \texttt{UO1} 与深度负反馈输出端 \texttt{UO2,UO3} 的带载能力差异}：在 \texttt{UO1} 直接并联 $2\,\mathrm{k}\Omega$ 负载时，额外抽取 $\pm 3\,\mathrm{mA}$ 电流使稳压管工作点沿伏安特性曲线下移，\texttt{UO1} 峰峰值减小 $0.13\,\mathrm{V}$；如果工程应用需要从 \texttt{UO1} 驱动低阻重负载，可在 \texttt{UO1} 之后插入一级电压跟随器进行阻抗隔离。相比之下，\texttt{UO2} 与 \texttt{UO3} 分别直接由处于深度电压负反馈状态的 \texttt{U2} 和 \texttt{U4} 输出，其等效输出电阻为 $R_{of} = r_o / (1+A_{od}\beta) \ll 1\,\Omega$。因此当外接负载在 $10\,\mathrm{k}\Omega$、$2\,\mathrm{k}\Omega$ 直至 $1\,\mathrm{k}\Omega$ 范围内大幅变化时，\texttt{UO2} 与 \texttt{UO3} 在不超过运放最大输出电流约 $20\text{--}25\,\mathrm{mA}$ 的条件下，幅值与线性度均几乎保持不变。
+\end{enumerate}
+
+\reportheading{七、思考题解答}
+\reportsubheading{1、为何不推荐采用调整电源的方式？}
+在波形变换设计中，试图通过调低或非对称调节直流电源电压来直接限制方波输出幅值，例如把电源设为 $\pm 8\,\mathrm{V}$ 凑出 $\pm 6\,\mathrm{V}$ 输出或用单电源 $+12\,\mathrm{V}/0\,\mathrm{V}$ 凑出 $0\sim +10\,\mathrm{V}$ 输出，在工程实践与实验规范中均不推荐，主要原因有五点：
+\begin{enumerate}
+\item \textbf{饱和压降离散且随负载和温度漂移，精度远低于稳压管基准}：通用集成运放输出级通常采用双极型晶体管推挽结构，如 \texttt{UA741CD} 距正负电源轨存在 $1.5\text{--}2.0\,\mathrm{V}$ 的饱和压降死区，不同批次芯片的正负饱和压降既不对称也不一致，并且随输出负载电流增大和芯片温升而明显变化。靠调电源电压凑出的幅值稳定性差，一旦更换运放或接入负载就会偏离指标。
+\item \textbf{破坏同板多级电路的共享电源轨与参考电平}：实验室 \texttt{MK-3A} 模块板上的三路运放共用同一组固定 $\pm 12\,\mathrm{V}$ 电源总线。如果为了迁就第一级 $\pm 6\,\mathrm{V}$ 方波而调低电源电压，后级第二级运放的最大正输出摆幅也会随之压缩，根本无法输出 $+10\,\mathrm{V}$ 单向方波；同时依赖 $\pm 12\,\mathrm{V}$ 电源轨建立的直流偏置电压也会全部漂移失效。
+\item \textbf{加重深度饱和恢复延迟与波形失真}：依赖电源轨直接削顶限幅会使运放内部级间晶体管和补偿电容深度饱和，信号过零翻转时产生更长的存储与过驱恢复时间，不仅使方波边沿变缓，还会加剧正负半周切换延迟不对称，进而放大后级积分器的直流偏移。
+\item \textbf{影响运放共模输入范围与动态指标}：降低或改变双电源对称性会同步缩小运放允许的输入共模电压范围，并改变开环增益与压摆率；若使用单电源且输入信号含负半周如 $-3\,\mathrm{V}$，还会直接超出运放输入下限造成倒相锁定甚至损坏输入级。
+\item \textbf{不符合标准化工程电源设计原则}：实际电子系统的供电轨通常固定为标准等级如 $\pm 12\,\mathrm{V}$、$\pm 15\,\mathrm{V}$ 或 $+5\,\mathrm{V}$，各功能级所需波形幅值与直流电平必须依靠电路拓扑、稳压基准和比例电阻网络精确确立，而不是依靠手动拧动电源旋钮逐个试凑。
+\end{enumerate}
+
+\reportsubheading{2、为何不能直接采用电压源将输出电位抬高？}
+试图把外部直流电压源直接接到运放输出端以抬高整个波形的直流电位，在电路原理与实际实验操作中是不可行且存在安全隐患的，原因如下：
+\begin{enumerate}
+\item \textbf{并联直流电压源会导致输出端硬短路并损坏器件}：若将输出为 $V_{\mathrm{DC}}$ 的直流稳压源正极直接并接到运放输出端、负极接地，由于理想电压源内阻极低，节点电位会被强行钳死在 $V_{\mathrm{DC}}$。此时运放输出级在交流半周内相当于直接对低阻直流源短路，交流方波或三角波信号完全消失，运放被迫输出极限短路电流，触发过流保护、严重发热甚至烧毁芯片。
+\item \textbf{串联悬浮直流电压源不具备工程通用性且易引发共地冲突}：若试图把直流源串联在运放输出端与负载之间，使负载端电压成为 $u_o + V_{\mathrm{DC}}$，则要求该直流源与运放供电电源、信号发生器以及示波器全部电气完全隔离且独立浮空。多路输出如 $+5\,\mathrm{V}$ 偏置与 $+3\,\mathrm{V}$ 偏置就需要多台彼此隔离的独立浮地电源，这在常规共地供电系统中完全不现实；此外，实验室稳压电源和示波器探头鳄鱼夹往往存在公共参考地，一旦多通道示波器同时观测多路信号，浮地电源两端极易被示波器公共地线直接短接。
+\item \textbf{通过电阻简单注入输出端会引入严重衰减与负载耦合}：若为了避免短路而在运放输出端与直流源之间串接电阻，由于负反馈运放本身输出电阻远小于 $1\,\Omega$，外部直流源几乎全部降落在串联电阻上而无法抬高运放输出电位；如果改为在运放输出端再串一只输出电阻构成分压求和，又会大幅抬高电路输出电阻，导致接入负载后交流幅值与直流抬升量同时严重跌落。
+\item \textbf{规范实现方式}：正确做法是利用集成运放构成同相或反相线性求和运算电路，将系统已有的共地固定电源 $+12\,\mathrm{V}$ 或 $-12\,\mathrm{V}$ 通过高精度电阻网络引入运放输入端完成直流电平搬移。这种结构无需额外浮地电源，所有仪器安全共地，并依托深度电压负反馈使最终输出端保持极低输出电阻与稳定的带载偏置电压。
+\end{enumerate}
+
+\reportheading{八、实验总结与课堂实物搭接要点}
+\reportsubheading{1、实验总结}
+实验五针对输入 $3\,\mathrm{V_{pk}}$、$1\,\mathrm{kHz}$ 正弦波同步变换为 $\pm 6\,\mathrm{V}$ 双向方波、$0\sim +10\,\mathrm{V}$ 同相单向方波和 $0\sim +6\,\mathrm{V}$ 正半周线性上升单向三角波的任务，完成了候选方案对比、四运放模块化电路理论设计、元件参数计算、三级独立验证、四运放整机级联仿真及多工况负载效应分析。NI Multisim 14.3 实测结果表明，在固定 $\pm 12\,\mathrm{V}$ 供电下，全部四路通道波形的峰峰值误差均控制在 $1\%$ 以内，相位关系与课件参考波形完全一致；同时通过定量数据揭示了运放有限压摆率、比较器饱和恢复不对称以及第一级限流电阻对级间负载稳定性的影响机制，并用深度负反馈输出阻抗理论解释了不同节点的带载能力差异。
+
+\reportsubheading{2、实验室 6 学时实物搭接与调试要点}
+为了在课堂 6 学时内高效完成实物搭接并通过测试，建议按以下顺序实施：
+\begin{enumerate}
+\item \textbf{供电校验}：断电插好 4 片 \texttt{UA741CD} 芯片并核对缺口方向，空载调节双路直流稳压电源至 $+12.00\,\mathrm{V}$ 与 $-12.00\,\mathrm{V}$，确认 \texttt{MK-3A} 板面红绿电源灯正常亮起。
+\item \textbf{逐级搭接与直流耦合测量}：示波器各通道统一设为 \texttt{DC} 耦合、\texttt{5 V/Div}、纵轴零点归中，按第一级、第二级、第三级顺序逐级通电检验。第一步确认 \texttt{DZ1} 与 \texttt{DZ2} 两只 5.1\,V 单稳管反向串联方向正确，实测 \texttt{UO1} 达到对称 $\pm 6.0\,\mathrm{V}$ 且与 \texttt{IN} 同相；第二步搭接 \texttt{U2} 实测 \texttt{UO2} 达到 $0\sim +10\,\mathrm{V}$ 同相单向方波；第三步搭接 \texttt{U3} 确认 \texttt{UMID} 为对称约 $\pm 3\,\mathrm{V}$ 三角波，再接入 \texttt{U4} 观测 \texttt{UO3}。
+\item \textbf{电位器精细微调}：级联全部四级后，利用板载电位器 \texttt{RP2} 微调积分输入支路等效电阻至约 $4.8\,\mathrm{k}\Omega$ 使三角波峰峰值准确为 $6.0\,\mathrm{V}$，再旋转 \texttt{RP1} 微调偏置电阻至约 $40\text{--}41\,\mathrm{k}\Omega$ 使三角波谷值精准贴合 $0.00\,\mathrm{V}$ 基准线，最后启用示波器测量功能记录全部四路波形的最大值与最小值并留存照片。
+\end{enumerate}
+
+\end{document}

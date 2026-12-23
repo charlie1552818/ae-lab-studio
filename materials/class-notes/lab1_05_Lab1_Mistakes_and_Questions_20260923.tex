@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\geometry{left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm}
+\title{模拟电子技术实验1：疑惑与易错点记录}
+\author{}
+\date{2026年9月23日整理}
+\begin{document}
+\maketitle
+
+\section{示波器触发源【曾不理解】}
+触发源就是示波器用来决定“每一屏从哪里开始画”的参考信号。
+选择 CH1 表示根据 CH1 判断起画时刻，选择 CH2 则根据 CH2。
+
+若正在观察 CH2，但触发源仍选 CH1，而 CH1 又没有稳定有效波形，则每次起画时刻会漂移，CH2 看起来会左右跳动、重影或不稳定。
+
+需要继续区分三个概念：
+\begin{itemize}
+  \item 触发源：看哪一路信号；
+  \item 触发电平：信号跨过哪个电压门槛时开始画；
+  \item 触发沿：从低到高还是从高到低跨过门槛。
+\end{itemize}
+
+\section{实验数据到底记录什么【已形成规则】}
+曾疑惑示波器页面显示很多量，哪些真正需要记录。
+当前规则：\textbf{后续计算需要什么原始量，就记录什么，不把所有显示值都抄下来。}
+
+\begin{itemize}
+  \item 静态工作点：记录 $U_{BQ},U_{CQ},U_{EQ}$，再由差值计算 $U_{BEQ},U_{CEQ}$；
+  \item 三种动态工况：记录实测 $U_{i,pp},U_{o,pp}$，并注明 $C_E/R_L$ 状态和反相关系；
+  \item 输入电阻：记录 $U_{s,pp},U_{i,pp},R_s$，使用
+  \[
+  R_i=\frac{U_i}{U_s-U_i}R_s;
+  \]
+  \item 输出电阻：记录空载 $U_{OC,pp}$、带载 $U_{L,pp}$ 和 $R_L$，使用
+  \[
+  R_o=\left(\frac{U_{OC}}{U_L}-1\right)R_L.
+  \]
+\end{itemize}
+
+注意：信号发生器设定的 $80\,\mathrm{mV_{pp}}$ 不能替代示波器实测 $U_{i,pp}$。
+
+\section{$C_E$ 验收阈值【实验特定规则】}
+本实验课堂要求在指定动态测试状态下，输出峰峰值应大于 1.5。
+若低于 1.5，优先检查旁路电容 $C_E$ 或局部接线，不直接更换实验板。
+
+该 1.5 是\textbf{本次实验课堂验收经验阈值}，不是所有共射放大电路的普适理论常数。
+
+\end{document}
+
